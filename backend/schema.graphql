@@ -1,0 +1,126 @@
+type GraphNeighborhood {
+  states: [State!]!
+  transitions: [NeighborhoodTransition!]!
+}
+
+type Media {
+  id: ID!
+  title: String!
+  mediaType: String!
+  pathOrUrl: String!
+  altText: String!
+  verificationStatus: String!
+}
+
+type NeighborhoodTransition {
+  transition: Transition!
+}
+
+type Path {
+  states: [State!]!
+  transitions: [Transition!]!
+}
+
+type PathResult {
+  paths: [Path!]!
+  truncated: Boolean!
+}
+
+type Position {
+  id: ID!
+  name: String!
+  description: String!
+  category: String!
+  aliases: [String!]!
+  contentStatus: String!
+}
+
+type Prerequisite {
+  id: ID!
+  name: String!
+  description: String!
+  category: String!
+}
+
+type Query {
+  positions: [Position!]!
+  position(id: ID!): Position
+  states(positionId: ID = null): [State!]!
+  state(id: ID!): State
+  reactions: [Reaction!]!
+  techniques(search: String = null): [Technique!]!
+  searchKnowledge(query: String!): [SearchHit!]!
+  transition(id: ID!): Transition
+  media(id: ID!): Media
+  source(id: ID!): Source
+  outgoingTransitions(stateId: ID!, reactionId: ID = null): [Transition!]!
+  incomingTransitions(stateId: ID!): [Transition!]!
+  graphNeighborhood(stateId: ID!, depth: Int! = 1, category: String = null, direction: String! = "OUTGOING"): GraphNeighborhood!
+  findPaths(fromStateId: ID!, toStateId: ID!, maxDepth: Int! = 4, maxResults: Int! = 10, avoidInversion: Boolean! = false): PathResult!
+}
+
+type Reaction {
+  id: ID!
+  name: String!
+  description: String!
+  category: String!
+  visualCues: [String!]!
+  tactileCues: [String!]!
+}
+
+type SearchHit {
+  id: ID!
+  name: String!
+  kind: String!
+  description: String!
+}
+
+type Source {
+  id: ID!
+  title: String!
+  authorOrInstructor: String
+  url: String
+  sourceType: String!
+  reviewNotes: String!
+}
+
+type State {
+  id: ID!
+  name: String!
+  description: String!
+  perspective: String!
+  category: String!
+  controlObjective: String!
+  recognitionCues: [String!]!
+  terminal: Boolean!
+  contentStatus: String!
+  position: Position
+  transitions(reactionId: ID = null): [Transition!]!
+}
+
+type Technique {
+  id: ID!
+  name: String!
+  description: String!
+  category: String!
+  aliases: [String!]!
+  applicability: [String!]!
+  executionCues: [String!]!
+}
+
+type Transition {
+  id: ID!
+  description: String!
+  executionNotes: String!
+  expectedOutcome: String!
+  failureConsiderations: String!
+  scrambleIntensity: Int
+  energyDemand: Int
+  technicalDifficulty: Int
+  inversionRequired: Boolean
+  source: State!
+  destination: State!
+  technique: Technique!
+  reaction: Reaction
+  prerequisites: [Prerequisite!]!
+}

@@ -1,0 +1,31 @@
+query CurriculumPositions {
+  positions { id name description category }
+  states { id name description perspective category controlObjective terminal }
+}
+
+query StateExplore($id: ID!) {
+  state(id: $id) {
+    id name description perspective category controlObjective recognitionCues terminal
+    position { id name category }
+    transitions {
+      id description executionNotes expectedOutcome failureConsiderations scrambleIntensity energyDemand technicalDifficulty inversionRequired
+      source { id name } destination { id name perspective category }
+      technique { id name category description executionCues }
+      reaction { id name category visualCues tactileCues }
+      prerequisites { id name description }
+    }
+  }
+}
+
+query Neighborhood($stateId: ID!, $depth: Int!, $category: String, $direction: String!) {
+  graphNeighborhood(stateId: $stateId, depth: $depth, category: $category, direction: $direction) {
+    states { id name perspective category }
+    transitions { transition { id source { id name } destination { id name } technique { id name category } reaction { id name } } }
+  }
+}
+
+query FindRoutes($from: ID!, $to: ID!, $maxDepth: Int!, $maxResults: Int!, $avoidInversion: Boolean!) {
+  findPaths(fromStateId: $from, toStateId: $to, maxDepth: $maxDepth, maxResults: $maxResults, avoidInversion: $avoidInversion) {
+    truncated paths { states { id name } transitions { id technique { name } reaction { name } } }
+  }
+}
