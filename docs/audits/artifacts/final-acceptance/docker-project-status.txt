@@ -1,0 +1,4 @@
+bjjdl-remed-api-1 Up About a minute 127.0.0.1:18000->8000/tcp
+bjjdl-remed-neo4j-1 Up 5 minutes (healthy) 7473/tcp, 127.0.0.1:17474->7474/tcp, 127.0.0.1:17687->7687/tcp
+bjjdl-remed-frontend-1 Up 4 minutes 127.0.0.1:15173->5173/tcp
+bjj-decision-lab-neo4j-1 Up 16 hours (healthy) 127.0.0.1:7474->7474/tcp, 7473/tcp, 127.0.0.1:7687->7687/tcp

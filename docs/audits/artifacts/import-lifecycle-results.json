@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-21",
+  "clean_import": {"nodes": 123, "relationships": 226, "transition_cardinality_errors": 0},
+  "idempotency": {
+    "same_dataset_reimport": "PASS",
+    "node_and_relationship_counts_unchanged": true,
+    "semantic_export_equal_after_sorting_relationship_id_arrays": true,
+    "raw_export_equal": false,
+    "raw_difference": "collect(DISTINCT prerequisite id) array order changed for one transition"
+  },
+  "updated_transition": {
+    "result": "PASS",
+    "checks": ["destination changed", "prerequisites replaced", "old relationships removed", "unrelated transition unchanged"]
+  },
+  "invalid_fixtures": {
+    "rejected": 10,
+    "cases": ["duplicate id", "unknown source", "unknown destination", "unknown technique", "unknown reaction", "invalid prerequisite", "invalid enum", "invalid rating", "missing field", "invalid terminal state"],
+    "atomicity": "PASS for pre-write validation; rejected batch left database counts unchanged"
+  },
+  "deprecation": {
+    "result": "FAIL",
+    "removed_transition": "deprecated node retained stale LEADS_TO, TRIGGERED_BY and USES relationships",
+    "removed_state": "state(id) still returned DEPRECATED state; states(positionId) filtered it",
+    "pathfinding": "findPaths returned a two-state path to a deprecated state with zero transition details after resolver enrichment"
+  },
+  "user_data_isolation": "Synthetic TrainingNote node and ABOUT_STATE relation survived curated reimport.",
+  "export_reconstruction": {
+    "result": "PASS",
+    "disposable_second_database": true,
+    "export_validated": true,
+    "reconstructed_nodes": 123,
+    "reconstructed_relationships": 226,
+    "second_import_kept_counts_unchanged": true
+  },
+  "restart_persistence": {"result": "PASS", "isolated_database_counts_before_and_after_restart": {"nodes": 126, "relationships": 224}}
+}

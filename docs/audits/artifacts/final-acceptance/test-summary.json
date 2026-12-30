@@ -1,0 +1,27 @@
+{
+  "core_playwright": {
+    "startTime": "2026-12-22T17:40:15.116Z",
+    "duration": 27534.383,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "fixture_test_passed": true,
+  "a11y_route_viewport_scans": 12,
+  "a11y_violations": 0,
+  "screenshots": [
+    "accessibility-graph-explorer-1280.png",
+    "accessibility-graph-explorer-1440.png",
+    "accessibility-graph-explorer-390.png",
+    "accessibility-movement-explorer-1280.png",
+    "accessibility-movement-explorer-1440.png",
+    "accessibility-movement-explorer-390.png",
+    "accessibility-positions-1280.png",
+    "accessibility-positions-1440.png",
+    "accessibility-positions-390.png",
+    "accessibility-techniques-1280.png",
+    "accessibility-techniques-1440.png",
+    "accessibility-techniques-390.png"
+  ]
+}

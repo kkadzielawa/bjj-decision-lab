@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-21",
+  "frontend": {
+    "command": "npm audit --json",
+    "all_dependencies": {"critical": 3, "high": 29, "moderate": 5, "low": 0, "info": 0, "total": 37},
+    "production_dependencies_only": {"critical": 0, "high": 3, "moderate": 0, "low": 0, "info": 0, "total": 3},
+    "production_findings": ["react-router-dom", "react-router", "@remix-run/router"],
+    "full_tree_critical_findings_include": ["vite", "vitest", "tinypool"]
+  },
+  "backend": {
+    "command": "pip-audit over uv export --frozen --all-extras dependency lock",
+    "known_vulnerabilities_reported": 16,
+    "affected_packages": ["starlette==0.41.3", "pytest==8.3.4"],
+    "notes": "The tool reports multiple advisories per installed version; pytest is a development dependency. Current pinned Starlette and pytest versions are below listed fix versions."
+  },
+  "limitations": "Dependency advisories change over time; these are the audit-tool results observed on 2026-12-21."
+}

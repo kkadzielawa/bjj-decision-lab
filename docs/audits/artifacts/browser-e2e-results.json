@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-21",
+  "command": "npx playwright test",
+  "result": "PASS",
+  "tests_passed": 8,
+  "tests_failed": 0,
+  "duration_seconds": 12.1,
+  "composition": "2 existing tests plus 6 temporary audit probes",
+  "scenarios": ["dynamic imported transition appears and navigates", "triangle to armbar chain", "side-control recovery and top progression", "repeated-state recovery loop, back and reset", "incomplete state is not called terminal", "desktop and mobile overflow checks plus screenshots"],
+  "environment_note": "Audit Playwright image ran Node 22.12, below the frontend package engine minimum 22.15; the application Docker image itself uses Node 22.16.",
+  "screenshots": ["movement-desktop.png", "movement-mobile.png", "graph-desktop.png"],
+  "not_covered": ["Back-control attacker submission scenario is unavailable because that state has no outgoing transitions.", "Keyboard and screen-reader accessibility were not comprehensively tested."]
+}

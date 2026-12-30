@@ -1,10 +1,5 @@
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -18,12 +13,17 @@ export type GraphNeighborhood = {
   __typename?: 'GraphNeighborhood';
   states: Array<State>;
   transitions: Array<NeighborhoodTransition>;
+  truncated: Scalars['Boolean']['output'];
 };
 
 export type Media = {
   __typename?: 'Media';
   altText: Scalars['String']['output'];
+  /** @deprecated Use editorialStatus. */
+  contentStatus: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   mediaType: Scalars['String']['output'];
   pathOrUrl: Scalars['String']['output'];
   title: Scalars['String']['output'];
@@ -51,17 +51,24 @@ export type Position = {
   __typename?: 'Position';
   aliases: Array<Scalars['String']['output']>;
   category: Scalars['String']['output'];
+  /** @deprecated Use editorialStatus. */
   contentStatus: Scalars['String']['output'];
   description: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   name: Scalars['String']['output'];
 };
 
 export type Prerequisite = {
   __typename?: 'Prerequisite';
   category: Scalars['String']['output'];
+  /** @deprecated Use editorialStatus. */
+  contentStatus: Scalars['String']['output'];
   description: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   name: Scalars['String']['output'];
 };
 
@@ -74,11 +81,13 @@ export type Query = {
   outgoingTransitions: Array<Transition>;
   position?: Maybe<Position>;
   positions: Array<Position>;
+  reaction?: Maybe<Reaction>;
   reactions: Array<Reaction>;
   searchKnowledge: Array<SearchHit>;
   source?: Maybe<Source>;
   state?: Maybe<State>;
   states: Array<State>;
+  technique?: Maybe<Technique>;
   techniques: Array<Technique>;
   transition?: Maybe<Transition>;
 };
@@ -122,6 +131,11 @@ export type QueryPositionArgs = {
 };
 
 
+export type QueryReactionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QuerySearchKnowledgeArgs = {
   query: Scalars['String']['input'];
 };
@@ -142,6 +156,11 @@ export type QueryStatesArgs = {
 };
 
 
+export type QueryTechniqueArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type QueryTechniquesArgs = {
   search?: InputMaybe<Scalars['String']['input']>;
 };
@@ -154,8 +173,12 @@ export type QueryTransitionArgs = {
 export type Reaction = {
   __typename?: 'Reaction';
   category: Scalars['String']['output'];
+  /** @deprecated Use editorialStatus. */
+  contentStatus: Scalars['String']['output'];
   description: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   name: Scalars['String']['output'];
   tactileCues: Array<Scalars['String']['output']>;
   visualCues: Array<Scalars['String']['output']>;
@@ -172,7 +195,11 @@ export type SearchHit = {
 export type Source = {
   __typename?: 'Source';
   authorOrInstructor?: Maybe<Scalars['String']['output']>;
+  /** @deprecated Use editorialStatus. */
+  contentStatus: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   reviewNotes: Scalars['String']['output'];
   sourceType: Scalars['String']['output'];
   title: Scalars['String']['output'];
@@ -182,10 +209,13 @@ export type Source = {
 export type State = {
   __typename?: 'State';
   category: Scalars['String']['output'];
+  /** @deprecated Use editorialStatus. */
   contentStatus: Scalars['String']['output'];
   controlObjective: Scalars['String']['output'];
   description: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   name: Scalars['String']['output'];
   perspective: Scalars['String']['output'];
   position?: Maybe<Position>;
@@ -204,59 +234,124 @@ export type Technique = {
   aliases: Array<Scalars['String']['output']>;
   applicability: Array<Scalars['String']['output']>;
   category: Scalars['String']['output'];
+  /** @deprecated Use editorialStatus. */
+  contentStatus: Scalars['String']['output'];
+  contexts: Array<Transition>;
   description: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
   executionCues: Array<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
   name: Scalars['String']['output'];
 };
 
 export type Transition = {
   __typename?: 'Transition';
+  /** @deprecated Use editorialStatus. */
+  contentStatus: Scalars['String']['output'];
   description: Scalars['String']['output'];
   destination: State;
+  editorialStatus: Scalars['String']['output'];
   energyDemand?: Maybe<Scalars['Int']['output']>;
   executionNotes: Scalars['String']['output'];
   expectedOutcome: Scalars['String']['output'];
   failureConsiderations: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   inversionRequired?: Maybe<Scalars['Boolean']['output']>;
+  lifecycleStatus: Scalars['String']['output'];
   prerequisites: Array<Prerequisite>;
   reaction?: Maybe<Reaction>;
+  recognitionCues: Array<Scalars['String']['output']>;
   scrambleIntensity?: Maybe<Scalars['Int']['output']>;
   source: State;
   technicalDifficulty?: Maybe<Scalars['Int']['output']>;
   technique: Technique;
 };
 
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type GraphNeighborhoodQueryVariables = Exact<{
+  id: string | number;
+  depth: number;
+  category?: string | null | undefined;
+  direction: string;
+}>;
+
+
+export type GraphNeighborhoodQuery = { graphNeighborhood: { truncated: boolean, states: Array<{ id: string, name: string, description: string, perspective: string, category: string, controlObjective: string, recognitionCues: Array<string>, terminal: boolean, editorialStatus: string, lifecycleStatus: string, position: { id: string, name: string } | null }>, transitions: Array<{ transition: { id: string, description: string, recognitionCues: Array<string>, executionNotes: string, expectedOutcome: string, failureConsiderations: string, scrambleIntensity: number | null, energyDemand: number | null, technicalDifficulty: number | null, inversionRequired: boolean | null, editorialStatus: string, lifecycleStatus: string, source: { id: string, name: string }, destination: { id: string, name: string, perspective: string, category: string, description: string, controlObjective: string, terminal: boolean, position: { id: string, name: string } | null }, technique: { id: string, name: string, category: string, description: string, executionCues: Array<string> }, reaction: { id: string, name: string, category: string, description: string, visualCues: Array<string>, tactileCues: Array<string> } | null, prerequisites: Array<{ id: string, name: string, description: string }> } }> } };
+
+export type GraphStartsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GraphStartsQuery = { states: Array<{ id: string, name: string, perspective: string, category: string }> };
+
+export type CurriculumQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CurriculumQuery = { positions: Array<{ id: string, name: string, category: string, description: string }>, states: Array<{ id: string, name: string, perspective: string, category: string, description: string, controlObjective: string, terminal: boolean, position: { id: string } | null }> };
+
+export type ExploreQueryVariables = Exact<{
+  id: string | number;
+}>;
+
+
+export type ExploreQuery = { state: { id: string, name: string, description: string, perspective: string, category: string, controlObjective: string, recognitionCues: Array<string>, terminal: boolean, position: { id: string } | null, transitions: Array<{ id: string, description: string, executionNotes: string, expectedOutcome: string, failureConsiderations: string, scrambleIntensity: number | null, energyDemand: number | null, technique: { id: string, name: string, category: string, description: string, executionCues: Array<string> }, reaction: { id: string, name: string, category: string, visualCues: Array<string>, tactileCues: Array<string> } | null, prerequisites: Array<{ id: string, name: string, description: string }>, destination: { id: string, name: string, perspective: string, category: string, description: string, controlObjective: string, terminal: boolean, position: { id: string } | null } }> } | null };
+
 export type CurriculumPositionsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type CurriculumPositionsQuery = { __typename?: 'Query', positions: Array<{ __typename?: 'Position', id: string, name: string, description: string, category: string }>, states: Array<{ __typename?: 'State', id: string, name: string, description: string, perspective: string, category: string, controlObjective: string, terminal: boolean }> };
+export type CurriculumPositionsQuery = { positions: Array<{ id: string, name: string, description: string, category: string }>, states: Array<{ id: string, name: string, description: string, perspective: string, category: string, controlObjective: string, terminal: boolean }> };
 
 export type StateExploreQueryVariables = Exact<{
-  id: Scalars['ID']['input'];
+  id: string | number;
 }>;
 
 
-export type StateExploreQuery = { __typename?: 'Query', state?: { __typename?: 'State', id: string, name: string, description: string, perspective: string, category: string, controlObjective: string, recognitionCues: Array<string>, terminal: boolean, position?: { __typename?: 'Position', id: string, name: string, category: string } | null, transitions: Array<{ __typename?: 'Transition', id: string, description: string, executionNotes: string, expectedOutcome: string, failureConsiderations: string, scrambleIntensity?: number | null, energyDemand?: number | null, technicalDifficulty?: number | null, inversionRequired?: boolean | null, source: { __typename?: 'State', id: string, name: string }, destination: { __typename?: 'State', id: string, name: string, perspective: string, category: string }, technique: { __typename?: 'Technique', id: string, name: string, category: string, description: string, executionCues: Array<string> }, reaction?: { __typename?: 'Reaction', id: string, name: string, category: string, visualCues: Array<string>, tactileCues: Array<string> } | null, prerequisites: Array<{ __typename?: 'Prerequisite', id: string, name: string, description: string }> }> } | null };
+export type StateExploreQuery = { state: { id: string, name: string, description: string, perspective: string, category: string, controlObjective: string, recognitionCues: Array<string>, terminal: boolean, editorialStatus: string, lifecycleStatus: string, position: { id: string, name: string, category: string } | null, transitions: Array<{ id: string, description: string, executionNotes: string, expectedOutcome: string, failureConsiderations: string, scrambleIntensity: number | null, energyDemand: number | null, technicalDifficulty: number | null, inversionRequired: boolean | null, editorialStatus: string, lifecycleStatus: string, source: { id: string, name: string }, destination: { id: string, name: string, perspective: string, category: string }, technique: { id: string, name: string, category: string, description: string, executionCues: Array<string> }, reaction: { id: string, name: string, category: string, visualCues: Array<string>, tactileCues: Array<string> } | null, prerequisites: Array<{ id: string, name: string, description: string }> }> } | null };
 
 export type NeighborhoodQueryVariables = Exact<{
-  stateId: Scalars['ID']['input'];
-  depth: Scalars['Int']['input'];
-  category?: InputMaybe<Scalars['String']['input']>;
-  direction: Scalars['String']['input'];
+  stateId: string | number;
+  depth: number;
+  category?: string | null | undefined;
+  direction: string;
 }>;
 
 
-export type NeighborhoodQuery = { __typename?: 'Query', graphNeighborhood: { __typename?: 'GraphNeighborhood', states: Array<{ __typename?: 'State', id: string, name: string, perspective: string, category: string }>, transitions: Array<{ __typename?: 'NeighborhoodTransition', transition: { __typename?: 'Transition', id: string, source: { __typename?: 'State', id: string, name: string }, destination: { __typename?: 'State', id: string, name: string }, technique: { __typename?: 'Technique', id: string, name: string, category: string }, reaction?: { __typename?: 'Reaction', id: string, name: string } | null } }> } };
+export type NeighborhoodQuery = { graphNeighborhood: { truncated: boolean, states: Array<{ id: string, name: string, perspective: string, category: string }>, transitions: Array<{ transition: { id: string, source: { id: string, name: string }, destination: { id: string, name: string }, technique: { id: string, name: string, category: string }, reaction: { id: string, name: string } | null } }> } };
+
+export type TechniqueContextsQueryVariables = Exact<{
+  id: string | number;
+}>;
+
+
+export type TechniqueContextsQuery = { technique: { id: string, name: string, editorialStatus: string, lifecycleStatus: string, contexts: Array<{ id: string, source: { id: string, name: string }, destination: { id: string, name: string }, technique: { id: string, name: string } }> } | null };
+
+export type ReactionByIdQueryVariables = Exact<{
+  id: string | number;
+}>;
+
+
+export type ReactionByIdQuery = { reaction: { id: string, name: string, editorialStatus: string, lifecycleStatus: string } | null };
 
 export type FindRoutesQueryVariables = Exact<{
-  from: Scalars['ID']['input'];
-  to: Scalars['ID']['input'];
-  maxDepth: Scalars['Int']['input'];
-  maxResults: Scalars['Int']['input'];
-  avoidInversion: Scalars['Boolean']['input'];
+  from: string | number;
+  to: string | number;
+  maxDepth: number;
+  maxResults: number;
+  avoidInversion: boolean;
 }>;
 
 
-export type FindRoutesQuery = { __typename?: 'Query', findPaths: { __typename?: 'PathResult', truncated: boolean, paths: Array<{ __typename?: 'Path', states: Array<{ __typename?: 'State', id: string, name: string }>, transitions: Array<{ __typename?: 'Transition', id: string, technique: { __typename?: 'Technique', name: string }, reaction?: { __typename?: 'Reaction', name: string } | null }> }> } };
+export type FindRoutesQuery = { findPaths: { truncated: boolean, paths: Array<{ states: Array<{ id: string, name: string }>, transitions: Array<{ id: string, technique: { name: string }, reaction: { name: string } | null }> }> } };
+
+export type PositionLibraryQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type PositionLibraryQuery = { positions: Array<{ id: string, name: string, category: string, description: string }>, states: Array<{ id: string, name: string, perspective: string, category: string, position: { id: string } | null }> };
+
+export type TechniqueLibraryQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type TechniqueLibraryQuery = { techniques: Array<{ id: string, name: string, category: string, description: string, aliases: Array<string>, executionCues: Array<string>, applicability: Array<string> }> };

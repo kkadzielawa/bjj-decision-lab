@@ -1,83 +1,83 @@
 {
   "schema_version": "1.0.0",
-  "content_version": "2026.12.21",
+  "content_version": "2026.12.22",
   "positions": [
     {
       "id": "closed-guard",
       "name": "Closed guard",
       "description": "Closed guard positional family. Initial curriculum content is a draft.",
       "category": "GUARD",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "open-guard",
       "name": "Open guard",
       "description": "Open guard positional family. Initial curriculum content is a draft.",
       "category": "GUARD",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "half-guard",
       "name": "Half guard",
       "description": "Half guard positional family. Initial curriculum content is a draft.",
       "category": "GUARD",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "side-control",
       "name": "Side control",
       "description": "Side control positional family. Initial curriculum content is a draft.",
       "category": "PIN",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "mount",
       "name": "Mount",
       "description": "Mount positional family. Initial curriculum content is a draft.",
       "category": "PIN",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "back-control",
       "name": "Back control",
       "description": "Back control positional family. Initial curriculum content is a draft.",
       "category": "BACK",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "turtle",
       "name": "Turtle",
       "description": "Turtle positional family. Initial curriculum content is a draft.",
       "category": "TURTLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "standing-clinch",
       "name": "Standing clinch",
       "description": "Standing clinch positional family. Initial curriculum content is a draft.",
       "category": "STANDING",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "front-headlock",
       "name": "Front headlock",
       "description": "Front headlock positional family. Initial curriculum content is a draft.",
       "category": "FRONT_HEADLOCK",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "guard-recovery",
       "name": "Guard recovery",
       "description": "Guard recovery positional family. Initial curriculum content is a draft.",
       "category": "RECOVERY",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     }
   ],
   "states": [
     {
       "id": "closed-guard-bottom",
-      "name": "Closed guard bottom \u2014 neutral posture",
-      "description": "Closed guard bottom \u2014 neutral posture. Outcome is conditional on control and opponent response.",
+      "name": "Closed guard bottom — neutral posture",
+      "description": "Closed guard bottom — neutral posture. Outcome is conditional on control and opponent response.",
       "position_id": "closed-guard",
       "perspective": "BOTTOM",
       "category": "STABLE_POSITION",
@@ -86,13 +86,13 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
       "id": "closed-guard-posture-broken",
-      "name": "Closed guard bottom \u2014 posture broken",
-      "description": "Closed guard bottom \u2014 posture broken. Outcome is conditional on control and opponent response.",
+      "name": "Closed guard bottom — posture broken",
+      "description": "Closed guard bottom — posture broken. Outcome is conditional on control and opponent response.",
       "position_id": "closed-guard",
       "perspective": "BOTTOM",
       "category": "STABLE_POSITION",
@@ -101,7 +101,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -116,7 +116,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -131,7 +131,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -146,7 +146,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -161,7 +161,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -176,7 +176,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -191,7 +191,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -206,7 +206,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -221,7 +221,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -236,7 +236,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -251,7 +251,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -266,7 +266,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -281,37 +281,45 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
       "id": "back-control-attacker",
       "name": "Back control attacker",
-      "description": "Back control attacker. Outcome is conditional on control and opponent response.",
+      "description": "Attacker controls the opponent from the back. Maintain connection, read hand-fighting and hook changes, and treat every submission as conditional.",
       "position_id": "back-control",
       "perspective": "ATTACKER",
       "category": "STABLE_POSITION",
-      "control_objective": "Maintain or improve positional control while recognizing the next response.",
-      "recognition_cues": [],
+      "control_objective": "Maintain chest-to-back and hip connection when available, control the hand-fight, and recognize an attack or positional transition window.",
+      "recognition_cues": [
+        "Chest-to-back connection and hip control.",
+        "Opponent hand-fights toward the neck.",
+        "A hook is cleared or positional connection is lost."
+      ],
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
       "id": "back-control-defender",
       "name": "Back control defender",
-      "description": "Back control defender. Outcome is conditional on control and opponent response.",
+      "description": "Defender is being controlled from the back. Protect the neck and address the immediate choking arm before choosing a recovery.",
       "position_id": "back-control",
       "perspective": "DEFENDER",
       "category": "DEFENSIVE_EMERGENCY",
-      "control_objective": "Maintain or improve positional control while recognizing the next response.",
-      "recognition_cues": [],
+      "control_objective": "Protect the neck first, control the immediate choking threat, then assess hook position, frames, and available recovery space.",
+      "recognition_cues": [
+        "A choking arm is approaching the neck.",
+        "A controlling hook is cleared.",
+        "The opponent is turning toward mount."
+      ],
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -326,13 +334,13 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
       "id": "standing-clinch-neutral",
-      "name": "Standing clinch \u2014 neutral",
-      "description": "Standing clinch \u2014 neutral. Outcome is conditional on control and opponent response.",
+      "name": "Standing clinch — neutral",
+      "description": "Standing clinch — neutral. Outcome is conditional on control and opponent response.",
       "position_id": "standing-clinch",
       "perspective": "NEUTRAL",
       "category": "STABLE_POSITION",
@@ -341,7 +349,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -356,13 +364,13 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
       "id": "hip-bump-sweep-result",
-      "name": "Hip bump sweep result \u2014 mount top",
-      "description": "Hip bump sweep result \u2014 mount top. Outcome is conditional on control and opponent response.",
+      "name": "Hip bump sweep result — mount top",
+      "description": "Hip bump sweep result — mount top. Outcome is conditional on control and opponent response.",
       "position_id": "mount",
       "perspective": "TOP",
       "category": "TRANSITIONAL_POSITION",
@@ -371,7 +379,8 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "DEPRECATED",
       "media_ids": []
     },
     {
@@ -386,7 +395,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": true,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -401,7 +410,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": true,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -416,7 +425,8 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "DEPRECATED",
       "media_ids": []
     },
     {
@@ -431,7 +441,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -446,7 +456,7 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
     },
     {
@@ -461,8 +471,85 @@
       "control_points": [],
       "common_mistakes": [],
       "terminal": false,
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": []
+    },
+    {
+      "control_points": [],
+      "common_mistakes": [],
+      "media_ids": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "id": "back-control-choke-control",
+      "name": "Rear naked choke control",
+      "description": "A nonterminal submission-control state. Neck access and positional connection are present, but control alone is not a completed submission.",
+      "position_id": "back-control",
+      "perspective": "ATTACKER",
+      "category": "SUBMISSION_CONTROL",
+      "control_objective": "Maintain controlled position, recognize the defender response, and stop immediately on a tap or referee stoppage.",
+      "recognition_cues": [
+        "Neck access is available without losing chest-to-back connection.",
+        "The defender is still actively hand-fighting."
+      ],
+      "terminal": false
+    },
+    {
+      "control_points": [],
+      "common_mistakes": [],
+      "media_ids": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "id": "back-control-submission-outcome",
+      "name": "Rear naked choke submission outcome",
+      "description": "A terminal outcome is recorded only after an explicit tap or referee stoppage. A submission-control state by itself is not a finish.",
+      "position_id": "back-control",
+      "perspective": "ATTACKER",
+      "category": "TERMINAL_OUTCOME",
+      "control_objective": "Stop applying submission pressure as soon as the opponent taps or the referee stops the action.",
+      "recognition_cues": [
+        "Opponent taps or the referee stops the exchange."
+      ],
+      "terminal": true
+    },
+    {
+      "control_points": [],
+      "common_mistakes": [],
+      "media_ids": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "id": "back-control-defender-neck-defense",
+      "name": "Back control neck defense",
+      "description": "An intermediate defensive state for protecting the neck and controlling the immediate choking arm before attempting a positional change.",
+      "position_id": "back-control",
+      "perspective": "DEFENDER",
+      "category": "DEFENSIVE_EMERGENCY",
+      "control_objective": "Protect the neck first, control the immediate choking threat, then assess hook position and available space.",
+      "recognition_cues": [
+        "A choking arm is approaching the neck.",
+        "The defender is still attached to back control.",
+        "A hook or hip connection may be loosening."
+      ],
+      "terminal": false
+    },
+    {
+      "control_points": [],
+      "common_mistakes": [],
+      "media_ids": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "id": "back-control-mount-transition-defense",
+      "name": "Back control to mount transition defense",
+      "description": "The opponent is moving toward mount. Keep the neck protected and track inside frames while assessing whether a guard recovery is available.",
+      "position_id": "mount",
+      "perspective": "DEFENDER",
+      "category": "DEFENSIVE_EMERGENCY",
+      "control_objective": "Protect the neck and maintain defensive structure; recover guard only when the required space and position are present.",
+      "recognition_cues": [
+        "The opponent turns toward a mount transition.",
+        "The opponent begins to settle above the hips.",
+        "Space opens near the knee line."
+      ],
+      "terminal": false
     }
   ],
   "reactions": [
@@ -474,7 +561,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "hand-post",
@@ -484,7 +571,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "drives-forward",
@@ -494,7 +581,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "regains-posture",
@@ -504,7 +591,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "arm-crosses-center",
@@ -514,7 +601,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "stands-in-guard",
@@ -524,7 +611,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "arm-extends",
@@ -534,7 +621,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "begins-stacking",
@@ -544,7 +631,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "turns-away",
@@ -554,7 +641,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "squares-up",
@@ -564,7 +651,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "loses-arm-isolation",
@@ -574,7 +661,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "clears-hook",
@@ -584,7 +671,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "frames-hip",
@@ -594,7 +681,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "knee-line-clears",
@@ -604,7 +691,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "underhook-isolated",
@@ -614,7 +701,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "neck-defense-established",
@@ -624,7 +711,7 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "opponent-post-fails",
@@ -634,7 +721,127 @@
       "visual_cues": [],
       "tactile_cues": [],
       "aliases": [],
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
+    },
+    {
+      "id": "opponent-hand-fights-neck",
+      "name": "Opponent hand-fights at neck control",
+      "description": "The opponent uses their hands to prevent neck access; retain position and reassess rather than treating the choke as secured.",
+      "category": "SUBMISSION_DEFENSE",
+      "visual_cues": [
+        "Hands move between the choking arm and neck."
+      ],
+      "tactile_cues": [
+        "The opponent is actively controlling or peeling at the attacking arm."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "neck-access-opens",
+      "name": "A controlled neck-entry window opens",
+      "description": "Hand-fighting creates a possible neck-entry window; the attacker still needs stable connection and control.",
+      "category": "GRIP_CHANGE",
+      "visual_cues": [
+        "The defender’s hands move away from the neck-entry path."
+      ],
+      "tactile_cues": [
+        "The neck-entry path becomes available without losing the back connection."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "submission-stop-signal",
+      "name": "Opponent taps or referee stops the action",
+      "description": "An explicit tap or referee stoppage ends the submission attempt. Stop applying pressure immediately.",
+      "category": "SUBMISSION_OUTCOME",
+      "visual_cues": [
+        "A clear tap or referee stoppage."
+      ],
+      "tactile_cues": [
+        "A clear tap."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "choking-arm-reaches-neck",
+      "name": "Opponent brings the choking arm toward the neck",
+      "description": "The opponent is creating an immediate neck threat; prioritize protection and arm control before changing position.",
+      "category": "GRIP_CHANGE",
+      "visual_cues": [
+        "The choking arm moves toward the neck."
+      ],
+      "tactile_cues": [
+        "Pressure or contact develops near the neck."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "hook-control-cleared",
+      "name": "A controlling hook is cleared",
+      "description": "A hook no longer controls the defender’s hip. Reassess neck safety, upper-body connection, and available space before turning.",
+      "category": "ESCAPE_ATTEMPT",
+      "visual_cues": [
+        "One hook is no longer attached at the hip."
+      ],
+      "tactile_cues": [
+        "A hook or hip connection has loosened."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "mount-transition-attempt",
+      "name": "Opponent turns toward a mount transition",
+      "description": "The opponent is moving from back control toward mount; the defensive branch remains conditional on neck safety and available frames.",
+      "category": "ESCAPE_ATTEMPT",
+      "visual_cues": [
+        "The opponent turns toward the hips and begins to move over the defender."
+      ],
+      "tactile_cues": [
+        "Pressure shifts toward a top mount transition."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "mount-transition-space-opens",
+      "name": "Space opens during the mount transition",
+      "description": "A possible guard-recovery window appears; confirm that neck protection and knee-line space are present before moving.",
+      "category": "DISTANCE_CHANGE",
+      "visual_cues": [
+        "A gap opens near the defender’s knee line."
+      ],
+      "tactile_cues": [
+        "Pressure eases enough to create room for a protected turn."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "back-connection-lost",
+      "name": "Chest-to-back connection is lost",
+      "description": "The attacker no longer has a stable back connection; choose an appropriate recovery or neutral reset based on the resulting position.",
+      "category": "CONTROL_LOSS",
+      "visual_cues": [
+        "The attacker is no longer behind with a stable connection."
+      ],
+      "tactile_cues": [
+        "Chest-to-back connection breaks."
+      ],
+      "aliases": [],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
     }
   ],
   "techniques": [
@@ -651,7 +858,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -668,7 +875,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -685,7 +892,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -702,7 +909,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -719,7 +926,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -736,7 +943,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -753,7 +960,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -770,7 +977,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -787,7 +994,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -804,7 +1011,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -821,7 +1028,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -838,7 +1045,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -855,7 +1062,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -872,7 +1079,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -889,7 +1096,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -906,7 +1113,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -923,7 +1130,7 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -940,7 +1147,171 @@
       "execution_cues": [],
       "common_mistakes": [],
       "concept_ids": [],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
+      "media_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "back-control-retention",
+      "name": "Retain back control",
+      "description": "Maintain the back connection while reading hand-fighting and hook changes; no submission is implied.",
+      "category": "RETENTION",
+      "aliases": [],
+      "applicability": [
+        "NO_GI"
+      ],
+      "difficulty": null,
+      "execution_cues": [
+        "Keep chest-to-back connection when available.",
+        "Track hand-fighting and hook position before switching to an attack."
+      ],
+      "common_mistakes": [
+        "Treating neck access as a completed submission.",
+        "Following a lost connection without reassessing position."
+      ],
+      "concept_ids": [
+        "chest-back-connection",
+        "hip-control"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "rear-naked-choke",
+      "name": "Rear naked choke",
+      "description": "A back-control submission option whose availability depends on connection, neck access, and the defender’s response.",
+      "category": "SUBMISSION",
+      "aliases": [
+        "RNC"
+      ],
+      "applicability": [
+        "NO_GI"
+      ],
+      "difficulty": null,
+      "execution_cues": [
+        "Use only when neck access and positional control are present.",
+        "Stop immediately on a tap or referee stoppage."
+      ],
+      "common_mistakes": [
+        "Treating a setup as a completed submission.",
+        "Continuing pressure after a tap or referee stoppage."
+      ],
+      "concept_ids": [
+        "chest-back-connection",
+        "hip-control"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "protect-neck-and-control-arm",
+      "name": "Protect neck and control choking arm",
+      "description": "Defensive response focused on neck protection and control of the immediate choking arm before attempting to turn.",
+      "category": "CONTROL",
+      "aliases": [],
+      "applicability": [
+        "NO_GI"
+      ],
+      "difficulty": null,
+      "execution_cues": [
+        "Prioritize neck protection.",
+        "Control the immediate choking arm before attempting a positional change."
+      ],
+      "common_mistakes": [
+        "Turning before addressing the choking threat.",
+        "Assuming a hook clear makes the position safe."
+      ],
+      "concept_ids": [
+        "inside-control",
+        "frames"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "mount-transition-defense",
+      "name": "Defend the mount transition",
+      "description": "A conditional defensive response while the opponent moves toward mount; keep the neck protected and assess inside frames and space.",
+      "category": "RETENTION",
+      "aliases": [],
+      "applicability": [
+        "NO_GI"
+      ],
+      "difficulty": null,
+      "execution_cues": [
+        "Keep neck protection while tracking the opponent’s hips.",
+        "Use guard recovery only if the required space is available."
+      ],
+      "common_mistakes": [
+        "Reaching away from neck protection without a clear opening.",
+        "Assuming a mount transition has been stopped."
+      ],
+      "concept_ids": [
+        "inside-control",
+        "frames",
+        "hip-control"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "advance-to-mount",
+      "name": "Advance to mount",
+      "description": "A positional transition available only when upper-body connection and the opponent’s movement permit a controlled top transition.",
+      "category": "POSITIONAL_ADVANCE",
+      "aliases": [],
+      "applicability": [
+        "NO_GI"
+      ],
+      "difficulty": null,
+      "execution_cues": [
+        "Confirm the mount-transition window before advancing.",
+        "Preserve upper-body control while changing position."
+      ],
+      "common_mistakes": [
+        "Advancing after positional connection is already lost.",
+        "Treating a conditional transition as guaranteed."
+      ],
+      "concept_ids": [
+        "chest-back-connection",
+        "hip-control"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "reset-after-back-control-loss",
+      "name": "Reset after back-control loss",
+      "description": "A conditional reset option when the back connection is gone and both partners can return to a neutral exchange.",
+      "category": "RESET",
+      "aliases": [],
+      "applicability": [
+        "NO_GI"
+      ],
+      "difficulty": null,
+      "execution_cues": [
+        "Reassess the resulting position before disengaging.",
+        "Use a neutral reset only when both partners can safely disengage."
+      ],
+      "common_mistakes": [
+        "Resetting while a positional threat is still active."
+      ],
+      "concept_ids": [
+        "base",
+        "posture"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
       "media_ids": [],
       "source_ids": []
     }
@@ -951,28 +1322,76 @@
       "name": "Arm isolation maintained",
       "description": "Maintain control of the target arm through the transition.",
       "category": "CONTROL",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "hip-angle-available",
       "name": "Hip angle available",
       "description": "Create enough angle to align the attack or sweep.",
       "category": "POSITION",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "stable-base",
       "name": "Stable base established",
       "description": "Maintain a stable base before committing weight.",
       "category": "BALANCE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "chest-back-connection-condition",
       "name": "Chest-to-back connection",
       "description": "Connect chest and hips to the opponent before settling back control.",
       "category": "CONTROL",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
+    },
+    {
+      "id": "neck-entry-window-condition",
+      "name": "Controlled neck-entry window",
+      "description": "A controlled entry path is available while positional connection remains; neck access is not assumed.",
+      "category": "CONTROL",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "neck-threat-controlled-condition",
+      "name": "Neck threat controlled",
+      "description": "The immediate choking arm is controlled and the defender’s neck is protected before turning or changing position.",
+      "category": "CONTROL",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "guard-recovery-space-condition",
+      "name": "Space for protected guard recovery",
+      "description": "The available space and knee-line position permit a protected turn into guard without ignoring an active neck threat.",
+      "category": "POSITION",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "mount-transition-window-condition",
+      "name": "Controlled mount-transition window",
+      "description": "Upper-body control and opponent position permit a conditional transition to mount while connection remains.",
+      "category": "CONTROL",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "submission-control-maintained-condition",
+      "name": "Submission control remains stable",
+      "description": "Submission control remains stable; a terminal submission outcome still requires an explicit tap or referee stoppage.",
+      "category": "CONTROL",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
+    },
+    {
+      "id": "inside-frame-access-condition",
+      "name": "Inside-frame access",
+      "description": "The defender can maintain or recover inside frames while the opponent attempts the mount transition.",
+      "category": "POSITION",
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE"
     }
   ],
   "concepts": [
@@ -981,56 +1400,56 @@
       "name": "Base",
       "description": "Base as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "posture",
       "name": "Posture",
       "description": "Posture as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "frames",
       "name": "Frames",
       "description": "Frames as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "hip-control",
       "name": "Hip control",
       "description": "Hip control as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "off-balancing",
       "name": "Off-balancing",
       "description": "Off-balancing as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "elbow-isolation",
       "name": "Elbow isolation",
       "description": "Elbow isolation as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "inside-control",
       "name": "Inside control",
       "description": "Inside control as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     },
     {
       "id": "chest-back-connection",
       "name": "Chest-to-back connection",
       "description": "Chest-to-back connection as a reusable grappling principle.",
       "category": "PRINCIPLE",
-      "content_status": "DRAFT"
+      "editorial_status": "DRAFT"
     }
   ],
   "transitions": [
@@ -1063,7 +1482,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1091,7 +1510,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1125,7 +1544,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1153,7 +1572,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1181,7 +1600,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1212,7 +1631,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1246,7 +1665,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1279,7 +1698,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1307,7 +1726,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1335,7 +1754,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1368,7 +1787,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1401,7 +1820,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1429,7 +1848,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1463,7 +1882,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1491,7 +1910,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1519,7 +1938,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1547,7 +1966,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1581,7 +2000,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1614,7 +2033,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1642,7 +2061,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1670,7 +2089,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1698,7 +2117,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1726,7 +2145,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1754,7 +2173,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1782,7 +2201,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1810,7 +2229,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1820,11 +2239,14 @@
       "destination_state_id": "back-control-recovery",
       "technique_id": "recover-guard",
       "reaction_id": "clears-hook",
-      "prerequisite_ids": [],
+      "prerequisite_ids": [
+        "neck-threat-controlled-condition",
+        "guard-recovery-space-condition"
+      ],
       "concept_ids": [],
-      "description": "Address the choking arm and clear control before turning.",
+      "description": "Address the choking arm first; turn into recovery only if the controlling hook is cleared and space is available.",
       "recognition_cues": [],
-      "execution_notes": "Address the choking arm and clear control before turning.",
+      "execution_notes": "Address the choking arm first; turn into recovery only if the controlling hook is cleared and space is available.",
       "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
       "failure_considerations": "If the required control is lost, prioritize a stable recovery or reset.",
       "scramble_intensity": null,
@@ -1838,7 +2260,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1848,11 +2270,14 @@
       "destination_state_id": "open-guard-bottom",
       "technique_id": "recover-guard",
       "reaction_id": "clears-hook",
-      "prerequisite_ids": [],
+      "prerequisite_ids": [
+        "neck-threat-controlled-condition",
+        "guard-recovery-space-condition"
+      ],
       "concept_ids": [],
-      "description": "Turn into a protected guard recovery once hooks are cleared.",
+      "description": "Turn into open guard only after the neck threat is controlled and the hook/hip position leaves recovery space.",
       "recognition_cues": [],
-      "execution_notes": "Turn into a protected guard recovery once hooks are cleared.",
+      "execution_notes": "Turn into open guard only after the neck threat is controlled and the hook/hip position leaves recovery space.",
       "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
       "failure_considerations": "If the required control is lost, prioritize a stable recovery or reset.",
       "scramble_intensity": null,
@@ -1866,7 +2291,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1894,7 +2319,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1922,7 +2347,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1950,7 +2375,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -1978,7 +2403,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2006,7 +2431,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2016,11 +2441,14 @@
       "destination_state_id": "back-control-recovery",
       "technique_id": "recover-guard",
       "reaction_id": "turns-away",
-      "prerequisite_ids": [],
+      "prerequisite_ids": [
+        "neck-threat-controlled-condition",
+        "guard-recovery-space-condition"
+      ],
       "concept_ids": [],
-      "description": "Move toward the safe side after addressing the choking arm.",
+      "description": "After addressing the choking arm, turn toward a protected recovery only when the position creates enough space.",
       "recognition_cues": [],
-      "execution_notes": "Move toward the safe side after addressing the choking arm.",
+      "execution_notes": "After addressing the choking arm, turn toward a protected recovery only when the position creates enough space.",
       "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
       "failure_considerations": "If the required control is lost, prioritize a stable recovery or reset.",
       "scramble_intensity": null,
@@ -2034,7 +2462,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2062,7 +2490,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2090,7 +2518,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2124,7 +2552,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2157,7 +2585,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2185,7 +2613,7 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
     },
@@ -2213,9 +2641,350 @@
       "rulesets": [
         "NO_GI"
       ],
-      "content_status": "DRAFT",
+      "editorial_status": "DRAFT",
       "media_ids": [],
       "source_ids": []
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-retain",
+      "source_state_id": "back-control-attacker",
+      "destination_state_id": "back-control-attacker",
+      "technique_id": "back-control-retention",
+      "reaction_id": "opponent-hand-fights-neck",
+      "prerequisite_ids": [
+        "chest-back-connection-condition"
+      ],
+      "concept_ids": [],
+      "description": "Retain the chest-to-back connection while the opponent hand-fights. Reassess hook control and do not treat neck access as a finish.",
+      "execution_notes": "Maintain connection when available and track the defender’s hands and hook position before changing attacks."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-rnc-setup",
+      "source_state_id": "back-control-attacker",
+      "destination_state_id": "back-control-choke-control",
+      "technique_id": "rear-naked-choke",
+      "reaction_id": "neck-access-opens",
+      "prerequisite_ids": [
+        "chest-back-connection-condition",
+        "neck-entry-window-condition"
+      ],
+      "concept_ids": [],
+      "description": "Move to a nonterminal submission-control state only when neck access and back connection are both present.",
+      "execution_notes": "Treat this as a controlled setup, not a completed submission. Stop immediately on a tap or referee stoppage."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-rnc-finish",
+      "source_state_id": "back-control-choke-control",
+      "destination_state_id": "back-control-submission-outcome",
+      "technique_id": "rear-naked-choke",
+      "reaction_id": "submission-stop-signal",
+      "prerequisite_ids": [
+        "submission-control-maintained-condition"
+      ],
+      "concept_ids": [],
+      "description": "Record a terminal submission outcome only after an explicit tap or referee stoppage.",
+      "execution_notes": "Stop applying pressure immediately when the opponent taps or the referee stops the action."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-rnc-reassess",
+      "source_state_id": "back-control-choke-control",
+      "destination_state_id": "back-control-attacker",
+      "technique_id": "back-control-retention",
+      "reaction_id": "neck-defense-established",
+      "prerequisite_ids": [
+        "chest-back-connection-condition"
+      ],
+      "concept_ids": [],
+      "description": "When the defender establishes neck defense, return to positional control and reassess rather than forcing the submission.",
+      "execution_notes": "Release the submission attempt as required and re-evaluate connection, hand-fighting, and available options."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-advance-mount",
+      "source_state_id": "back-control-attacker",
+      "destination_state_id": "mount-top",
+      "technique_id": "advance-to-mount",
+      "reaction_id": "hook-control-cleared",
+      "prerequisite_ids": [
+        "mount-transition-window-condition"
+      ],
+      "concept_ids": [],
+      "description": "Advance toward mount only when the hook change and upper-body position leave a controlled transition window.",
+      "execution_notes": "Preserve upper-body connection during the conditional transition; otherwise retain or recover the position."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-reset",
+      "source_state_id": "back-control-attacker",
+      "destination_state_id": "neutral-reset",
+      "technique_id": "reset-after-back-control-loss",
+      "reaction_id": "back-connection-lost",
+      "prerequisite_ids": [],
+      "concept_ids": [],
+      "description": "If back control is lost, choose a neutral reset only when the resulting position permits both partners to disengage safely.",
+      "execution_notes": "Reassess the actual position before resetting; use the appropriate positional branch if a threat remains."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-protect-neck",
+      "source_state_id": "back-control-defender",
+      "destination_state_id": "back-control-defender-neck-defense",
+      "technique_id": "protect-neck-and-control-arm",
+      "reaction_id": "choking-arm-reaches-neck",
+      "prerequisite_ids": [],
+      "concept_ids": [],
+      "description": "Protect the neck and control the immediate choking arm before attempting to clear a hook or turn.",
+      "execution_notes": "Prioritize neck protection and arm control; do not assume that a hook change alone makes the position safe."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-defender-recover-guard",
+      "source_state_id": "back-control-defender-neck-defense",
+      "destination_state_id": "back-control-recovery",
+      "technique_id": "recover-guard",
+      "reaction_id": "hook-control-cleared",
+      "prerequisite_ids": [
+        "neck-threat-controlled-condition",
+        "guard-recovery-space-condition"
+      ],
+      "concept_ids": [],
+      "description": "Consider a protected guard recovery only after the choking threat is controlled and sufficient space is present.",
+      "execution_notes": "Clear the controlling hook and turn only when the neck is protected and the recovery space is available."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-defender-mount-defense",
+      "source_state_id": "back-control-defender",
+      "destination_state_id": "back-control-mount-transition-defense",
+      "technique_id": "mount-transition-defense",
+      "reaction_id": "mount-transition-attempt",
+      "prerequisite_ids": [
+        "neck-threat-controlled-condition",
+        "inside-frame-access-condition"
+      ],
+      "concept_ids": [],
+      "description": "When the opponent turns toward mount, protect the neck and use available inside frames while reassessing the position.",
+      "execution_notes": "Track the opponent’s hips and retain defensive structure; the transition remains conditional."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-mount-defense-retain",
+      "source_state_id": "back-control-mount-transition-defense",
+      "destination_state_id": "back-control-mount-transition-defense",
+      "technique_id": "mount-transition-defense",
+      "reaction_id": "mount-transition-attempt",
+      "prerequisite_ids": [
+        "inside-frame-access-condition"
+      ],
+      "concept_ids": [],
+      "description": "Continue to manage the developing mount transition while inside frames remain available.",
+      "execution_notes": "Maintain defensive structure and reassess whether space has opened for a guard recovery."
+    },
+    {
+      "recognition_cues": [],
+      "expected_outcome": "Conditional positional outcome; opponent response and control determine success.",
+      "failure_considerations": "If the required control or safety condition is absent, do not force the transition; reassess or use an appropriate recovery.",
+      "scramble_intensity": null,
+      "energy_demand": null,
+      "technical_difficulty": null,
+      "flexibility_demand": null,
+      "inversion_required": null,
+      "spinal_loading": null,
+      "positional_commitment": null,
+      "personal_priority": null,
+      "rulesets": [
+        "NO_GI"
+      ],
+      "editorial_status": "DRAFT",
+      "lifecycle_status": "ACTIVE",
+      "media_ids": [],
+      "source_ids": [],
+      "id": "back-control-mount-defense-recover",
+      "source_state_id": "back-control-mount-transition-defense",
+      "destination_state_id": "open-guard-bottom",
+      "technique_id": "recover-guard",
+      "reaction_id": "mount-transition-space-opens",
+      "prerequisite_ids": [
+        "neck-threat-controlled-condition",
+        "guard-recovery-space-condition"
+      ],
+      "concept_ids": [],
+      "description": "Recover to open guard only when the neck is protected and the opponent’s movement creates enough space.",
+      "execution_notes": "Use the available space to turn into a protected guard position; do not force recovery through an active choking threat."
     }
   ],
   "media": [],

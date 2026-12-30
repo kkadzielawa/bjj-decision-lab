@@ -1,0 +1,76 @@
+{
+  "workflow": "CI",
+  "repository": "kkadzielawa/bjj-decision-lab",
+  "run_number": 2,
+  "run_id": 50857916327,
+  "url": "https://github.com/kkadzielawa/bjj-decision-lab/actions/runs/50857916327",
+  "tested_commit": "07f9ce595304d251a76c9fcfc7d2e97ae8e55428",
+  "status": "completed",
+  "conclusion": "success",
+  "job": "verify",
+  "job_conclusion": "success",
+  "steps": [
+    {
+      "name": "Run actions/checkout@v7.0.1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v7.1.0",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install backend dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check backend",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v7.2.0",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install frontend dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Generate and build frontend",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Start Neo4j and API for browser tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Wait for API readiness",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run browser acceptance tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Stop test stack",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "applies_to_local_closure": false,
+  "local_closure_remote_run": "not run: tested working tree is uncommitted; no push/workflow dispatch was performed"
+}

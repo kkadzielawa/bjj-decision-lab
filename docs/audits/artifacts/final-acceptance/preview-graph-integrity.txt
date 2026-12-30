@@ -1,0 +1,50 @@
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownRelationshipTypeWarning} {category: UNRECOGNIZED} {title: The provided relationship type is not in the database.} {description: One of the relationship types in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing relationship type is: ILLUSTRATED_BY)} {position: line: 8, column: 43, offset: 577} for query: "\n            MATCH (source:State)-[:HAS_TRANSITION {owner:'CURATED'}]->\n                  (transition:Transition)-[:LEADS_TO {owner:'CURATED'}]->(destination:State)\n            MATCH (transition)-[:USES {owner:'CURATED'}]->(technique:Technique)\n            OPTIONAL MATCH (transition)-[:TRIGGERED_BY {owner:'CURATED'}]->(reaction:Reaction)\n            OPTIONAL MATCH (transition)-[:REQUIRES {owner:'CURATED'}]->(prerequisite:Prerequisite)\n            OPTIONAL MATCH (transition)-[:RELATED_CONCEPT {owner:'CURATED'}]->(concept:Concept)\n            OPTIONAL MATCH (transition)-[:ILLUSTRATED_BY {owner:'CURATED'}]->(media:Media)\n            OPTIONAL MATCH (transition)-[:SUPPORTED_BY {owner:'CURATED'}]->(source_record:Source)\n            WITH source,transition,destination,technique,reaction,\n                 collect(DISTINCT prerequisite) AS prerequisites,\n                 collect(DISTINCT concept) AS concepts,\n                 collect(DISTINCT media) AS media_items,\n                 collect(DISTINCT source_record) AS sources\n            WHERE \n        transition.owner='CURATED' AND coalesce(transition.lifecycle_status,'ACTIVE')='ACTIVE'\n        AND source.owner='CURATED' AND coalesce(source.lifecycle_status,'ACTIVE')='ACTIVE' AND EXISTS { MATCH (owning_position:Position)-[:HAS_STATE {owner:'CURATED'}]->(source) WHERE owning_position.owner='CURATED' AND coalesce(owning_position.lifecycle_status,'ACTIVE')='ACTIVE' }\n        AND destination.owner='CURATED' AND coalesce(destination.lifecycle_status,'ACTIVE')='ACTIVE' AND EXISTS { MATCH (owning_position:Position)-[:HAS_STATE {owner:'CURATED'}]->(destination) WHERE owning_position.owner='CURATED' AND coalesce(owning_position.lifecycle_status,'ACTIVE')='ACTIVE' }\n        AND technique.owner='CURATED' AND coalesce(technique.lifecycle_status,'ACTIVE')='ACTIVE'\n        AND technique.id=transition.technique_id\n        AND ((transition.reaction_id IS NULL AND reaction IS NULL)\n          OR (transition.reaction_id IS NOT NULL AND reaction IS NOT NULL\n              AND reaction.id=transition.reaction_id AND reaction.owner='CURATED' AND coalesce(reaction.lifecycle_status,'ACTIVE')='ACTIVE'))\n        AND size([item IN prerequisites WHERE item IS NOT NULL])\n            = size(coalesce(transition.prerequisite_ids, []))\n        AND all(item IN [value IN prerequisites WHERE value IS NOT NULL]\n                WHERE item.owner='CURATED' AND coalesce(item.lifecycle_status,'ACTIVE')='ACTIVE' AND item.id IN coalesce(transition.prerequisite_ids, []))\n        AND all(required_id IN coalesce(transition.prerequisite_ids, [])\n                WHERE any(item IN [value IN prerequisites WHERE value IS NOT NULL]\n                          WHERE item.id=required_id AND item.owner='CURATED' AND coalesce(item.lifecycle_status,'ACTIVE')='ACTIVE'))\n    \n            RETURN properties(transition) AS item,\n                   source.id AS source_state_id,\n                   technique.id AS technique_id,\n                   destination.id AS destination_state_id,\n                   reaction.id AS reaction_id,\n                   [item IN prerequisites WHERE item IS NOT NULL | item.id] AS prerequisite_ids,\n                   [item IN concepts WHERE item IS NOT NULL | item.id] AS concept_ids,\n                   [item IN media_items WHERE item IS NOT NULL | item.id] AS media_ids,\n                   [item IN sources WHERE item IS NOT NULL | item.id] AS source_ids\n            ORDER BY item.id\n            "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.UnknownRelationshipTypeWarning} {category: UNRECOGNIZED} {title: The provided relationship type is not in the database.} {description: One of the relationship types in your query is not available in the database, make sure you didn't misspell it or that the label is available when you run this statement in your application (the missing relationship type is: SUPPORTED_BY)} {position: line: 9, column: 43, offset: 668} for query: "\n            MATCH (source:State)-[:HAS_TRANSITION {owner:'CURATED'}]->\n                  (transition:Transition)-[:LEADS_TO {owner:'CURATED'}]->(destination:State)\n            MATCH (transition)-[:USES {owner:'CURATED'}]->(technique:Technique)\n            OPTIONAL MATCH (transition)-[:TRIGGERED_BY {owner:'CURATED'}]->(reaction:Reaction)\n            OPTIONAL MATCH (transition)-[:REQUIRES {owner:'CURATED'}]->(prerequisite:Prerequisite)\n            OPTIONAL MATCH (transition)-[:RELATED_CONCEPT {owner:'CURATED'}]->(concept:Concept)\n            OPTIONAL MATCH (transition)-[:ILLUSTRATED_BY {owner:'CURATED'}]->(media:Media)\n            OPTIONAL MATCH (transition)-[:SUPPORTED_BY {owner:'CURATED'}]->(source_record:Source)\n            WITH source,transition,destination,technique,reaction,\n                 collect(DISTINCT prerequisite) AS prerequisites,\n                 collect(DISTINCT concept) AS concepts,\n                 collect(DISTINCT media) AS media_items,\n                 collect(DISTINCT source_record) AS sources\n            WHERE \n        transition.owner='CURATED' AND coalesce(transition.lifecycle_status,'ACTIVE')='ACTIVE'\n        AND source.owner='CURATED' AND coalesce(source.lifecycle_status,'ACTIVE')='ACTIVE' AND EXISTS { MATCH (owning_position:Position)-[:HAS_STATE {owner:'CURATED'}]->(source) WHERE owning_position.owner='CURATED' AND coalesce(owning_position.lifecycle_status,'ACTIVE')='ACTIVE' }\n        AND destination.owner='CURATED' AND coalesce(destination.lifecycle_status,'ACTIVE')='ACTIVE' AND EXISTS { MATCH (owning_position:Position)-[:HAS_STATE {owner:'CURATED'}]->(destination) WHERE owning_position.owner='CURATED' AND coalesce(owning_position.lifecycle_status,'ACTIVE')='ACTIVE' }\n        AND technique.owner='CURATED' AND coalesce(technique.lifecycle_status,'ACTIVE')='ACTIVE'\n        AND technique.id=transition.technique_id\n        AND ((transition.reaction_id IS NULL AND reaction IS NULL)\n          OR (transition.reaction_id IS NOT NULL AND reaction IS NOT NULL\n              AND reaction.id=transition.reaction_id AND reaction.owner='CURATED' AND coalesce(reaction.lifecycle_status,'ACTIVE')='ACTIVE'))\n        AND size([item IN prerequisites WHERE item IS NOT NULL])\n            = size(coalesce(transition.prerequisite_ids, []))\n        AND all(item IN [value IN prerequisites WHERE value IS NOT NULL]\n                WHERE item.owner='CURATED' AND coalesce(item.lifecycle_status,'ACTIVE')='ACTIVE' AND item.id IN coalesce(transition.prerequisite_ids, []))\n        AND all(required_id IN coalesce(transition.prerequisite_ids, [])\n                WHERE any(item IN [value IN prerequisites WHERE value IS NOT NULL]\n                          WHERE item.id=required_id AND item.owner='CURATED' AND coalesce(item.lifecycle_status,'ACTIVE')='ACTIVE'))\n    \n            RETURN properties(transition) AS item,\n                   source.id AS source_state_id,\n                   technique.id AS technique_id,\n                   destination.id AS destination_state_id,\n                   reaction.id AS reaction_id,\n                   [item IN prerequisites WHERE item IS NOT NULL | item.id] AS prerequisite_ids,\n                   [item IN concepts WHERE item IS NOT NULL | item.id] AS concept_ids,\n                   [item IN media_items WHERE item IS NOT NULL | item.id] AS media_ids,\n                   [item IN sources WHERE item IS NOT NULL | item.id] AS source_ids\n            ORDER BY item.id\n            "
+{
+  "analysis": {
+    "active_state_components": 1,
+    "reachable_from_zero_incoming_roots": 28,
+    "unreachable_active_states": 0
+  },
+  "counts": {
+    "active_positions": 10,
+    "active_reactions": 25,
+    "active_states": 28,
+    "active_techniques": 24,
+    "active_transitions": 51,
+    "eligible_transitions": 51,
+    "nodes_by_label": {
+      "Concept": 8,
+      "Media": 0,
+      "Position": 10,
+      "Prerequisite": 10,
+      "Reaction": 25,
+      "Source": 0,
+      "State": 30,
+      "Technique": 24,
+      "Transition": 51
+    },
+    "nodes_total": 158,
+    "relationships_by_type": {
+      "HAS_STATE": 30,
+      "HAS_TRANSITION": 51,
+      "LEADS_TO": 51,
+      "RELATED_CONCEPT": 37,
+      "REQUIRES": 35,
+      "TRIGGERED_BY": 51,
+      "USES": 51
+    },
+    "relationships_total": 306
+  },
+  "errors": [],
+  "ok": true,
+  "warnings": [
+    {
+      "code": "NONTERMINAL_STATE_WITHOUT_OUTGOING_TRANSITIONS",
+      "state_ids": [
+        "neutral-reset",
+        "open-guard-bottom"
+      ]
+    }
+  ]
+}

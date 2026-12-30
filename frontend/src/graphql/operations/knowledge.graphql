@@ -6,9 +6,11 @@ query CurriculumPositions {
 query StateExplore($id: ID!) {
   state(id: $id) {
     id name description perspective category controlObjective recognitionCues terminal
+    editorialStatus lifecycleStatus
     position { id name category }
     transitions {
       id description executionNotes expectedOutcome failureConsiderations scrambleIntensity energyDemand technicalDifficulty inversionRequired
+      editorialStatus lifecycleStatus
       source { id name } destination { id name perspective category }
       technique { id name category description executionCues }
       reaction { id name category visualCues tactileCues }
@@ -19,9 +21,21 @@ query StateExplore($id: ID!) {
 
 query Neighborhood($stateId: ID!, $depth: Int!, $category: String, $direction: String!) {
   graphNeighborhood(stateId: $stateId, depth: $depth, category: $category, direction: $direction) {
+    truncated
     states { id name perspective category }
     transitions { transition { id source { id name } destination { id name } technique { id name category } reaction { id name } } }
   }
+}
+
+query TechniqueContexts($id: ID!) {
+  technique(id: $id) {
+    id name editorialStatus lifecycleStatus
+    contexts { id source { id name } destination { id name } technique { id name } }
+  }
+}
+
+query ReactionById($id: ID!) {
+  reaction(id: $id) { id name editorialStatus lifecycleStatus }
 }
 
 query FindRoutes($from: ID!, $to: ID!, $maxDepth: Int!, $maxResults: Int!, $avoidInversion: Boolean!) {

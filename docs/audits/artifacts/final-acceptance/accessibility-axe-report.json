@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "viewport": "1440x900",
+    "violations": []
+  },
+  {
+    "path": "/graph",
+    "viewport": "1440x900",
+    "violations": []
+  },
+  {
+    "path": "/positions",
+    "viewport": "1440x900",
+    "violations": []
+  },
+  {
+    "path": "/techniques",
+    "viewport": "1440x900",
+    "violations": []
+  },
+  {
+    "path": "/",
+    "viewport": "1280x800",
+    "violations": []
+  },
+  {
+    "path": "/graph",
+    "viewport": "1280x800",
+    "violations": []
+  },
+  {
+    "path": "/positions",
+    "viewport": "1280x800",
+    "violations": []
+  },
+  {
+    "path": "/techniques",
+    "viewport": "1280x800",
+    "violations": []
+  },
+  {
+    "path": "/",
+    "viewport": "390x844",
+    "violations": []
+  },
+  {
+    "path": "/graph",
+    "viewport": "390x844",
+    "violations": []
+  },
+  {
+    "path": "/positions",
+    "viewport": "390x844",
+    "violations": []
+  },
+  {
+    "path": "/techniques",
+    "viewport": "390x844",
+    "violations": []
+  }
+]

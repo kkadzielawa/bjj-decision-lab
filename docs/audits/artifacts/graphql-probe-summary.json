@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-21",
+  "transport": "real HTTP requests to isolated FastAPI/Strawberry API backed by Neo4j",
+  "passed": [
+    "positions",
+    "position",
+    "states filtered by position",
+    "state with nested transitions, reactions, techniques and prerequisites",
+    "reactions list",
+    "techniques search",
+    "transition by id",
+    "outgoingTransitions",
+    "incomingTransitions",
+    "searchKnowledge",
+    "graphNeighborhood in BOTH directions at depth 2",
+    "findPaths closed-guard-bottom to mount-top",
+    "unknown state returns null without GraphQL errors",
+    "bounded query arguments reject out-of-range depth and wrong scalar types"
+  ],
+  "limitations": [
+    "No reaction(id:) or technique(id:) query; technique(id:) fails GraphQL validation.",
+    "Root positions/states/reactions queries have no pagination arguments.",
+    "GraphNeighborhood repository caps edges at 60 and returns truncated, but the GraphQL type omits truncated.",
+    "Nested state transitions exhibit N+1 repository reads: 26 reads for 25 active states in the instrumented lifecycle fixture (one root read plus one per state).",
+    "findPaths enriches each returned transition with another repository read, up to 400 enrichment reads at documented request maxima (50 paths x 8 steps).",
+    "Resolvers construct domain response objects directly from repository rows; there is no application-service layer for query use cases."
+  ]
+}

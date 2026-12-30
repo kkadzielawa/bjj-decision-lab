@@ -1,9 +1,16 @@
+from __future__ import annotations
+
+import logging
 from typing import Any
 
 import strawberry
 from fastapi import Request
 from strawberry.extensions import MaxAliasesLimiter, MaxTokensLimiter, QueryDepthLimiter
 from strawberry.fastapi import GraphQLRouter
+from strawberry.dataloader import DataLoader
+
+
+logger = logging.getLogger(__name__)
 
 
 @strawberry.type
@@ -13,7 +20,9 @@ class Position:
     description: str
     category: str
     aliases: list[str]
-    content_status: str
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
 
 @strawberry.type
@@ -24,6 +33,9 @@ class Reaction:
     category: str
     visual_cues: list[str]
     tactile_cues: list[str]
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
 
 @strawberry.type
@@ -35,6 +47,14 @@ class Technique:
     aliases: list[str]
     applicability: list[str]
     execution_cues: list[str]
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
+
+    @strawberry.field
+    async def contexts(self, info: strawberry.Info) -> list[Transition]:
+        rows = await info.context["repository"].technique_contexts(str(self.id))
+        return [transition_from(row) for row in rows]
 
 
 @strawberry.type
@@ -43,6 +63,9 @@ class Prerequisite:
     name: str
     description: str
     category: str
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
 
 @strawberry.type
@@ -53,6 +76,9 @@ class Media:
     path_or_url: str
     alt_text: str
     verification_status: str
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
 
 @strawberry.type
@@ -63,6 +89,9 @@ class Source:
     url: str | None
     source_type: str
     review_notes: str
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
 
 @strawberry.type
@@ -72,6 +101,7 @@ class Transition:
     execution_notes: str
     expected_outcome: str
     failure_considerations: str
+    recognition_cues: list[str]
     scramble_intensity: int | None
     energy_demand: int | None
     technical_difficulty: int | None
@@ -81,6 +111,9 @@ class Transition:
     technique: Technique
     reaction: Reaction | None
     prerequisites: list[Prerequisite]
+    editorial_status: str
+    lifecycle_status: str
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
 
 @strawberry.type
@@ -93,17 +126,20 @@ class State:
     control_objective: str
     recognition_cues: list[str]
     terminal: bool
-    content_status: str
+    editorial_status: str
+    lifecycle_status: str
     position: Position | None
+    content_status: str = strawberry.field(deprecation_reason="Use editorialStatus.")
 
     @strawberry.field
     async def transitions(
         self, info: strawberry.Info, reaction_id: strawberry.ID | None = None
     ) -> list[Transition]:
-        rows = await info.context["repository"].transitions(
-            str(self.id), reaction_id=str(reaction_id) if reaction_id else None
-        )
-        return [transition_from(row) for row in rows]
+        loader: DataLoader[str, list[Transition]] = info.context["transition_loader"]
+        rows = await loader.load(str(self.id))
+        if reaction_id is None:
+            return rows
+        return [item for item in rows if item.reaction and item.reaction.id == reaction_id]
 
 
 @strawberry.type
@@ -127,6 +163,7 @@ class NeighborhoodTransition:
 class GraphNeighborhood:
     states: list[State]
     transitions: list[NeighborhoodTransition]
+    truncated: bool
 
 
 @strawberry.type
@@ -146,8 +183,17 @@ def position_from(row: dict[str, Any] | None) -> Position | None:
         description=row.get("description", ""),
         category=row.get("category", ""),
         aliases=row.get("aliases", []),
-        content_status=row.get("content_status", "DRAFT"),
+        **status_fields(row),
     )
+
+
+def status_fields(row: dict[str, Any]) -> dict[str, str]:
+    editorial_status = row.get("editorial_status", row.get("content_status", "DRAFT"))
+    return {
+        "content_status": editorial_status,
+        "editorial_status": editorial_status,
+        "lifecycle_status": row.get("lifecycle_status", "ACTIVE"),
+    }
 
 
 def state_from(row: dict[str, Any] | None) -> State | None:
@@ -162,7 +208,7 @@ def state_from(row: dict[str, Any] | None) -> State | None:
         control_objective=row.get("control_objective", ""),
         recognition_cues=row.get("recognition_cues", []),
         terminal=row.get("terminal", False),
-        content_status=row.get("content_status", "DRAFT"),
+        **status_fields(row),
         position=position_from(row.get("position")),
     )
 
@@ -177,11 +223,13 @@ def reaction_from(row: dict[str, Any] | None) -> Reaction | None:
         category=row.get("category", ""),
         visual_cues=row.get("visual_cues", []),
         tactile_cues=row.get("tactile_cues", []),
+        **status_fields(row),
     )
 
 
-def technique_from(row: dict[str, Any] | None) -> Technique:
-    row = row or {"id": "unknown", "name": "Unknown technique"}
+def technique_from(row: dict[str, Any] | None) -> Technique | None:
+    if not row:
+        return None
     return Technique(
         id=row["id"],
         name=row["name"],
@@ -190,27 +238,30 @@ def technique_from(row: dict[str, Any] | None) -> Technique:
         aliases=row.get("aliases", []),
         applicability=row.get("applicability", []),
         execution_cues=row.get("execution_cues", []),
+        **status_fields(row),
     )
 
 
 def transition_from(row: dict[str, Any]) -> Transition:
     source = state_from(row.get("source"))
     destination = state_from(row.get("destination"))
-    if source is None or destination is None:
-        raise ValueError("transition is missing its required source or destination state")
+    technique = technique_from(row.get("technique"))
+    if source is None or destination is None or technique is None:
+        raise ValueError("transition is missing its required source, destination, or technique")
     return Transition(
         id=row["id"],
         description=row.get("description", ""),
         execution_notes=row.get("execution_notes", ""),
         expected_outcome=row.get("expected_outcome", ""),
         failure_considerations=row.get("failure_considerations", ""),
+        recognition_cues=row.get("recognition_cues", []),
         scramble_intensity=row.get("scramble_intensity"),
         energy_demand=row.get("energy_demand"),
         technical_difficulty=row.get("technical_difficulty"),
         inversion_required=row.get("inversion_required"),
         source=source,
         destination=destination,
-        technique=technique_from(row.get("technique")),
+        technique=technique,
         reaction=reaction_from(row.get("reaction")),
         prerequisites=[
             Prerequisite(
@@ -218,10 +269,12 @@ def transition_from(row: dict[str, Any]) -> Transition:
                 name=p["name"],
                 description=p.get("description", ""),
                 category=p.get("category", ""),
+                **status_fields(p),
             )
             for p in row.get("prerequisites", [])
             if p
         ],
+        **status_fields(row),
     )
 
 
@@ -235,8 +288,7 @@ class Query:
 
     @strawberry.field
     async def position(self, info: strawberry.Info, id: strawberry.ID) -> Position | None:
-        rows = await info.context["repository"].positions()
-        return next((position_from(r["item"]) for r in rows if r["item"]["id"] == str(id)), None)
+        return position_from(await info.context["repository"].position(str(id)))
 
     @strawberry.field
     async def states(
@@ -261,10 +313,20 @@ class Query:
         return [reaction for reaction in reactions if reaction is not None]
 
     @strawberry.field
+    async def reaction(self, info: strawberry.Info, id: strawberry.ID) -> Reaction | None:
+        return reaction_from(await info.context["repository"].reaction(str(id)))
+
+    @strawberry.field
     async def techniques(self, info: strawberry.Info, search: str | None = None) -> list[Technique]:
         return [
-            technique_from(r["item"]) for r in await info.context["repository"].techniques(search)
+            technique
+            for r in await info.context["repository"].techniques(search)
+            if (technique := technique_from(r["item"])) is not None
         ]
+
+    @strawberry.field
+    async def technique(self, info: strawberry.Info, id: strawberry.ID) -> Technique | None:
+        return technique_from(await info.context["repository"].technique(str(id)))
 
     @strawberry.field
     async def search_knowledge(self, info: strawberry.Info, query: str) -> list[SearchHit]:
@@ -297,6 +359,7 @@ class Query:
                 path_or_url=row["path_or_url"],
                 alt_text=row["alt_text"],
                 verification_status=row.get("verification_status", "UNVERIFIED"),
+                **status_fields(row),
             )
             if row
             else None
@@ -313,6 +376,7 @@ class Query:
                 url=row.get("url"),
                 source_type=row["source_type"],
                 review_notes=row.get("review_notes", ""),
+                **status_fields(row),
             )
             if row
             else None
@@ -360,7 +424,11 @@ class Query:
             NeighborhoodTransition(transition=transition_from(record))
             for record in row["transitions"]
         ]
-        return GraphNeighborhood(states=[s for s in states if s is not None], transitions=out)
+        return GraphNeighborhood(
+            states=[s for s in states if s is not None],
+            transitions=out,
+            truncated=row["truncated"],
+        )
 
     @strawberry.field
     async def find_paths(
@@ -381,15 +449,24 @@ class Query:
         )
         paths = []
         for row in result["paths"]:
-            transitions = []
-            for item in row["transitions"]:
-                details = await info.context["repository"].transition(item["id"])
-                if details:
-                    transitions.append(transition_from(details))
-            states = [state_from(state) for state in row["states"]]
+            state_rows = [state_from(state) for state in row["states"]]
+            transitions = [transition_from(item) for item in row["transitions"]]
+            if len(state_rows) != len(transitions) + 1 or any(
+                state is None for state in state_rows
+            ):
+                logger.error("Repository returned a path with invalid state/transition cardinality")
+                raise ValueError("path result failed graph continuity validation")
+            states = [state for state in state_rows if state is not None]
+            for index, transition in enumerate(transitions):
+                if (
+                    transition.source.id != states[index].id
+                    or transition.destination.id != states[index + 1].id
+                ):
+                    logger.error("Repository returned a path with mismatched transition endpoints")
+                    raise ValueError("path result failed graph continuity validation")
             paths.append(
                 Path(
-                    states=[state for state in states if state is not None],
+                    states=states,
                     transitions=transitions,
                 )
             )
@@ -407,7 +484,19 @@ schema = strawberry.Schema(
 
 
 async def get_context(request: Request) -> dict[str, Any]:
-    return {"repository": request.app.state.repository}
+    repository = request.app.state.repository
+
+    async def load_transitions(state_ids: list[str]) -> list[list[Transition]]:
+        rows_by_state = await repository.transitions_many(state_ids)
+        return [
+            [transition_from(row) for row in rows_by_state.get(state_id, [])]
+            for state_id in state_ids
+        ]
+
+    return {
+        "repository": repository,
+        "transition_loader": DataLoader(load_fn=load_transitions),
+    }
 
 
 graphql_router = GraphQLRouter(schema, context_getter=get_context)
