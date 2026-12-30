@@ -1,0 +1,35 @@
+{
+  "additions": {
+    "states": [
+      {
+        "category": "STABLE_POSITION",
+        "description": "This package is intentionally invalid.",
+        "editorial_status": "DRAFT",
+        "id": "external-authoring-invalid-example-state",
+        "lifecycle_status": "ACTIVE",
+        "name": "State with a missing position",
+        "perspective": "NEUTRAL",
+        "position_id": "missing-position-for-validation-example"
+      }
+    ]
+  },
+  "deprecations": [],
+  "expected_base": {
+    "content_version": "2026.12.22",
+    "fingerprint": "sha256:fdf7c7eaa40db34e2e482637828cf738c95b680221fa5b12955079dbb573b72e"
+  },
+  "metadata": {
+    "author": "Example Author",
+    "authoring_notes": [
+      "Illustrative DRAFT concept for integration testing."
+    ],
+    "name": "Invalid authoring example",
+    "package_id": "external-authoring-invalid-example",
+    "provenance_notes": [
+      "No instructional claim; replace with reviewed source material."
+    ]
+  },
+  "package_version": "1.0.0",
+  "reactivations": [],
+  "updates": {}
+}

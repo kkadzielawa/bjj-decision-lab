@@ -1,8 +1,80 @@
+type AuthoringEntity {
+  entityType: AuthoringEntityKind!
+  id: ID!
+  record: JSON!
+}
+
+input AuthoringEntityInput {
+  entityType: AuthoringEntityKind!
+  record: JSON!
+}
+
+enum AuthoringEntityKind {
+  POSITION
+  STATE
+  REACTION
+  TECHNIQUE
+  TRANSITION
+  PREREQUISITE
+  CONCEPT
+  MEDIA
+  SOURCE
+}
+
+type AuthoringFinding {
+  code: String!
+  severity: String!
+  entityType: String!
+  entityId: ID
+  fieldPath: String!
+  message: String!
+}
+
+type AuthoringPackageApplyResult {
+  workspace: AuthoringWorkspace!
+  preview: AuthoringPackagePreview!
+}
+
+type AuthoringPackagePreview {
+  valid: Boolean!
+  packageId: String
+  workspaceRevision: Int!
+  baseIsCurrent: Boolean!
+  findings: [AuthoringFinding!]!
+  changeSet: JSON
+}
+
+type AuthoringValidation {
+  valid: Boolean!
+  revision: Int!
+  baseContentVersion: String!
+  baseFingerprint: String!
+  findings: [AuthoringFinding!]!
+}
+
+type AuthoringWorkspace {
+  id: ID!
+  name: String!
+  description: String!
+  baseContentVersion: String!
+  baseFingerprint: String!
+  revision: Int!
+  createdAt: String!
+  modifiedAt: String!
+  candidateDataset: JSON
+  appliedPackages: JSON!
+}
+
 type GraphNeighborhood {
   states: [State!]!
   transitions: [NeighborhoodTransition!]!
   truncated: Boolean!
 }
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf).
+"""
+scalar JSON @specifiedBy(url: "https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf")
 
 type Media {
   id: ID!
@@ -14,6 +86,18 @@ type Media {
   editorialStatus: String!
   lifecycleStatus: String!
   contentStatus: String! @deprecated(reason: "Use editorialStatus.")
+}
+
+type Mutation {
+  createAuthoringWorkspace(name: String!, description: String! = ""): AuthoringWorkspace!
+  updateAuthoringWorkspace(workspaceId: ID!, expectedRevision: Int!, name: String!, description: String! = ""): AuthoringWorkspace!
+  discardAuthoringWorkspace(workspaceId: ID!, expectedRevision: Int!): Boolean!
+  createAuthoringEntity(workspaceId: ID!, expectedRevision: Int!, entity: AuthoringEntityInput!): AuthoringWorkspace!
+  updateAuthoringEntity(workspaceId: ID!, expectedRevision: Int!, entityType: AuthoringEntityKind!, entityId: ID!, record: JSON!): AuthoringWorkspace!
+  deprecateAuthoringEntity(workspaceId: ID!, expectedRevision: Int!, entityType: AuthoringEntityKind!, entityId: ID!): AuthoringWorkspace!
+  reactivateAuthoringEntity(workspaceId: ID!, expectedRevision: Int!, entityType: AuthoringEntityKind!, entityId: ID!): AuthoringWorkspace!
+  previewKnowledgePackage(workspaceId: ID!, package: JSON!): AuthoringPackagePreview!
+  applyKnowledgePackage(workspaceId: ID!, expectedRevision: Int!, package: JSON!): AuthoringPackageApplyResult!
 }
 
 type NeighborhoodTransition {
@@ -52,6 +136,14 @@ type Prerequisite {
 }
 
 type Query {
+  authoringWorkspaces(limit: Int! = 50, offset: Int! = 0): [AuthoringWorkspace!]!
+  authoringWorkspace(workspaceId: ID!): AuthoringWorkspace!
+  authoringEntity(workspaceId: ID!, entityType: AuthoringEntityKind!, entityId: ID!): AuthoringEntity
+  searchAuthoringEntities(workspaceId: ID!, query: String! = "", entityType: AuthoringEntityKind = null, limit: Int! = 50, offset: Int! = 0): [AuthoringEntity!]!
+  validateAuthoringWorkspace(workspaceId: ID!): AuthoringValidation!
+  authoringChangeSet(workspaceId: ID!): JSON!
+  inspectAuthoringDependencies(workspaceId: ID!, entityType: AuthoringEntityKind!, entityId: ID!): JSON!
+  exportAuthoringCandidate(workspaceId: ID!): String!
   positions: [Position!]!
   position(id: ID!): Position
   states(positionId: ID = null): [State!]!

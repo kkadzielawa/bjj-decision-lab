@@ -7,6 +7,81 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
+  /** The `JSON` scalar type represents JSON values as specified by [ECMA-404](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf). */
+  JSON: { input: unknown; output: unknown; }
+};
+
+export type AuthoringEntity = {
+  __typename?: 'AuthoringEntity';
+  entityType: AuthoringEntityKind;
+  id: Scalars['ID']['output'];
+  record: Scalars['JSON']['output'];
+};
+
+export type AuthoringEntityInput = {
+  entityType: AuthoringEntityKind;
+  record: Scalars['JSON']['input'];
+};
+
+export enum AuthoringEntityKind {
+  Concept = 'CONCEPT',
+  Media = 'MEDIA',
+  Position = 'POSITION',
+  Prerequisite = 'PREREQUISITE',
+  Reaction = 'REACTION',
+  Source = 'SOURCE',
+  State = 'STATE',
+  Technique = 'TECHNIQUE',
+  Transition = 'TRANSITION'
+}
+
+export type AuthoringFinding = {
+  __typename?: 'AuthoringFinding';
+  code: Scalars['String']['output'];
+  entityId?: Maybe<Scalars['ID']['output']>;
+  entityType: Scalars['String']['output'];
+  fieldPath: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  severity: Scalars['String']['output'];
+};
+
+export type AuthoringPackageApplyResult = {
+  __typename?: 'AuthoringPackageApplyResult';
+  preview: AuthoringPackagePreview;
+  workspace: AuthoringWorkspace;
+};
+
+export type AuthoringPackagePreview = {
+  __typename?: 'AuthoringPackagePreview';
+  baseIsCurrent: Scalars['Boolean']['output'];
+  changeSet?: Maybe<Scalars['JSON']['output']>;
+  findings: Array<AuthoringFinding>;
+  packageId?: Maybe<Scalars['String']['output']>;
+  valid: Scalars['Boolean']['output'];
+  workspaceRevision: Scalars['Int']['output'];
+};
+
+export type AuthoringValidation = {
+  __typename?: 'AuthoringValidation';
+  baseContentVersion: Scalars['String']['output'];
+  baseFingerprint: Scalars['String']['output'];
+  findings: Array<AuthoringFinding>;
+  revision: Scalars['Int']['output'];
+  valid: Scalars['Boolean']['output'];
+};
+
+export type AuthoringWorkspace = {
+  __typename?: 'AuthoringWorkspace';
+  appliedPackages: Scalars['JSON']['output'];
+  baseContentVersion: Scalars['String']['output'];
+  baseFingerprint: Scalars['String']['output'];
+  candidateDataset?: Maybe<Scalars['JSON']['output']>;
+  createdAt: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  modifiedAt: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  revision: Scalars['Int']['output'];
 };
 
 export type GraphNeighborhood = {
@@ -28,6 +103,84 @@ export type Media = {
   pathOrUrl: Scalars['String']['output'];
   title: Scalars['String']['output'];
   verificationStatus: Scalars['String']['output'];
+};
+
+export type Mutation = {
+  __typename?: 'Mutation';
+  applyKnowledgePackage: AuthoringPackageApplyResult;
+  createAuthoringEntity: AuthoringWorkspace;
+  createAuthoringWorkspace: AuthoringWorkspace;
+  deprecateAuthoringEntity: AuthoringWorkspace;
+  discardAuthoringWorkspace: Scalars['Boolean']['output'];
+  previewKnowledgePackage: AuthoringPackagePreview;
+  reactivateAuthoringEntity: AuthoringWorkspace;
+  updateAuthoringEntity: AuthoringWorkspace;
+  updateAuthoringWorkspace: AuthoringWorkspace;
+};
+
+
+export type MutationApplyKnowledgePackageArgs = {
+  expectedRevision: Scalars['Int']['input'];
+  package: Scalars['JSON']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationCreateAuthoringEntityArgs = {
+  entity: AuthoringEntityInput;
+  expectedRevision: Scalars['Int']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationCreateAuthoringWorkspaceArgs = {
+  description?: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+};
+
+
+export type MutationDeprecateAuthoringEntityArgs = {
+  entityId: Scalars['ID']['input'];
+  entityType: AuthoringEntityKind;
+  expectedRevision: Scalars['Int']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationDiscardAuthoringWorkspaceArgs = {
+  expectedRevision: Scalars['Int']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationPreviewKnowledgePackageArgs = {
+  package: Scalars['JSON']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationReactivateAuthoringEntityArgs = {
+  entityId: Scalars['ID']['input'];
+  entityType: AuthoringEntityKind;
+  expectedRevision: Scalars['Int']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAuthoringEntityArgs = {
+  entityId: Scalars['ID']['input'];
+  entityType: AuthoringEntityKind;
+  expectedRevision: Scalars['Int']['input'];
+  record: Scalars['JSON']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAuthoringWorkspaceArgs = {
+  description?: Scalars['String']['input'];
+  expectedRevision: Scalars['Int']['input'];
+  name: Scalars['String']['input'];
+  workspaceId: Scalars['ID']['input'];
 };
 
 export type NeighborhoodTransition = {
@@ -74,15 +227,22 @@ export type Prerequisite = {
 
 export type Query = {
   __typename?: 'Query';
+  authoringChangeSet: Scalars['JSON']['output'];
+  authoringEntity?: Maybe<AuthoringEntity>;
+  authoringWorkspace: AuthoringWorkspace;
+  authoringWorkspaces: Array<AuthoringWorkspace>;
+  exportAuthoringCandidate: Scalars['String']['output'];
   findPaths: PathResult;
   graphNeighborhood: GraphNeighborhood;
   incomingTransitions: Array<Transition>;
+  inspectAuthoringDependencies: Scalars['JSON']['output'];
   media?: Maybe<Media>;
   outgoingTransitions: Array<Transition>;
   position?: Maybe<Position>;
   positions: Array<Position>;
   reaction?: Maybe<Reaction>;
   reactions: Array<Reaction>;
+  searchAuthoringEntities: Array<AuthoringEntity>;
   searchKnowledge: Array<SearchHit>;
   source?: Maybe<Source>;
   state?: Maybe<State>;
@@ -90,6 +250,35 @@ export type Query = {
   technique?: Maybe<Technique>;
   techniques: Array<Technique>;
   transition?: Maybe<Transition>;
+  validateAuthoringWorkspace: AuthoringValidation;
+};
+
+
+export type QueryAuthoringChangeSetArgs = {
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryAuthoringEntityArgs = {
+  entityId: Scalars['ID']['input'];
+  entityType: AuthoringEntityKind;
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryAuthoringWorkspaceArgs = {
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryAuthoringWorkspacesArgs = {
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
+};
+
+
+export type QueryExportAuthoringCandidateArgs = {
+  workspaceId: Scalars['ID']['input'];
 };
 
 
@@ -115,6 +304,13 @@ export type QueryIncomingTransitionsArgs = {
 };
 
 
+export type QueryInspectAuthoringDependenciesArgs = {
+  entityId: Scalars['ID']['input'];
+  entityType: AuthoringEntityKind;
+  workspaceId: Scalars['ID']['input'];
+};
+
+
 export type QueryMediaArgs = {
   id: Scalars['ID']['input'];
 };
@@ -133,6 +329,15 @@ export type QueryPositionArgs = {
 
 export type QueryReactionArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QuerySearchAuthoringEntitiesArgs = {
+  entityType?: InputMaybe<AuthoringEntityKind>;
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
+  query?: Scalars['String']['input'];
+  workspaceId: Scalars['ID']['input'];
 };
 
 
@@ -168,6 +373,11 @@ export type QueryTechniquesArgs = {
 
 export type QueryTransitionArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryValidateAuthoringWorkspaceArgs = {
+  workspaceId: Scalars['ID']['input'];
 };
 
 export type Reaction = {
