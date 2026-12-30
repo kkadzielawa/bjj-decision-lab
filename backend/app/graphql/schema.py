@@ -1,16 +1,194 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from enum import Enum
+from typing import Any, cast
 
 import strawberry
 from fastapi import Request
+from graphql import GraphQLError
+from strawberry.scalars import JSON
 from strawberry.extensions import MaxAliasesLimiter, MaxTokensLimiter, QueryDepthLimiter
 from strawberry.fastapi import GraphQLRouter
 from strawberry.dataloader import DataLoader
 
+from app.authoring.models import EntityType, KnowledgePackage
+from app.authoring.security import AuthoringAccessError, authorize_request
+from app.authoring.service import AuthoringError
+from app.authoring.store import InvalidWorkspaceId, RevisionConflict, WorkspaceNotFound
+
 
 logger = logging.getLogger(__name__)
+_AUTHORING_EXECUTOR = ThreadPoolExecutor(max_workers=4, thread_name_prefix="authoring")
+
+
+@strawberry.enum
+class AuthoringEntityKind(Enum):
+    POSITION = "POSITION"
+    STATE = "STATE"
+    REACTION = "REACTION"
+    TECHNIQUE = "TECHNIQUE"
+    TRANSITION = "TRANSITION"
+    PREREQUISITE = "PREREQUISITE"
+    CONCEPT = "CONCEPT"
+    MEDIA = "MEDIA"
+    SOURCE = "SOURCE"
+
+
+@strawberry.type
+class AuthoringWorkspace:
+    id: strawberry.ID
+    name: str
+    description: str
+    base_content_version: str
+    base_fingerprint: str
+    revision: int
+    created_at: str
+    modified_at: str
+    candidate_dataset: JSON | None
+    applied_packages: JSON
+
+
+@strawberry.type
+class AuthoringEntity:
+    entity_type: AuthoringEntityKind
+    id: strawberry.ID
+    record: JSON
+
+
+@strawberry.type
+class AuthoringFinding:
+    code: str
+    severity: str
+    entity_type: str
+    entity_id: strawberry.ID | None
+    field_path: str
+    message: str
+
+
+@strawberry.type
+class AuthoringValidation:
+    valid: bool
+    revision: int
+    base_content_version: str
+    base_fingerprint: str
+    findings: list[AuthoringFinding]
+
+
+@strawberry.type
+class AuthoringPackagePreview:
+    valid: bool
+    package_id: str | None
+    workspace_revision: int
+    base_is_current: bool
+    findings: list[AuthoringFinding]
+    change_set: JSON | None
+
+
+@strawberry.type
+class AuthoringPackageApplyResult:
+    workspace: AuthoringWorkspace
+    preview: AuthoringPackagePreview
+
+
+@strawberry.input
+class AuthoringEntityInput:
+    entity_type: AuthoringEntityKind
+    record: JSON
+
+
+def _workspace(value: Any, include_candidate: bool = True) -> AuthoringWorkspace:
+    return AuthoringWorkspace(
+        id=value.id,
+        name=value.name,
+        description=value.description,
+        base_content_version=value.base_content_version,
+        base_fingerprint=value.base_fingerprint,
+        revision=value.revision,
+        created_at=value.created_at.isoformat(),
+        modified_at=value.modified_at.isoformat(),
+        candidate_dataset=(
+            value.candidate_dataset.model_dump(mode="json") if include_candidate else None
+        ),
+        applied_packages=cast(
+            JSON, [item.model_dump(mode="json") for item in value.applied_packages]
+        ),
+    )
+
+
+def _finding(item: Any) -> AuthoringFinding:
+    return AuthoringFinding(
+        code=item.code,
+        severity=item.severity.value,
+        entity_type=item.entity_type,
+        entity_id=item.entity_id,
+        field_path=item.field_path,
+        message=item.message,
+    )
+
+
+def _validation(value: Any) -> AuthoringValidation:
+    return AuthoringValidation(
+        valid=value.valid,
+        revision=value.revision,
+        base_content_version=value.base_content_version,
+        base_fingerprint=value.base_fingerprint,
+        findings=[_finding(item) for item in value.findings],
+    )
+
+
+def _preview(value: Any) -> AuthoringPackagePreview:
+    return AuthoringPackagePreview(
+        valid=value.valid,
+        package_id=value.package_id,
+        workspace_revision=value.workspace_revision,
+        base_is_current=value.base_is_current,
+        findings=[_finding(item) for item in value.findings],
+        change_set=(value.change_set.model_dump(mode="json") if value.change_set else None),
+    )
+
+
+async def _authoring_call(info: strawberry.Info, callback: str, *args: Any) -> Any:
+    request: Request = info.context["request"]
+    app = request.app
+    try:
+        authorize_request(request, app.state.settings)
+        service = app.state.authoring_service
+    except (AuthoringAccessError, AttributeError) as exc:
+        code = exc.code if isinstance(exc, AuthoringAccessError) else "AUTHORING_UNAVAILABLE"
+        message = (
+            str(exc)
+            if isinstance(exc, AuthoringAccessError)
+            else "Authoring service is unavailable"
+        )
+        raise GraphQLError(message, extensions={"code": code}) from exc
+    try:
+        loop = asyncio.get_running_loop()
+        future = _AUTHORING_EXECUTOR.submit(getattr(service, callback), *args)
+        deadline = loop.time() + app.state.settings.authoring_timeout_seconds
+        while not future.done():
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                raise asyncio.TimeoutError
+            await asyncio.sleep(min(0.01, remaining))
+        return future.result()
+    except asyncio.TimeoutError as exc:
+        raise GraphQLError("Authoring operation timed out", extensions={"code": "TIMEOUT"}) from exc
+    except (
+        AuthoringError,
+        RevisionConflict,
+        WorkspaceNotFound,
+        InvalidWorkspaceId,
+        ValueError,
+    ) as exc:
+        code = getattr(
+            exc,
+            "code",
+            "REVISION_CONFLICT" if isinstance(exc, RevisionConflict) else "INVALID_REQUEST",
+        )
+        raise GraphQLError(str(exc), extensions={"code": code}) from exc
 
 
 @strawberry.type
@@ -281,6 +459,102 @@ def transition_from(row: dict[str, Any]) -> Transition:
 @strawberry.type
 class Query:
     @strawberry.field
+    async def authoring_workspaces(
+        self, info: strawberry.Info, limit: int = 50, offset: int = 0
+    ) -> list[AuthoringWorkspace]:
+        rows = await _authoring_call(info, "list_workspaces", limit, offset)
+        return [_workspace(item, include_candidate=False) for item in rows]
+
+    @strawberry.field
+    async def authoring_workspace(
+        self, info: strawberry.Info, workspace_id: strawberry.ID
+    ) -> AuthoringWorkspace:
+        return _workspace(await _authoring_call(info, "get_workspace", str(workspace_id)))
+
+    @strawberry.field
+    async def authoring_entity(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        entity_type: AuthoringEntityKind,
+        entity_id: strawberry.ID,
+    ) -> AuthoringEntity | None:
+        record = await _authoring_call(
+            info,
+            "inspect_entity",
+            str(workspace_id),
+            EntityType(entity_type.value),
+            str(entity_id),
+        )
+        if not record:
+            return None
+        return AuthoringEntity(entity_type=entity_type, id=strawberry.ID(entity_id), record=record)
+
+    @strawberry.field
+    async def search_authoring_entities(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        query: str = "",
+        entity_type: AuthoringEntityKind | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> list[AuthoringEntity]:
+        rows = await _authoring_call(
+            info,
+            "search_entities",
+            str(workspace_id),
+            query,
+            EntityType(entity_type.value) if entity_type else None,
+            limit,
+            offset,
+        )
+        return [
+            AuthoringEntity(
+                entity_type=AuthoringEntityKind(item["entity_type"]),
+                id=strawberry.ID(item["id"]),
+                record=item["record"],
+            )
+            for item in rows
+        ]
+
+    @strawberry.field
+    async def validate_authoring_workspace(
+        self, info: strawberry.Info, workspace_id: strawberry.ID
+    ) -> AuthoringValidation:
+        return _validation(await _authoring_call(info, "validate_workspace", str(workspace_id)))
+
+    @strawberry.field
+    async def authoring_change_set(
+        self, info: strawberry.Info, workspace_id: strawberry.ID
+    ) -> JSON:
+        value = await _authoring_call(info, "changeset", str(workspace_id))
+        return value.model_dump(mode="json")
+
+    @strawberry.field
+    async def inspect_authoring_dependencies(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        entity_type: AuthoringEntityKind,
+        entity_id: strawberry.ID,
+    ) -> JSON:
+        value = await _authoring_call(
+            info,
+            "inspect_dependencies",
+            str(workspace_id),
+            EntityType(entity_type.value),
+            str(entity_id),
+        )
+        return value.model_dump(mode="json")
+
+    @strawberry.field
+    async def export_authoring_candidate(
+        self, info: strawberry.Info, workspace_id: strawberry.ID
+    ) -> str:
+        return await _authoring_call(info, "export_candidate", str(workspace_id))
+
+    @strawberry.field
     async def positions(self, info: strawberry.Info) -> list[Position]:
         rows = await info.context["repository"].positions()
         positions = [position_from(r["item"]) for r in rows]
@@ -473,8 +747,161 @@ class Query:
         return PathResult(paths=paths, truncated=result["truncated"])
 
 
+@strawberry.type
+class Mutation:
+    @strawberry.mutation
+    async def create_authoring_workspace(
+        self, info: strawberry.Info, name: str, description: str = ""
+    ) -> AuthoringWorkspace:
+        return _workspace(await _authoring_call(info, "create_workspace", name, description))
+
+    @strawberry.mutation
+    async def update_authoring_workspace(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        name: str,
+        description: str = "",
+    ) -> AuthoringWorkspace:
+        return _workspace(
+            await _authoring_call(
+                info, "update_workspace", str(workspace_id), expected_revision, name, description
+            )
+        )
+
+    @strawberry.mutation
+    async def discard_authoring_workspace(
+        self, info: strawberry.Info, workspace_id: strawberry.ID, expected_revision: int
+    ) -> bool:
+        await _authoring_call(info, "discard_workspace", str(workspace_id), expected_revision)
+        return True
+
+    @strawberry.mutation
+    async def create_authoring_entity(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        entity: AuthoringEntityInput,
+    ) -> AuthoringWorkspace:
+        return _workspace(
+            await _authoring_call(
+                info,
+                "create_entity",
+                str(workspace_id),
+                expected_revision,
+                EntityType(entity.entity_type.value),
+                entity.record,
+            )
+        )
+
+    @strawberry.mutation
+    async def update_authoring_entity(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        entity_type: AuthoringEntityKind,
+        entity_id: strawberry.ID,
+        record: JSON,
+    ) -> AuthoringWorkspace:
+        return _workspace(
+            await _authoring_call(
+                info,
+                "update_entity",
+                str(workspace_id),
+                expected_revision,
+                EntityType(entity_type.value),
+                str(entity_id),
+                record,
+            )
+        )
+
+    @strawberry.mutation
+    async def deprecate_authoring_entity(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        entity_type: AuthoringEntityKind,
+        entity_id: strawberry.ID,
+    ) -> AuthoringWorkspace:
+        from app.domain.models import LifecycleStatus
+
+        return _workspace(
+            await _authoring_call(
+                info,
+                "set_lifecycle",
+                str(workspace_id),
+                expected_revision,
+                EntityType(entity_type.value),
+                str(entity_id),
+                LifecycleStatus.DEPRECATED,
+            )
+        )
+
+    @strawberry.mutation
+    async def reactivate_authoring_entity(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        entity_type: AuthoringEntityKind,
+        entity_id: strawberry.ID,
+    ) -> AuthoringWorkspace:
+        from app.domain.models import LifecycleStatus
+
+        return _workspace(
+            await _authoring_call(
+                info,
+                "set_lifecycle",
+                str(workspace_id),
+                expected_revision,
+                EntityType(entity_type.value),
+                str(entity_id),
+                LifecycleStatus.ACTIVE,
+            )
+        )
+
+    @strawberry.mutation
+    async def preview_knowledge_package(
+        self, info: strawberry.Info, workspace_id: strawberry.ID, package: JSON
+    ) -> AuthoringPackagePreview:
+        try:
+            parsed = KnowledgePackage.model_validate(package)
+        except Exception as exc:
+            raise GraphQLError(
+                "Knowledge package JSON is invalid", extensions={"code": "INVALID_PACKAGE"}
+            ) from exc
+        value = await _authoring_call(info, "preview_package", str(workspace_id), parsed)
+        return _preview(value)
+
+    @strawberry.mutation
+    async def apply_knowledge_package(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        package: JSON,
+    ) -> AuthoringPackageApplyResult:
+        try:
+            parsed = KnowledgePackage.model_validate(package)
+        except Exception as exc:
+            raise GraphQLError(
+                "Knowledge package JSON is invalid", extensions={"code": "INVALID_PACKAGE"}
+            ) from exc
+        workspace, preview = await _authoring_call(
+            info, "apply_package", str(workspace_id), expected_revision, parsed
+        )
+        return AuthoringPackageApplyResult(
+            workspace=_workspace(workspace), preview=_preview(preview)
+        )
+
+
 schema = strawberry.Schema(
     query=Query,
+    mutation=Mutation,
     extensions=[
         lambda: QueryDepthLimiter(max_depth=10),
         lambda: MaxAliasesLimiter(max_alias_count=15),
@@ -494,6 +921,7 @@ async def get_context(request: Request) -> dict[str, Any]:
         ]
 
     return {
+        "request": request,
         "repository": repository,
         "transition_loader": DataLoader(load_fn=load_transitions),
     }
