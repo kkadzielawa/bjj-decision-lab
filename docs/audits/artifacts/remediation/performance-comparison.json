@@ -1,0 +1,18 @@
+{
+  "samples_per_operation": 30,
+  "warmups_per_operation": 5,
+  "baseline_artifact": "../performance.json",
+  "remediated_artifact": "performance.json",
+  "p95_ms": {
+    "positions": { "baseline": 17.57, "remediated": 16.42, "change_percent": -6.5 },
+    "state_with_outgoing_transitions": { "baseline": 14.87, "remediated": 39.07, "change_percent": 162.8 },
+    "technique_search": { "baseline": 7.86, "remediated": 13.1, "change_percent": 66.7 },
+    "technique_contexts": { "baseline": null, "remediated": 21.26, "change_percent": null },
+    "neighborhood_depth_1": { "baseline": 30.89, "remediated": 26.14, "change_percent": -15.4 },
+    "neighborhood_depth_2": { "baseline": 92.32, "remediated": 57.67, "change_percent": -37.5 },
+    "neighborhood_depth_3": { "baseline": 233.36, "remediated": 109.35, "change_percent": -53.1 },
+    "find_paths": { "baseline": 18.51, "remediated": 87.92, "change_percent": 374.9 },
+    "search": { "baseline": 14.29, "remediated": 12.91, "change_percent": -9.7 }
+  },
+  "interpretation": "All final p95 measurements are below 250 ms on the seed-sized local stack. Nested single-state and path queries became slower while depth-2/3 neighborhoods improved; keep path query cost and batching under review."
+}

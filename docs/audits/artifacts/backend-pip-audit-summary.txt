@@ -1,0 +1,12 @@
+Audit date: 2026-12-21
+Input: uv export --frozen --all-extras --no-hashes --no-emit-project --format requirements-txt
+Tool: pip-audit -r <exported requirements> --no-deps --disable-pip
+
+Found 16 known vulnerabilities in 2 packages.
+
+pytest 8.3.4: PYSEC-2026-1845 (fix reported: 9.0.3)
+starlette 0.41.3: PYSEC-2026-1941, PYSEC-2026-1942, PYSEC-2026-161,
+PYSEC-2026-2281, PYSEC-2026-2280, PYSEC-2026-249, PYSEC-2026-248
+
+pip-audit reports repeated rows for advisories with multiple affected ranges.
+pytest is a development dependency. The API runtime includes Starlette through FastAPI.

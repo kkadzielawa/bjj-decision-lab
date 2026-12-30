@@ -1,0 +1,132 @@
+{
+  "stats": {
+    "startTime": "2026-12-22T17:40:15.116Z",
+    "duration": 27534.383,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "core pages have no serious axe findings or horizontal overflow at target viewports",
+      "file": "accessibility.spec.ts",
+      "line": 17,
+      "status": "passed"
+    },
+    {
+      "title": "keyboard navigation reaches labelled navigation and theme controls with visible focus",
+      "file": "accessibility.spec.ts",
+      "line": 56,
+      "status": "passed"
+    },
+    {
+      "title": "movement chain opens from closed guard and can be reset",
+      "file": "movement.spec.ts",
+      "line": 3,
+      "status": "passed"
+    },
+    {
+      "title": "backtracking to a prior state allows choosing a different reaction",
+      "file": "movement.spec.ts",
+      "line": 26,
+      "status": "passed"
+    },
+    {
+      "title": "graph explorer expands outgoing and incoming neighborhoods",
+      "file": "movement.spec.ts",
+      "line": 42,
+      "status": "passed"
+    },
+    {
+      "title": "graph transition inspection links back into movement exploration",
+      "file": "movement.spec.ts",
+      "line": 54,
+      "status": "passed"
+    },
+    {
+      "title": "graph branch expansion and collapse preserve the root neighborhood",
+      "file": "movement.spec.ts",
+      "line": 66,
+      "status": "passed"
+    },
+    {
+      "title": "graph state inspection shows the selected state details",
+      "file": "movement.spec.ts",
+      "line": 89,
+      "status": "passed"
+    },
+    {
+      "title": "graph explorer remains usable at a mobile viewport",
+      "file": "movement.spec.ts",
+      "line": 95,
+      "status": "passed"
+    },
+    {
+      "title": "terminal submission outcome is identified in Movement Explorer",
+      "file": "movement.spec.ts",
+      "line": 108,
+      "status": "passed"
+    },
+    {
+      "title": "incomplete nonterminal states are labelled honestly",
+      "file": "movement.spec.ts",
+      "line": 114,
+      "status": "passed"
+    },
+    {
+      "title": "closed guard triangle links to armbar control and a terminal outcome",
+      "file": "movement.spec.ts",
+      "line": 121,
+      "status": "passed"
+    },
+    {
+      "title": "bottom side control and bottom mount offer defensive recovery paths",
+      "file": "movement.spec.ts",
+      "line": 141,
+      "status": "passed"
+    },
+    {
+      "title": "top half guard can progress to side control and mount",
+      "file": "movement.spec.ts",
+      "line": 160,
+      "status": "passed"
+    },
+    {
+      "title": "back control retains a cycle, separates choke setup from completion, and offers mount",
+      "file": "movement.spec.ts",
+      "line": 176,
+      "status": "passed"
+    },
+    {
+      "title": "back-control defender protects the neck before recovering guard",
+      "file": "movement.spec.ts",
+      "line": 209,
+      "status": "passed"
+    },
+    {
+      "title": "back-control attacker can reset after chest-to-back connection is lost",
+      "file": "movement.spec.ts",
+      "line": 230,
+      "status": "passed"
+    },
+    {
+      "title": "back-control defender recovers when mount-transition space opens",
+      "file": "movement.spec.ts",
+      "line": 238,
+      "status": "passed"
+    },
+    {
+      "title": "graph keeps parallel transitions as distinct edges",
+      "file": "movement.spec.ts",
+      "line": 249,
+      "status": "passed"
+    },
+    {
+      "title": "frontend presents an API failure with an accessible error message",
+      "file": "movement.spec.ts",
+      "line": 258,
+      "status": "passed"
+    }
+  ]
+}

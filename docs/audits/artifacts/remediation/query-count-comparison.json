@@ -1,0 +1,15 @@
+{
+  "operation": "states { id transitions { id technique { name } destination { id } } }",
+  "baseline": {
+    "active_states": 25,
+    "neo4j_reads": 26,
+    "shape": "one root query plus one transition query per state"
+  },
+  "remediated": {
+    "neo4j_reads": 2,
+    "shape": "one root state query plus one request-scoped batched transition query",
+    "verified_by": "test_graphql_contract_paths_neighborhood_and_nested_query_batching"
+  },
+  "reduction_percent": 92.3,
+  "scope_note": "This is a repository read-count regression for the nested states/transitions operation. Other nested pages and database-internal work are not represented by this count."
+}

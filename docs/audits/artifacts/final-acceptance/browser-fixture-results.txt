@@ -1,0 +1,46 @@
+{
+  "content_version": "2026.12.22-e2e-fixture",
+  "counts": {
+    "concepts": 8,
+    "media": 0,
+    "positions": 10,
+    "prerequisites": 10,
+    "reactions": 25,
+    "sources": 0,
+    "states": 30,
+    "techniques": 25,
+    "transitions": 52
+  },
+  "created": 2,
+  "deprecated": 1,
+  "dry_run": false,
+  "explicitly_deprecated": 1,
+  "reactivated": 0,
+  "relationships_deleted": 306,
+  "relationships_reconciled": 305,
+  "schema_version": "1.0.0",
+  "unchanged": 157,
+  "updated": 1,
+  "warnings": [
+    "30 states have no illustrations",
+    "51 active transitions have no source references",
+    "state back-control-choke-control has no incoming transitions",
+    "state back-control-defender has no incoming transitions",
+    "state half-guard-top has no incoming transitions",
+    "state mount-bottom has no incoming transitions",
+    "state neutral-reset has no documented outgoing transitions",
+    "state open-guard-bottom has no documented outgoing transitions",
+    "state side-control-bottom has no incoming transitions",
+    "state standing-clinch-neutral has no incoming transitions"
+  ]
+}
+
+> bjj-decision-lab-web@0.1.0 test:e2e:fixture
+> playwright test --config playwright.fixture.config.ts
+
+
+Running 1 test using 1 worker
+
+  ✓  1 e2e-fixture/dynamicKnowledge.spec.ts:3:1 › imported fixture knowledge appears and a deprecated option disappears (2.5s)
+
+  1 passed (5.8s)

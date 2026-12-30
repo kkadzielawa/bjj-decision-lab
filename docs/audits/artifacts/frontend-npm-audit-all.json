@@ -1,0 +1,1568 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@graphql-codegen/add": {
+      "name": "@graphql-codegen/add",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers"
+      ],
+      "effects": [],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 7.0.0-alpha-20260430125644-b20ffe821614c625689575ab43d971db7e7ab327",
+      "nodes": [
+        "node_modules/@graphql-codegen/add"
+      ],
+      "fixAvailable": true
+    },
+    "@graphql-codegen/cli": {
+      "name": "@graphql-codegen/cli",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@graphql-codegen/client-preset",
+        "@graphql-codegen/core",
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/github-loader",
+        "@graphql-tools/prisma-loader",
+        "@graphql-tools/url-loader",
+        "@graphql-tools/utils",
+        "graphql-config"
+      ],
+      "effects": [],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || >=1.14.1-alpha-02e7bdc6.12",
+      "nodes": [
+        "node_modules/@graphql-codegen/cli"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/client-preset": {
+      "name": "@graphql-codegen/client-preset",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/add",
+        "@graphql-codegen/gql-tag-operations",
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/typed-document-node",
+        "@graphql-codegen/typescript",
+        "@graphql-codegen/typescript-operations",
+        "@graphql-codegen/visitor-plugin-common",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/cli"
+      ],
+      "range": "<=6.2.1",
+      "nodes": [
+        "node_modules/@graphql-codegen/client-preset"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/core": {
+      "name": "@graphql-codegen/core",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/cli"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 6.2.1",
+      "nodes": [
+        "node_modules/@graphql-codegen/core"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/gql-tag-operations": {
+      "name": "@graphql-codegen/gql-tag-operations",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/visitor-plugin-common",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/client-preset"
+      ],
+      "range": "<=6.1.0",
+      "nodes": [
+        "node_modules/@graphql-codegen/gql-tag-operations"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/plugin-helpers": {
+      "name": "@graphql-codegen/plugin-helpers",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/utils",
+        "lodash"
+      ],
+      "effects": [
+        "@graphql-codegen/add",
+        "@graphql-codegen/client-preset",
+        "@graphql-codegen/core",
+        "@graphql-codegen/gql-tag-operations",
+        "@graphql-codegen/schema-ast",
+        "@graphql-codegen/typed-document-node",
+        "@graphql-codegen/typescript",
+        "@graphql-codegen/typescript-operations",
+        "@graphql-codegen/visitor-plugin-common"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 7.4.1",
+      "nodes": [
+        "node_modules/@graphql-codegen/plugin-helpers"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/schema-ast": {
+      "name": "@graphql-codegen/schema-ast",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/typescript"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 6.1.0",
+      "nodes": [
+        "node_modules/@graphql-codegen/schema-ast"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/typescript",
+        "version": "6.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/typed-document-node": {
+      "name": "@graphql-codegen/typed-document-node",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/visitor-plugin-common"
+      ],
+      "effects": [],
+      "range": "<=7.0.0-alpha-20260430125644-b20ffe821614c625689575ab43d971db7e7ab327",
+      "nodes": [
+        "node_modules/@graphql-codegen/typed-document-node"
+      ],
+      "fixAvailable": true
+    },
+    "@graphql-codegen/typescript": {
+      "name": "@graphql-codegen/typescript",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/schema-ast",
+        "@graphql-codegen/visitor-plugin-common"
+      ],
+      "effects": [
+        "@graphql-codegen/typescript-operations"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 6.0.0-alpha-20260430125644-b20ffe821614c625689575ab43d971db7e7ab327 || 6.0.1-alpha-20260502160734-b8d4179e8ad9ae452ace9c1dee36c8dd1dc0a688 - 6.0.1-alpha-20260506131057-3452f127737a96e67180eff01da10092b2c5bad0",
+      "nodes": [
+        "node_modules/@graphql-codegen/client-preset/node_modules/@graphql-codegen/typescript",
+        "node_modules/@graphql-codegen/typescript"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/typescript",
+        "version": "6.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/typescript-operations": {
+      "name": "@graphql-codegen/typescript-operations",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/typescript",
+        "@graphql-codegen/visitor-plugin-common"
+      ],
+      "effects": [],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 6.0.0-alpha-20260430125644-b20ffe821614c625689575ab43d971db7e7ab327 || 6.0.1-alpha-20260506131057-3452f127737a96e67180eff01da10092b2c5bad0",
+      "nodes": [
+        "node_modules/@graphql-codegen/client-preset/node_modules/@graphql-codegen/typescript-operations",
+        "node_modules/@graphql-codegen/typescript-operations"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/typescript-operations",
+        "version": "6.2.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-codegen/visitor-plugin-common": {
+      "name": "@graphql-codegen/visitor-plugin-common",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/gql-tag-operations",
+        "@graphql-codegen/typed-document-node",
+        "@graphql-codegen/typescript",
+        "@graphql-codegen/typescript-operations"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 7.2.9-alpha-20261008113150-6f952a000a92677bc734a0094218c0a510ecc3ce || 7.3.0-alpha-20260930101424-b690e1a9bbb7bc65f39b67112cbeca529460e183 - 7.3.0-alpha-20261012105234-33471d80f2bfd12d5b21cec6ef384bdfd57907b1",
+      "nodes": [
+        "node_modules/@graphql-codegen/typescript-operations/node_modules/@graphql-codegen/visitor-plugin-common",
+        "node_modules/@graphql-codegen/typescript/node_modules/@graphql-codegen/visitor-plugin-common",
+        "node_modules/@graphql-codegen/visitor-plugin-common"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/typescript",
+        "version": "6.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/batch-execute": {
+      "name": "@graphql-tools/batch-execute",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/delegate"
+      ],
+      "range": "<=10.1.0",
+      "nodes": [
+        "node_modules/@graphql-tools/batch-execute"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/delegate": {
+      "name": "@graphql-tools/delegate",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/batch-execute",
+        "@graphql-tools/executor",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/wrap"
+      ],
+      "range": "<=12.1.4 || 13.0.1-alpha-20261125132121-e13508215f675f75a5a460d3469b856471abf677 - 14.0.1-alpha-20261208134446-09fc7813dd4ccc1b73c74b235a4cee13c05eb5b6 || 14.0.2-alpha-20261210122832-0d2ed54ba4c2f4545c898b89f5a884e74f227cb0 - 14.0.2-alpha-20261210224240-018282f1a149bf2194e23f5a7f138e783c790563 || 14.0.3-alpha-20261211174013-3937ba59676a19662f90ec8dcc109626d2a920d1 - 14.0.3-alpha-20261212110309-9ab6bd95a06e677af2160afdaf7f47445003fa17 || 14.0.4-alpha-20261215142347-a8ee831b023c3a9b0214fb7e6fcb660c293a02b3 - 14.0.4-alpha-20261216170923-aa44e1fc1e79450173257db5745b9c6b39957b3c || 14.0.5-alpha-20261216174316-ce4d93b93dd1b034fe031375ddb7b478d2ed9111 || 14.0.6-alpha-20261219130235-0541924feba8a3592acfb0512c60d3608ca33a77 - 14.0.6-alpha-20261220170920-c67ef07cabb26899227bc5721481ca746aa82c51",
+      "nodes": [
+        "node_modules/@graphql-tools/delegate"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/executor": {
+      "name": "@graphql-tools/executor",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/delegate"
+      ],
+      "range": "<=2.0.0-rc-20260806160344-fea2a9cb67cc8f883edfb5fdf4843ab4c69bd409",
+      "nodes": [
+        "node_modules/@graphql-tools/executor"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/executor-common": {
+      "name": "@graphql-tools/executor-common",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/executor-graphql-ws",
+        "@graphql-tools/executor-http"
+      ],
+      "range": "<=1.0.7-alpha-afeb95d5ca8e2de8af2a2bb3a086413badc5e7ea",
+      "nodes": [
+        "node_modules/@graphql-tools/executor-common",
+        "node_modules/@graphql-tools/executor-graphql-ws/node_modules/@graphql-tools/executor-common"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/executor-graphql-ws": {
+      "name": "@graphql-tools/executor-graphql-ws",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/executor-common",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/url-loader"
+      ],
+      "range": "<=3.1.6-alpha-afeb95d5ca8e2de8af2a2bb3a086413badc5e7ea || 4.0.0-alpha-034241bcdef6497585e439a2e9a94a59578d53f8 - 4.0.0-alpha-4b5b3bde47b4259f12274ccaa81b524d49e57e6a || 4.0.1-alpha-20261125132121-e13508215f675f75a5a460d3469b856471abf677 - 4.0.2-alpha-20261208134446-09fc7813dd4ccc1b73c74b235a4cee13c05eb5b6 || 4.0.3-alpha-20261209221245-00119cf03e40a1463dd81843de9169c60c2fae85 - 4.0.3-alpha-20261210224240-018282f1a149bf2194e23f5a7f138e783c790563 || 4.0.4-alpha-20261216112502-9c13e4d7e0be85b34546ee290775b9808451f779 - 4.0.4-alpha-20261216170923-aa44e1fc1e79450173257db5745b9c6b39957b3c",
+      "nodes": [
+        "node_modules/@graphql-tools/executor-graphql-ws"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/executor-http": {
+      "name": "@graphql-tools/executor-http",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/executor-common",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/github-loader"
+      ],
+      "range": "<=3.3.1-alpha-afeb95d5ca8e2de8af2a2bb3a086413badc5e7ea || 4.0.0-alpha-034241bcdef6497585e439a2e9a94a59578d53f8 - 4.0.0-alpha-8dc1179b4b186fcbc1608e821f9d7cc0b8d2ee18 || 4.0.1-alpha-20261125132121-e13508215f675f75a5a460d3469b856471abf677 - 4.0.2-alpha-20261208134446-09fc7813dd4ccc1b73c74b235a4cee13c05eb5b6 || 4.0.3-alpha-20261208151258-511771a17e3408b610bbc0daa9078accdd57c17a - 4.0.3-alpha-20261208154621-f8f6b964d3f71135206f7e154c8cd360f466eecd || 4.1.0-alpha-20261209221245-00119cf03e40a1463dd81843de9169c60c2fae85 - 4.1.0-alpha-20261210224240-018282f1a149bf2194e23f5a7f138e783c790563 || 4.1.1-alpha-20261211120003-08cb71ecac9b6eed56b434ee5dc9513a3ca8b6e3 - 4.1.1-alpha-20261212110309-9ab6bd95a06e677af2160afdaf7f47445003fa17 || 4.1.2-alpha-20261216112502-9c13e4d7e0be85b34546ee290775b9808451f779 - 4.1.2-alpha-20261216170923-aa44e1fc1e79450173257db5745b9c6b39957b3c || >=4.1.3-alpha-20261220182208-a64be78a629e0ed2ecdf06bf3b62551fad570a58",
+      "nodes": [
+        "node_modules/@graphql-tools/executor-http"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/github-loader": {
+      "name": "@graphql-tools/github-loader",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/executor-http",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/cli"
+      ],
+      "range": "<=9.1.7-alpha-20260811213401-1eff5799faeb287f78dcafd6415e2afe144cee07",
+      "nodes": [
+        "node_modules/@graphql-tools/github-loader"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/prisma-loader": {
+      "name": "@graphql-tools/prisma-loader",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/url-loader",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/cli"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@graphql-tools/prisma-loader"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/url-loader": {
+      "name": "@graphql-tools/url-loader",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/executor-graphql-ws",
+        "@graphql-tools/executor-http",
+        "@graphql-tools/utils",
+        "@graphql-tools/wrap"
+      ],
+      "effects": [
+        "@graphql-tools/prisma-loader"
+      ],
+      "range": "<=9.1.7-alpha-20260811213401-1eff5799faeb287f78dcafd6415e2afe144cee07",
+      "nodes": [
+        "node_modules/@graphql-tools/url-loader"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/utils": {
+      "name": "@graphql-tools/utils",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1241230,
+          "name": "@graphql-tools/utils",
+          "dependency": "@graphql-tools/utils",
+          "title": "GraphQL Tools has prototype pollution in well-established utility function `mergeDeep`",
+          "url": "https://github.com/advisories/GHSA-7mx3-vvmw-hjmv",
+          "severity": "high",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=12.0.0"
+        },
+        {
+          "source": 1242879,
+          "name": "@graphql-tools/utils",
+          "dependency": "@graphql-tools/utils",
+          "title": "GraphQL Tools: Prototype pollution in mergeIncrementalResult via non-primitive path segments",
+          "url": "https://github.com/advisories/GHSA-c4qx-w738-7hr3",
+          "severity": "high",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=10.10.1 <=12.0.1"
+        }
+      ],
+      "effects": [
+        "@graphql-codegen/cli",
+        "@graphql-codegen/client-preset",
+        "@graphql-codegen/core",
+        "@graphql-codegen/gql-tag-operations",
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/schema-ast",
+        "@graphql-codegen/visitor-plugin-common",
+        "@graphql-tools/batch-execute",
+        "@graphql-tools/delegate",
+        "@graphql-tools/executor",
+        "@graphql-tools/executor-common",
+        "@graphql-tools/executor-graphql-ws",
+        "@graphql-tools/executor-http",
+        "@graphql-tools/github-loader",
+        "@graphql-tools/prisma-loader",
+        "@graphql-tools/url-loader",
+        "@graphql-tools/wrap"
+      ],
+      "range": "<=12.0.1",
+      "nodes": [
+        "node_modules/@graphql-tools/executor/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-tools/utils"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@graphql-tools/wrap": {
+      "name": "@graphql-tools/wrap",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/delegate",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/url-loader"
+      ],
+      "range": "<=11.1.24 || 12.0.0-alpha-034241bcdef6497585e439a2e9a94a59578d53f8 - 12.0.0-alpha-a23c8d929171ec263a126380d3fa58016357b844 || 12.0.1-alpha-20261125132121-e13508215f675f75a5a460d3469b856471abf677 - 12.0.2-alpha-20261208134446-09fc7813dd4ccc1b73c74b235a4cee13c05eb5b6 || 12.0.3-alpha-20261210122832-0d2ed54ba4c2f4545c898b89f5a884e74f227cb0 - 12.0.3-alpha-20261210224240-018282f1a149bf2194e23f5a7f138e783c790563 || 12.0.4-alpha-20261211174013-3937ba59676a19662f90ec8dcc109626d2a920d1 - 12.0.4-alpha-20261212110309-9ab6bd95a06e677af2160afdaf7f47445003fa17 || 12.0.5-alpha-20261215142347-a8ee831b023c3a9b0214fb7e6fcb660c293a02b3 - 12.0.5-alpha-20261216170923-aa44e1fc1e79450173257db5745b9c6b39957b3c || 12.0.6-alpha-20261216174316-ce4d93b93dd1b034fe031375ddb7b478d2ed9111 || 12.0.7-alpha-20261219130235-0541924feba8a3592acfb0512c60d3608ca33a77 - 12.0.7-alpha-20261220170920-c67ef07cabb26899227bc5721481ca746aa82c51 || >=13.0.0-alpha-20261126154315-e506bd01dd7026b0ee71f2016e818dbfb8ffe9db",
+      "nodes": [
+        "node_modules/@graphql-tools/wrap"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "@playwright/test": {
+      "name": "@playwright/test",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "playwright"
+      ],
+      "effects": [],
+      "range": "0.9.7 - 0.1112.0-alpha2 || 1.38.0-alpha-1692262648000 - 1.55.1-beta-1758616458000",
+      "nodes": [
+        "node_modules/@playwright/test"
+      ],
+      "fixAvailable": {
+        "name": "@playwright/test",
+        "version": "1.66.1",
+        "isSemVerMajor": false
+      }
+    },
+    "@remix-run/router": {
+      "name": "@remix-run/router",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1112052,
+          "name": "@remix-run/router",
+          "dependency": "@remix-run/router",
+          "title": "React Router vulnerable to XSS via Open Redirects",
+          "url": "https://github.com/advisories/GHSA-2w69-qvjg-hvjx",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 8,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:N"
+          },
+          "range": "<=1.23.1"
+        },
+        {
+          "source": 1136293,
+          "name": "@remix-run/router",
+          "dependency": "@remix-run/router",
+          "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+          "url": "https://github.com/advisories/GHSA-2j2x-hqr9-3h42",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-601"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=1.3.0 <1.23.3"
+        }
+      ],
+      "effects": [
+        "react-router",
+        "react-router-dom"
+      ],
+      "range": "<=1.23.2",
+      "nodes": [
+        "node_modules/@remix-run/router"
+      ],
+      "fixAvailable": {
+        "name": "react-router-dom",
+        "version": "6.30.6",
+        "isSemVerMajor": false
+      }
+    },
+    "@vitest/mocker": {
+      "name": "@vitest/mocker",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1193684,
+          "name": "@vitest/mocker",
+          "dependency": "@vitest/mocker",
+          "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+          "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=2.1.0 <4.1.11"
+        },
+        {
+          "source": 1242767,
+          "name": "@vitest/mocker",
+          "dependency": "@vitest/mocker",
+          "title": "Vitest: Code injection via unauthenticated manual mock registration",
+          "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-94",
+            "CWE-116",
+            "CWE-306"
+          ],
+          "cvss": {
+            "score": 4.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=2.1.0-beta.7 <4.1.12"
+        },
+        "vite"
+      ],
+      "effects": [
+        "vitest"
+      ],
+      "range": "<=4.1.11",
+      "nodes": [
+        "node_modules/vitest/node_modules/@vitest/mocker"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "2.1.9",
+        "isSemVerMajor": false
+      }
+    },
+    "esbuild": {
+      "name": "esbuild",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1102341,
+          "name": "esbuild",
+          "dependency": "esbuild",
+          "title": "esbuild enables any website to send any requests to the development server and read the response",
+          "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-346"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": "<=0.24.2"
+        }
+      ],
+      "effects": [
+        "vite"
+      ],
+      "range": "<=0.24.2",
+      "nodes": [
+        "node_modules/esbuild",
+        "node_modules/vite-node/node_modules/esbuild",
+        "node_modules/vitest/node_modules/esbuild"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "2.1.9",
+        "isSemVerMajor": false
+      }
+    },
+    "graphql-config": {
+      "name": "graphql-config",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "@graphql-codegen/cli"
+      ],
+      "range": ">=5.1.1",
+      "nodes": [
+        "node_modules/graphql-config"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "lodash": {
+      "name": "lodash",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1115806,
+          "name": "lodash",
+          "dependency": "lodash",
+          "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+          "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+          "severity": "high",
+          "cwe": [
+            "CWE-94"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=4.0.0 <=4.17.23"
+        },
+        {
+          "source": 1244437,
+          "name": "lodash",
+          "dependency": "lodash",
+          "title": "lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt",
+          "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+          },
+          "range": "=4.17.23"
+        }
+      ],
+      "effects": [
+        "@graphql-codegen/plugin-helpers"
+      ],
+      "range": "4.0.0 - 4.17.23",
+      "nodes": [
+        "node_modules/lodash"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ],
+      "effects": [
+        "graphql-config"
+      ],
+      "range": "7.0.0 - 11.0.7",
+      "nodes": [
+        "node_modules/minimatch"
+      ],
+      "fixAvailable": {
+        "name": "@graphql-codegen/cli",
+        "version": "7.4.6",
+        "isSemVerMajor": true
+      }
+    },
+    "playwright": {
+      "name": "playwright",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1109208,
+          "name": "playwright",
+          "dependency": "playwright",
+          "title": "Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate",
+          "url": "https://github.com/advisories/GHSA-7mvr-c777-76hp",
+          "severity": "high",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<1.55.1"
+        }
+      ],
+      "effects": [
+        "@playwright/test"
+      ],
+      "range": "<1.55.1",
+      "nodes": [
+        "node_modules/playwright"
+      ],
+      "fixAvailable": {
+        "name": "@playwright/test",
+        "version": "1.66.1",
+        "isSemVerMajor": false
+      }
+    },
+    "postcss": {
+      "name": "postcss",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1117015,
+          "name": "postcss",
+          "dependency": "postcss",
+          "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+          "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": "<8.5.10"
+        },
+        {
+          "source": 1124252,
+          "name": "postcss",
+          "dependency": "postcss",
+          "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+          "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q",
+          "severity": "high",
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "range": "<=8.5.11"
+        },
+        {
+          "source": 1130709,
+          "name": "postcss",
+          "dependency": "postcss",
+          "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+          "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=8.5.22"
+        },
+        {
+          "source": 1139510,
+          "name": "postcss",
+          "dependency": "postcss",
+          "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+          "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849",
+          "severity": "high",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "range": "<=8.5.17"
+        }
+      ],
+      "effects": [],
+      "range": "<=8.5.22",
+      "nodes": [
+        "node_modules/postcss"
+      ],
+      "fixAvailable": {
+        "name": "postcss",
+        "version": "8.5.35",
+        "isSemVerMajor": false
+      }
+    },
+    "react-router": {
+      "name": "react-router",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@remix-run/router",
+        {
+          "source": 1112057,
+          "name": "react-router",
+          "dependency": "react-router",
+          "title": "React Router has unexpected external redirect via untrusted paths",
+          "url": "https://github.com/advisories/GHSA-9jcx-v3wj-wh4m",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-601"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": ">=6.0.0 <6.30.2"
+        },
+        {
+          "source": 1124268,
+          "name": "react-router",
+          "dependency": "react-router",
+          "title": "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+          "url": "https://github.com/advisories/GHSA-wrjc-x8rr-h8h6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-601"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <7.18.0"
+        },
+        {
+          "source": 1124272,
+          "name": "react-router",
+          "dependency": "react-router",
+          "title": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+          "url": "https://github.com/advisories/GHSA-337j-9hxr-rhxg",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-470"
+          ],
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "range": ">=6.4.0 <7.18.0"
+        },
+        {
+          "source": 1136303,
+          "name": "react-router",
+          "dependency": "react-router",
+          "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+          "url": "https://github.com/advisories/GHSA-2j2x-hqr9-3h42",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-601"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.7.0 <6.30.4"
+        },
+        {
+          "source": 1251023,
+          "name": "react-router",
+          "dependency": "react-router",
+          "title": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
+          "url": "https://github.com/advisories/GHSA-7m2v-44vx-v55w",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-601"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.4.0 <7.18.3"
+        },
+        {
+          "source": 1251043,
+          "name": "react-router",
+          "dependency": "react-router",
+          "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+          "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <7.18.3"
+        }
+      ],
+      "effects": [
+        "react-router-dom"
+      ],
+      "range": "6.0.0 - 7.18.2",
+      "nodes": [
+        "node_modules/react-router"
+      ],
+      "fixAvailable": {
+        "name": "react-router-dom",
+        "version": "6.30.6",
+        "isSemVerMajor": false
+      }
+    },
+    "react-router-dom": {
+      "name": "react-router-dom",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@remix-run/router",
+        "react-router"
+      ],
+      "effects": [],
+      "range": "6.0.0-alpha.0 - 6.30.2",
+      "nodes": [
+        "node_modules/react-router-dom"
+      ],
+      "fixAvailable": {
+        "name": "react-router-dom",
+        "version": "6.30.6",
+        "isSemVerMajor": false
+      }
+    },
+    "tinypool": {
+      "name": "tinypool",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1241260,
+          "name": "tinypool",
+          "dependency": "tinypool",
+          "title": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+          "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3",
+          "severity": "critical",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=2.1.0"
+        },
+        {
+          "source": 1241261,
+          "name": "tinypool",
+          "dependency": "tinypool",
+          "title": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+          "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr",
+          "severity": "critical",
+          "cwe": [
+            "CWE-94",
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<2.1.2"
+        }
+      ],
+      "effects": [
+        "vitest"
+      ],
+      "range": "<=2.1.1",
+      "nodes": [
+        "node_modules/tinypool"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "2.1.9",
+        "isSemVerMajor": false
+      }
+    },
+    "vite": {
+      "name": "vite",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1102438,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Websites were able to send any requests to the development server and read the response in vite",
+          "url": "https://github.com/advisories/GHSA-vg6x-rcgg-rjx6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-346",
+            "CWE-350",
+            "CWE-1385"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=6.0.0 <=6.0.8"
+        },
+        {
+          "source": 1103518,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite bypasses server.fs.deny when using ?raw??",
+          "url": "https://github.com/advisories/GHSA-x574-m823-4x7w",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-200",
+            "CWE-284"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=6.0.0 <6.0.12"
+        },
+        {
+          "source": 1103885,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite has an `server.fs.deny` bypass with an invalid `request-target`",
+          "url": "https://github.com/advisories/GHSA-356w-63v5-8wf4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-200"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <6.0.15"
+        },
+        {
+          "source": 1104174,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite's server.fs.deny bypassed with /. for files under project root",
+          "url": "https://github.com/advisories/GHSA-859w-5945-r5v3",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <=6.1.5"
+        },
+        {
+          "source": 1104203,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite allows server.fs.deny to be bypassed with .svg or relative paths",
+          "url": "https://github.com/advisories/GHSA-xcj6-pq6g-qj4x",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-200",
+            "CWE-284"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=6.0.0 <6.0.14"
+        },
+        {
+          "source": 1107324,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite middleware may serve files starting with the same name with the public directory",
+          "url": "https://github.com/advisories/GHSA-g4jq-h2w9-997c",
+          "severity": "low",
+          "cwe": [
+            "CWE-22",
+            "CWE-200",
+            "CWE-284"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <=6.3.5"
+        },
+        {
+          "source": 1107328,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite's `server.fs` settings were not applied to HTML files",
+          "url": "https://github.com/advisories/GHSA-jqfw-vq24-v9c3",
+          "severity": "low",
+          "cwe": [
+            "CWE-23",
+            "CWE-200",
+            "CWE-284"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <=6.3.5"
+        },
+        {
+          "source": 1109135,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "vite allows server.fs.deny bypass via backslash on Windows",
+          "url": "https://github.com/advisories/GHSA-93m4-6634-74q7",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <=6.4.0"
+        },
+        {
+          "source": 1112512,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite has a `server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
+          "url": "https://github.com/advisories/GHSA-4r4m-qw57-chr8",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-200",
+            "CWE-284"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=6.0.0 <6.0.13"
+        },
+        {
+          "source": 1116229,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+          "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.1"
+        },
+        {
+          "source": 1116234,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket",
+          "url": "https://github.com/advisories/GHSA-p9ff-h696-f583",
+          "severity": "high",
+          "cwe": [
+            "CWE-200",
+            "CWE-306"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=6.0.0 <=6.4.1"
+        },
+        {
+          "source": 1120784,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+          "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-73",
+            "CWE-522"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.2"
+        },
+        {
+          "source": 1242622,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+          "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.3"
+        },
+        {
+          "source": 1242651,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+          "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.3"
+        },
+        {
+          "source": 1242658,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+          "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+          "severity": "high",
+          "cwe": [
+            "CWE-77"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.3"
+        },
+        {
+          "source": 1242724,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite: Cross origin script execution through Vite custom middleware",
+          "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+          "severity": "low",
+          "cwe": [
+            "CWE-80"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.3"
+        },
+        {
+          "source": 1242730,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+          "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22",
+            "CWE-284"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.3"
+        },
+        {
+          "source": 1243432,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+          "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=6.4.2"
+        },
+        {
+          "source": 1253286,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite: Network-exposed development server permits remote code execution",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+          "severity": "critical",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=4.0.0 <6.4.6"
+        },
+        "esbuild"
+      ],
+      "effects": [
+        "@vitest/mocker",
+        "vite-node",
+        "vitest"
+      ],
+      "range": "<=6.4.5",
+      "nodes": [
+        "node_modules/vite",
+        "node_modules/vite-node/node_modules/vite",
+        "node_modules/vitest/node_modules/vite"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "2.1.9",
+        "isSemVerMajor": false
+      }
+    },
+    "vite-node": {
+      "name": "vite-node",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "vite"
+      ],
+      "effects": [
+        "vitest"
+      ],
+      "range": "<=2.2.0-beta.2",
+      "nodes": [
+        "node_modules/vite-node"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "2.1.9",
+        "isSemVerMajor": false
+      }
+    },
+    "vitest": {
+      "name": "vitest",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        "@vitest/mocker",
+        {
+          "source": 1117402,
+          "name": "vitest",
+          "dependency": "vitest",
+          "title": "Vitest allows Remote Code Execution when accessing a malicious website while Vitest API server is listening",
+          "url": "https://github.com/advisories/GHSA-9crc-q9x8-hgqq",
+          "severity": "critical",
+          "cwe": [
+            "CWE-1385"
+          ],
+          "cvss": {
+            "score": 9.6,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+          },
+          "range": ">=2.0.0 <2.1.9"
+        },
+        {
+          "source": 1139528,
+          "name": "vitest",
+          "dependency": "vitest",
+          "title": "When Vitest UI server is listening, arbitrary file can be read and executed",
+          "url": "https://github.com/advisories/GHSA-5xrq-8626-4rwp",
+          "severity": "critical",
+          "cwe": [
+            "CWE-22",
+            "CWE-862"
+          ],
+          "cvss": {
+            "score": 9.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "range": "<3.2.6"
+        },
+        {
+          "source": 1193683,
+          "name": "vitest",
+          "dependency": "vitest",
+          "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+          "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "range": ">=2.1.0 <4.1.11"
+        },
+        "tinypool",
+        "vite",
+        "vite-node"
+      ],
+      "effects": [],
+      "range": "<=4.1.10",
+      "nodes": [
+        "node_modules/vitest"
+      ],
+      "fixAvailable": {
+        "name": "vitest",
+        "version": "2.1.9",
+        "isSemVerMajor": false
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 5,
+      "high": 29,
+      "critical": 3,
+      "total": 37
+    },
+    "dependencies": {
+      "prod": 52,
+      "dev": 551,
+      "optional": 100,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 602
+    }
+  }
+}

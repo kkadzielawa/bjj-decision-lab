@@ -1,0 +1,12 @@
+{
+  "original_finding": "The audit reproduced a path from turtle-defender to a removed/deprecated front-headlock-attacker with two states and zero transition records.",
+  "regression_test": "backend/tests/integration/test_lifecycle_graphql.py::test_deprecated_state_cannot_be_returned_or_form_a_malformed_path",
+  "environment": "Isolated Neo4j 5.26.5 and the live FastAPI/GraphQL API in Compose project bjjdl-remed",
+  "result": "passed",
+  "observed_after_fix": {
+    "singular_state_lookup": null,
+    "paths_to_deprecated_state": [],
+    "path_invariant": "Every returned path has states = transitions + 1 and transition endpoints match adjacent states."
+  },
+  "backend_suite": "16 passed"
+}

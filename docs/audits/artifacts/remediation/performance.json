@@ -1,0 +1,79 @@
+{
+  "endpoint": "http://api:8000/graphql",
+  "samples": 30,
+  "warmupPerOperation": 5,
+  "operations": {
+    "positions": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 8.83,
+      "median_ms": 11.09,
+      "p95_ms": 16.42,
+      "max_ms": 19.42
+    },
+    "state_with_outgoing_transitions": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 21.47,
+      "median_ms": 27.38,
+      "p95_ms": 39.07,
+      "max_ms": 45.81
+    },
+    "technique_search": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 6.25,
+      "median_ms": 8.2,
+      "p95_ms": 13.1,
+      "max_ms": 18.73
+    },
+    "technique_contexts": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 10.76,
+      "median_ms": 14.34,
+      "p95_ms": 21.26,
+      "max_ms": 22.68
+    },
+    "neighborhood_depth_1": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 15.1,
+      "median_ms": 19.36,
+      "p95_ms": 26.14,
+      "max_ms": 26.47
+    },
+    "neighborhood_depth_2": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 41.01,
+      "median_ms": 44.03,
+      "p95_ms": 57.67,
+      "max_ms": 82.09
+    },
+    "neighborhood_depth_3": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 71.53,
+      "median_ms": 82.73,
+      "p95_ms": 109.35,
+      "max_ms": 124.42
+    },
+    "find_paths": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 48.44,
+      "median_ms": 65.47,
+      "p95_ms": 87.92,
+      "max_ms": 91.87
+    },
+    "search": {
+      "n": 30,
+      "errors": 0,
+      "min_ms": 6.63,
+      "median_ms": 8.93,
+      "p95_ms": 12.91,
+      "max_ms": 13.83
+    }
+  }
+}

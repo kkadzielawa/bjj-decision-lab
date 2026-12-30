@@ -1,13 +1,17 @@
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
-class ContentStatus(StrEnum):
+class EditorialStatus(StrEnum):
     DRAFT = "DRAFT"
     REVIEWED = "REVIEWED"
     VERIFIED = "VERIFIED"
+
+
+class LifecycleStatus(StrEnum):
+    ACTIVE = "ACTIVE"
     DEPRECATED = "DEPRECATED"
 
 
@@ -19,12 +23,31 @@ class Perspective(StrEnum):
     NEUTRAL = "NEUTRAL"
 
 
-class Entity(BaseModel):
+class LifecycleFields(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    editorial_status: EditorialStatus = Field(
+        default=EditorialStatus.DRAFT,
+        validation_alias=AliasChoices("editorial_status", "content_status"),
+    )
+    lifecycle_status: LifecycleStatus = LifecycleStatus.ACTIVE
+
+    @model_validator(mode="before")
+    @classmethod
+    def map_legacy_combined_status(cls, value: Any) -> Any:
+        if not isinstance(value, dict):
+            return value
+        data = dict(value)
+        if data.get("content_status") == "DEPRECATED":
+            data.pop("content_status")
+            data.setdefault("editorial_status", "DRAFT")
+            data.setdefault("lifecycle_status", "DEPRECATED")
+        return data
+
+
+class Entity(LifecycleFields):
     id: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
     name: str = Field(min_length=1)
     description: str = ""
-    content_status: ContentStatus = ContentStatus.DRAFT
 
 
 class Position(Entity):
@@ -93,8 +116,7 @@ class Source(Entity):
     review_notes: str = ""
 
 
-class Transition(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class Transition(LifecycleFields):
     id: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
     source_state_id: str
     destination_state_id: str
@@ -118,7 +140,6 @@ class Transition(BaseModel):
     positional_commitment: str | None = None
     personal_priority: int | None = Field(default=None, ge=1, le=5)
     rulesets: list[str] = ["NO_GI"]
-    content_status: ContentStatus = ContentStatus.DRAFT
 
 
 class KnowledgeDataset(BaseModel):
@@ -172,6 +193,7 @@ class KnowledgeDataset(BaseModel):
                 "DISTANCE_CHANGE",
                 "ESCAPE_ATTEMPT",
                 "SUBMISSION_DEFENSE",
+                "SUBMISSION_OUTCOME",
                 "CONTROL_LOSS",
             },
             "techniques": {

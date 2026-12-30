@@ -1,0 +1,35 @@
+{
+  "content_version": "2026.12.22",
+  "counts": {
+    "concepts": 8,
+    "media": 0,
+    "positions": 10,
+    "prerequisites": 10,
+    "reactions": 25,
+    "sources": 0,
+    "states": 30,
+    "techniques": 24,
+    "transitions": 51
+  },
+  "created": 0,
+  "dry_run": true,
+  "explicitly_deprecated": 0,
+  "reactivated": 0,
+  "relationships_deleted": 0,
+  "relationships_reconciled": 0,
+  "schema_version": "1.0.0",
+  "unchanged": 158,
+  "updated": 0,
+  "warnings": [
+    "30 states have no illustrations",
+    "51 active transitions have no source references",
+    "state back-control-defender has no incoming transitions",
+    "state half-guard-top has no incoming transitions",
+    "state mount-bottom has no incoming transitions",
+    "state neutral-reset has no documented outgoing transitions",
+    "state open-guard-bottom has no documented outgoing transitions",
+    "state side-control-bottom has no incoming transitions",
+    "state standing-clinch-neutral has no incoming transitions"
+  ],
+  "would_deprecate": 0
+}

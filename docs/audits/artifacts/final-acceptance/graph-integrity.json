@@ -1,0 +1,54 @@
+{
+  "analysis": {
+    "active_state_components": 3,
+    "reachable_from_zero_incoming_roots": 30,
+    "unreachable_active_states": 0
+  },
+  "counts": {
+    "active_positions": 10,
+    "active_reactions": 25,
+    "active_states": 30,
+    "active_techniques": 24,
+    "active_transitions": 51,
+    "eligible_transitions": 51,
+    "nodes_by_label": {
+      "Concept": 8,
+      "Media": 0,
+      "Position": 10,
+      "Prerequisite": 10,
+      "Reaction": 25,
+      "Source": 0,
+      "State": 30,
+      "Technique": 24,
+      "Transition": 51
+    },
+    "nodes_total": 158,
+    "relationships_by_type": {
+      "HAS_STATE": 30,
+      "HAS_TRANSITION": 51,
+      "LEADS_TO": 51,
+      "RELATED_CONCEPT": 37,
+      "REQUIRES": 35,
+      "TRIGGERED_BY": 51,
+      "USES": 51
+    },
+    "relationships_total": 306
+  },
+  "errors": [],
+  "ok": true,
+  "warnings": [
+    {
+      "code": "NONTERMINAL_STATE_WITHOUT_OUTGOING_TRANSITIONS",
+      "state_ids": [
+        "hip-bump-sweep-result",
+        "kimura-control-top",
+        "neutral-reset",
+        "open-guard-bottom"
+      ]
+    },
+    {
+      "code": "DISCONNECTED_SUBGRAPHS",
+      "component_count": 3
+    }
+  ]
+}

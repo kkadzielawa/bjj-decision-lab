@@ -1,0 +1,844 @@
+{
+  "constraints": [
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Concept"
+      ],
+      "name": "concept_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Media"
+      ],
+      "name": "media_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Position"
+      ],
+      "name": "position_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Prerequisite"
+      ],
+      "name": "prerequisite_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Reaction"
+      ],
+      "name": "reaction_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Source"
+      ],
+      "name": "source_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "State"
+      ],
+      "name": "state_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Technique"
+      ],
+      "name": "technique_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Transition"
+      ],
+      "name": "transition_id_unique",
+      "properties": [
+        "id"
+      ],
+      "type": "UNIQUENESS"
+    }
+  ],
+  "content_status": [
+    {
+      "contentStatus": "DRAFT",
+      "label": "Concept",
+      "total": 8
+    },
+    {
+      "contentStatus": "DRAFT",
+      "label": "Position",
+      "total": 10
+    },
+    {
+      "contentStatus": "DRAFT",
+      "label": "Prerequisite",
+      "total": 4
+    },
+    {
+      "contentStatus": "DRAFT",
+      "label": "Reaction",
+      "total": 17
+    },
+    {
+      "contentStatus": "DRAFT",
+      "label": "State",
+      "total": 26
+    },
+    {
+      "contentStatus": "DRAFT",
+      "label": "Technique",
+      "total": 18
+    },
+    {
+      "contentStatus": "DRAFT",
+      "label": "Transition",
+      "total": 40
+    }
+  ],
+  "directed_unreachable_from_roots": [],
+  "duplicate_ids": [],
+  "duplicate_relationships": [],
+  "graph_components": [
+    [
+      "hip-bump-sweep-result"
+    ],
+    [
+      "kimura-control-top"
+    ],
+    [
+      "armbar-control-bottom",
+      "armbar-submission-outcome",
+      "back-control-attacker",
+      "back-control-defender",
+      "back-control-recovery",
+      "back-exposure",
+      "closed-guard-bottom",
+      "closed-guard-posture-broken",
+      "closed-guard-recovery",
+      "front-headlock-attacker",
+      "half-guard-bottom",
+      "half-guard-top",
+      "hip-bump-attempt",
+      "kimura-control-bottom",
+      "mount-bottom",
+      "mount-top",
+      "neutral-reset",
+      "open-guard-bottom",
+      "side-control-bottom",
+      "side-control-top",
+      "standing-clinch-neutral",
+      "triangle-control-bottom",
+      "triangle-submission-outcome",
+      "turtle-defender"
+    ]
+  ],
+  "indexes": [
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Concept"
+      ],
+      "name": "concept_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": null,
+      "name": "index_343aff4e",
+      "properties": null,
+      "state": "ONLINE",
+      "type": "LOOKUP"
+    },
+    {
+      "entityType": "RELATIONSHIP",
+      "labelsOrTypes": null,
+      "name": "index_f7700477",
+      "properties": null,
+      "state": "ONLINE",
+      "type": "LOOKUP"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Media"
+      ],
+      "name": "media_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Position"
+      ],
+      "name": "position_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Prerequisite"
+      ],
+      "name": "prerequisite_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Reaction"
+      ],
+      "name": "reaction_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Reaction"
+      ],
+      "name": "reaction_name_idx",
+      "properties": [
+        "name"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Source"
+      ],
+      "name": "source_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "State"
+      ],
+      "name": "state_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "State"
+      ],
+      "name": "state_name_idx",
+      "properties": [
+        "name"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Technique"
+      ],
+      "name": "technique_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Technique"
+      ],
+      "name": "technique_name_idx",
+      "properties": [
+        "name"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "entityType": "NODE",
+      "labelsOrTypes": [
+        "Transition"
+      ],
+      "name": "transition_id_unique",
+      "properties": [
+        "id"
+      ],
+      "state": "ONLINE",
+      "type": "RANGE"
+    }
+  ],
+  "nodes_by_label": [
+    {
+      "label": "Concept",
+      "total": 8
+    },
+    {
+      "label": "Position",
+      "total": 10
+    },
+    {
+      "label": "Prerequisite",
+      "total": 4
+    },
+    {
+      "label": "Reaction",
+      "total": 17
+    },
+    {
+      "label": "State",
+      "total": 26
+    },
+    {
+      "label": "Technique",
+      "total": 18
+    },
+    {
+      "label": "Transition",
+      "total": 40
+    }
+  ],
+  "orphans": [
+    {
+      "id": "frames",
+      "labels": [
+        "Concept"
+      ],
+      "name": "Frames"
+    },
+    {
+      "id": "inside-control",
+      "labels": [
+        "Concept"
+      ],
+      "name": "Inside control"
+    },
+    {
+      "id": "posture",
+      "labels": [
+        "Concept"
+      ],
+      "name": "Posture"
+    },
+    {
+      "id": "stable-base",
+      "labels": [
+        "Prerequisite"
+      ],
+      "name": "Stable base established"
+    },
+    {
+      "id": "turtle-recovery",
+      "labels": [
+        "Technique"
+      ],
+      "name": "Turtle recovery"
+    }
+  ],
+  "relationships_by_type": [
+    {
+      "relationshipType": "HAS_STATE",
+      "total": 26
+    },
+    {
+      "relationshipType": "HAS_TRANSITION",
+      "total": 40
+    },
+    {
+      "relationshipType": "LEADS_TO",
+      "total": 40
+    },
+    {
+      "relationshipType": "RELATED_CONCEPT",
+      "total": 24
+    },
+    {
+      "relationshipType": "REQUIRES",
+      "total": 16
+    },
+    {
+      "relationshipType": "TRIGGERED_BY",
+      "total": 40
+    },
+    {
+      "relationshipType": "USES",
+      "total": 40
+    }
+  ],
+  "state_degree_issues": [
+    {
+      "id": "armbar-control-bottom",
+      "inDegree": 1,
+      "name": "Armbar control from bottom",
+      "outDegree": 1,
+      "terminal": false
+    },
+    {
+      "id": "armbar-submission-outcome",
+      "inDegree": 1,
+      "name": "Armbar submission outcome",
+      "outDegree": 0,
+      "terminal": true
+    },
+    {
+      "id": "back-control-attacker",
+      "inDegree": 1,
+      "name": "Back control attacker",
+      "outDegree": 0,
+      "terminal": false
+    },
+    {
+      "id": "back-control-defender",
+      "inDegree": 0,
+      "name": "Back control defender",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "back-control-recovery",
+      "inDegree": 2,
+      "name": "Back control escape recovery",
+      "outDegree": 1,
+      "terminal": false
+    },
+    {
+      "id": "back-exposure",
+      "inDegree": 3,
+      "name": "Back exposure from guard",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "closed-guard-bottom",
+      "inDegree": 2,
+      "name": "Closed guard bottom \u2014 neutral posture",
+      "outDegree": 5,
+      "terminal": false
+    },
+    {
+      "id": "closed-guard-posture-broken",
+      "inDegree": 1,
+      "name": "Closed guard bottom \u2014 posture broken",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "closed-guard-recovery",
+      "inDegree": 4,
+      "name": "Closed guard recovery",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "front-headlock-attacker",
+      "inDegree": 1,
+      "name": "Front headlock attacker",
+      "outDegree": 1,
+      "terminal": false
+    },
+    {
+      "id": "half-guard-bottom",
+      "inDegree": 3,
+      "name": "Half guard bottom",
+      "outDegree": 1,
+      "terminal": false
+    },
+    {
+      "id": "half-guard-top",
+      "inDegree": 0,
+      "name": "Top half guard",
+      "outDegree": 1,
+      "terminal": false
+    },
+    {
+      "id": "hip-bump-attempt",
+      "inDegree": 2,
+      "name": "Hip bump sweep attempt",
+      "outDegree": 5,
+      "terminal": false
+    },
+    {
+      "id": "hip-bump-sweep-result",
+      "inDegree": 0,
+      "name": "Hip bump sweep result \u2014 mount top",
+      "outDegree": 0,
+      "terminal": false
+    },
+    {
+      "id": "kimura-control-bottom",
+      "inDegree": 1,
+      "name": "Kimura control from bottom",
+      "outDegree": 3,
+      "terminal": false
+    },
+    {
+      "id": "kimura-control-top",
+      "inDegree": 0,
+      "name": "Kimura control from top",
+      "outDegree": 0,
+      "terminal": false
+    },
+    {
+      "id": "mount-bottom",
+      "inDegree": 0,
+      "name": "Mount bottom",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "mount-top",
+      "inDegree": 2,
+      "name": "Mount top",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "neutral-reset",
+      "inDegree": 2,
+      "name": "Neutral reset",
+      "outDegree": 0,
+      "terminal": false
+    },
+    {
+      "id": "open-guard-bottom",
+      "inDegree": 7,
+      "name": "Open guard bottom",
+      "outDegree": 0,
+      "terminal": false
+    },
+    {
+      "id": "side-control-bottom",
+      "inDegree": 0,
+      "name": "Side control bottom",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "side-control-top",
+      "inDegree": 3,
+      "name": "Side control top",
+      "outDegree": 1,
+      "terminal": false
+    },
+    {
+      "id": "standing-clinch-neutral",
+      "inDegree": 0,
+      "name": "Standing clinch \u2014 neutral",
+      "outDegree": 2,
+      "terminal": false
+    },
+    {
+      "id": "triangle-control-bottom",
+      "inDegree": 2,
+      "name": "Triangle control from bottom",
+      "outDegree": 4,
+      "terminal": false
+    },
+    {
+      "id": "triangle-submission-outcome",
+      "inDegree": 1,
+      "name": "Triangle submission outcome",
+      "outDegree": 0,
+      "terminal": true
+    },
+    {
+      "id": "turtle-defender",
+      "inDegree": 1,
+      "name": "Turtle defender",
+      "outDegree": 1,
+      "terminal": false
+    }
+  ],
+  "state_edges": [
+    {
+      "destination": "armbar-submission-outcome",
+      "source": "armbar-control-bottom",
+      "transition": "armbar-finish"
+    },
+    {
+      "destination": "back-control-recovery",
+      "source": "back-control-defender",
+      "transition": "back-control-escape"
+    },
+    {
+      "destination": "back-control-recovery",
+      "source": "back-control-defender",
+      "transition": "back-defend-recover"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "back-control-recovery",
+      "transition": "back-recover-guard"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "back-exposure",
+      "transition": "back-exposure-recover"
+    },
+    {
+      "destination": "back-control-attacker",
+      "source": "back-exposure",
+      "transition": "back-take-control"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "closed-guard-bottom",
+      "transition": "cg-stand-ankle"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "closed-guard-bottom",
+      "transition": "cg-stand-open"
+    },
+    {
+      "destination": "hip-bump-attempt",
+      "source": "closed-guard-bottom",
+      "transition": "cg-weight-hipbump"
+    },
+    {
+      "destination": "closed-guard-posture-broken",
+      "source": "closed-guard-bottom",
+      "transition": "cg-weight-posture"
+    },
+    {
+      "destination": "triangle-control-bottom",
+      "source": "closed-guard-bottom",
+      "transition": "closed-posture-triangle"
+    },
+    {
+      "destination": "back-exposure",
+      "source": "closed-guard-posture-broken",
+      "transition": "cg-armdrag"
+    },
+    {
+      "destination": "triangle-control-bottom",
+      "source": "closed-guard-posture-broken",
+      "transition": "cg-triangle"
+    },
+    {
+      "destination": "closed-guard-bottom",
+      "source": "closed-guard-recovery",
+      "transition": "guard-neutral-posture"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "closed-guard-recovery",
+      "transition": "guard-recovery-open"
+    },
+    {
+      "destination": "neutral-reset",
+      "source": "front-headlock-attacker",
+      "transition": "fronthead-neutral"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "half-guard-bottom",
+      "transition": "half-bottom-recover"
+    },
+    {
+      "destination": "side-control-top",
+      "source": "half-guard-top",
+      "transition": "half-top-pass"
+    },
+    {
+      "destination": "back-exposure",
+      "source": "hip-bump-attempt",
+      "transition": "hip-back-exposure"
+    },
+    {
+      "destination": "half-guard-bottom",
+      "source": "hip-bump-attempt",
+      "transition": "hip-forward-half"
+    },
+    {
+      "destination": "closed-guard-bottom",
+      "source": "hip-bump-attempt",
+      "transition": "hip-forward-recover"
+    },
+    {
+      "destination": "mount-top",
+      "source": "hip-bump-attempt",
+      "transition": "hip-no-post-mount"
+    },
+    {
+      "destination": "kimura-control-bottom",
+      "source": "hip-bump-attempt",
+      "transition": "hip-post-kimura"
+    },
+    {
+      "destination": "back-exposure",
+      "source": "kimura-control-bottom",
+      "transition": "kimura-back"
+    },
+    {
+      "destination": "hip-bump-attempt",
+      "source": "kimura-control-bottom",
+      "transition": "kimura-hipbump"
+    },
+    {
+      "destination": "closed-guard-recovery",
+      "source": "kimura-control-bottom",
+      "transition": "kimura-loss"
+    },
+    {
+      "destination": "half-guard-bottom",
+      "source": "mount-bottom",
+      "transition": "mount-bottom-escape"
+    },
+    {
+      "destination": "closed-guard-recovery",
+      "source": "mount-bottom",
+      "transition": "mount-bottom-recover"
+    },
+    {
+      "destination": "side-control-top",
+      "source": "mount-top",
+      "transition": "mount-top-advance"
+    },
+    {
+      "destination": "side-control-top",
+      "source": "mount-top",
+      "transition": "mount-top-side"
+    },
+    {
+      "destination": "half-guard-bottom",
+      "source": "side-control-bottom",
+      "transition": "side-bottom-escape"
+    },
+    {
+      "destination": "neutral-reset",
+      "source": "side-control-bottom",
+      "transition": "side-mount-reset"
+    },
+    {
+      "destination": "mount-top",
+      "source": "side-control-top",
+      "transition": "side-top-advance"
+    },
+    {
+      "destination": "turtle-defender",
+      "source": "standing-clinch-neutral",
+      "transition": "stand-clinch-turtle"
+    },
+    {
+      "destination": "open-guard-bottom",
+      "source": "standing-clinch-neutral",
+      "transition": "standing-open-recover"
+    },
+    {
+      "destination": "armbar-control-bottom",
+      "source": "triangle-control-bottom",
+      "transition": "triangle-armbar"
+    },
+    {
+      "destination": "triangle-submission-outcome",
+      "source": "triangle-control-bottom",
+      "transition": "triangle-finish"
+    },
+    {
+      "destination": "closed-guard-recovery",
+      "source": "triangle-control-bottom",
+      "transition": "triangle-posture"
+    },
+    {
+      "destination": "closed-guard-recovery",
+      "source": "triangle-control-bottom",
+      "transition": "triangle-stack"
+    },
+    {
+      "destination": "front-headlock-attacker",
+      "source": "turtle-defender",
+      "transition": "turtle-fronthead"
+    }
+  ],
+  "summary": {
+    "node_count": 123,
+    "relationship_count": 226,
+    "state_component_count": 3,
+    "state_component_sizes": [
+      24,
+      1,
+      1
+    ],
+    "state_count": 26,
+    "state_edge_count": 40
+  },
+  "transition_cardinality_errors": [],
+  "version": [
+    {
+      "edition": "community",
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.5"
+      ]
+    }
+  ]
+}

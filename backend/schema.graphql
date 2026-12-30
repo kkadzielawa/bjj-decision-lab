@@ -1,6 +1,7 @@
 type GraphNeighborhood {
   states: [State!]!
   transitions: [NeighborhoodTransition!]!
+  truncated: Boolean!
 }
 
 type Media {
@@ -10,6 +11,9 @@ type Media {
   pathOrUrl: String!
   altText: String!
   verificationStatus: String!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
 }
 
 type NeighborhoodTransition {
@@ -32,7 +36,9 @@ type Position {
   description: String!
   category: String!
   aliases: [String!]!
-  contentStatus: String!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
 }
 
 type Prerequisite {
@@ -40,6 +46,9 @@ type Prerequisite {
   name: String!
   description: String!
   category: String!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
 }
 
 type Query {
@@ -48,7 +57,9 @@ type Query {
   states(positionId: ID = null): [State!]!
   state(id: ID!): State
   reactions: [Reaction!]!
+  reaction(id: ID!): Reaction
   techniques(search: String = null): [Technique!]!
+  technique(id: ID!): Technique
   searchKnowledge(query: String!): [SearchHit!]!
   transition(id: ID!): Transition
   media(id: ID!): Media
@@ -66,6 +77,9 @@ type Reaction {
   category: String!
   visualCues: [String!]!
   tactileCues: [String!]!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
 }
 
 type SearchHit {
@@ -82,6 +96,9 @@ type Source {
   url: String
   sourceType: String!
   reviewNotes: String!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
 }
 
 type State {
@@ -93,8 +110,10 @@ type State {
   controlObjective: String!
   recognitionCues: [String!]!
   terminal: Boolean!
-  contentStatus: String!
+  editorialStatus: String!
+  lifecycleStatus: String!
   position: Position
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
   transitions(reactionId: ID = null): [Transition!]!
 }
 
@@ -106,6 +125,10 @@ type Technique {
   aliases: [String!]!
   applicability: [String!]!
   executionCues: [String!]!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
+  contexts: [Transition!]!
 }
 
 type Transition {
@@ -114,6 +137,7 @@ type Transition {
   executionNotes: String!
   expectedOutcome: String!
   failureConsiderations: String!
+  recognitionCues: [String!]!
   scrambleIntensity: Int
   energyDemand: Int
   technicalDifficulty: Int
@@ -123,4 +147,7 @@ type Transition {
   technique: Technique!
   reaction: Reaction
   prerequisites: [Prerequisite!]!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  contentStatus: String! @deprecated(reason: "Use editorialStatus.")
 }

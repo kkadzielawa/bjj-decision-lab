@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "environment": {
+    "transport": "Node 22.16 disposable container to API over isolated Docker network",
+    "warmup_per_operation": 5,
+    "samples_per_operation": 30,
+    "sequential": true,
+    "neo4j": "5.26.5 Community"
+  },
+  "operations": {
+    "positions": {"n": 30, "errors": 0, "min_ms": 6.5, "median_ms": 9.99, "p95_ms": 17.57, "max_ms": 18.33},
+    "state_with_outgoing_transitions": {"n": 30, "errors": 0, "min_ms": 10.65, "median_ms": 11.36, "p95_ms": 14.87, "max_ms": 20.11},
+    "technique_search": {"n": 30, "errors": 0, "min_ms": 5.24, "median_ms": 5.84, "p95_ms": 7.86, "max_ms": 9.13},
+    "neighborhood_depth_1": {"n": 30, "errors": 0, "min_ms": 21.39, "median_ms": 25.41, "p95_ms": 30.89, "max_ms": 32.64},
+    "neighborhood_depth_2": {"n": 30, "errors": 0, "min_ms": 67.24, "median_ms": 74.21, "p95_ms": 92.32, "max_ms": 115.05},
+    "neighborhood_depth_3": {"n": 30, "errors": 0, "min_ms": 116.79, "median_ms": 140.93, "p95_ms": 233.36, "max_ms": 237},
+    "find_paths": {"n": 30, "errors": 0, "min_ms": 11.38, "median_ms": 13.31, "p95_ms": 18.51, "max_ms": 19.27},
+    "search": {"n": 30, "errors": 0, "min_ms": 8.03, "median_ms": 11.99, "p95_ms": 14.29, "max_ms": 14.34}
+  },
+  "notes": "Warmed isolated Docker measurements using scripts/audit_graphql_latency.mjs; not an external client benchmark or production SLA."
+}

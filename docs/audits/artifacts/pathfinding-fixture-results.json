@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-21",
+  "method": "deterministic synthetic Neo4j fixture compared with independent Python reference DFS",
+  "fixture_features": ["linear chain", "alternate route", "parallel transitions", "directed cycle", "self-loop", "disconnected state", "terminal state", "unknown/false/true inversion values"],
+  "checks": {
+    "depth_2_expected_and_actual_paths": 5,
+    "path_sets_match_reference": true,
+    "all_returned_paths_continuous": true,
+    "depth_limit": "PASS",
+    "avoid_inversion_excludes_unknown_and_true_but_keeps_false": "PASS",
+    "result_limit_2_returns_two_and_sets_truncated": "PASS",
+    "disconnected_target_returns_no_paths": "PASS",
+    "cycle_terminates_without_repeating_states": "PASS",
+    "self_loop_excluded": "PASS"
+  },
+  "limitations": ["No deterministic tie-break is declared after path length.", "The repository query has no independent explored-state/work budget beyond maxDepth and result LIMIT; ordering can require work before the limit is applied.", "Deprecated-state reproduction failed continuity at the GraphQL enrichment layer; see import-lifecycle-results.json."]
+}
