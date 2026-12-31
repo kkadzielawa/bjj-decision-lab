@@ -410,7 +410,9 @@ def test_user_owned_records_survive_curated_imports() -> None:
     _run_scenario(operation)
 
 
-def test_graphql_contract_paths_neighborhood_and_nested_query_batching() -> None:
+def test_graphql_contract_paths_neighborhood_and_nested_query_batching(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     async def operation(driver, canonical):
         data = _graphql(
             """
@@ -446,6 +448,11 @@ def test_graphql_contract_paths_neighborhood_and_nested_query_batching() -> None
 
         from app.main import app
 
+        monkeypatch.setattr(
+            settings,
+            "authoring_workspace_dir",
+            str(tmp_path / "test-client-workspaces"),
+        )
         with TestClient(app) as client:
             repository = app.state.repository
             original_read = repository._read
