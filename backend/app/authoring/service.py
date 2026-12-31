@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ValidationError
 
+from app.authoring.graph import GraphFilters, WorkspaceGraphProjectionService
 from app.authoring.models import (
     AffectedDependency,
     AppliedPackage,
@@ -66,6 +67,7 @@ class AuthoringService:
     def __init__(self, canonical_path: str | Path, store: WorkspaceStore):
         self.canonical_path = Path(canonical_path).resolve()
         self.store = store
+        self.graph_projection = WorkspaceGraphProjectionService()
 
     def _canonical(self) -> KnowledgeDataset:
         try:
@@ -110,6 +112,40 @@ class AuthoringService:
         return (
             canonical.content_version == workspace.base_content_version
             and dataset_fingerprint(canonical) == workspace.base_fingerprint
+        )
+
+    def project_graph(
+        self,
+        workspace_id: str,
+        expected_revision: int,
+        root_state_id: str,
+        mode: str = "CANDIDATE",
+        direction: str = "OUTGOING",
+        expanded_state_ids: list[str] | None = None,
+        max_depth: int = 2,
+        node_limit: int = 50,
+        transition_limit: int = 100,
+        filters: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        workspace = self.get_workspace(workspace_id)
+        if workspace.revision != expected_revision:
+            raise RevisionConflict(expected_revision, workspace.revision)
+        canonical = normalized_dataset(self._canonical())
+        base_is_current = (
+            canonical.content_version == workspace.base_content_version
+            and dataset_fingerprint(canonical) == workspace.base_fingerprint
+        )
+        return self.graph_projection.project(
+            workspace,
+            mode=mode,
+            direction=direction,
+            root_state_id=root_state_id,
+            expanded_state_ids=expanded_state_ids,
+            max_depth=max_depth,
+            node_limit=node_limit,
+            transition_limit=transition_limit,
+            filters=GraphFilters(**(filters or {})),
+            base_is_current=base_is_current,
         )
 
     def list_workspaces(self, limit: int = 50, offset: int = 0) -> list[WorkspaceDocument]:

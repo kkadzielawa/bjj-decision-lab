@@ -4,6 +4,7 @@ from typing import Any
 
 from neo4j import AsyncDriver
 
+from app.domain.graph_eligibility import eligible_transition_ids
 from app.domain.models import KnowledgeDataset
 
 
@@ -431,36 +432,6 @@ def _relationship_batches(
     return batches
 
 
-def _eligible_transition_ids(dataset: KnowledgeDataset) -> set[str]:
-    positions = {item.id: item for item in dataset.positions}
-    states = {item.id: item for item in dataset.states}
-    reactions = {item.id: item for item in dataset.reactions}
-    techniques = {item.id: item for item in dataset.techniques}
-    prerequisites = {item.id: item for item in dataset.prerequisites}
-    eligible: set[str] = set()
-    for transition in dataset.transitions:
-        source = states[transition.source_state_id]
-        destination = states[transition.destination_state_id]
-        dependencies_active = (
-            source.lifecycle_status == "ACTIVE"
-            and destination.lifecycle_status == "ACTIVE"
-            and positions[source.position_id].lifecycle_status == "ACTIVE"
-            and positions[destination.position_id].lifecycle_status == "ACTIVE"
-            and techniques[transition.technique_id].lifecycle_status == "ACTIVE"
-            and (
-                transition.reaction_id is None
-                or reactions[transition.reaction_id].lifecycle_status == "ACTIVE"
-            )
-            and all(
-                prerequisites[item_id].lifecycle_status == "ACTIVE"
-                for item_id in transition.prerequisite_ids
-            )
-        )
-        if transition.lifecycle_status == "ACTIVE" and dependencies_active:
-            eligible.add(transition.id)
-    return eligible
-
-
 async def _reconcile_relationships(
     tx: Any,
     dataset: KnowledgeDataset,
@@ -541,7 +512,7 @@ async def import_dataset(
             changes, _ = _row_change_counts(entity_rows, existing)
             await _upsert_nodes(tx, entity_rows)
             deprecated = await _deprecate_removed(tx, entity_rows)
-            active_transitions = _eligible_transition_ids(dataset)
+            active_transitions = eligible_transition_ids(dataset)
             reconciled, deleted = await _reconcile_relationships(
                 tx, dataset, entity_rows, active_transitions
             )

@@ -1,0 +1,8 @@
+services:
+  api:
+    environment:
+      CORS_ORIGINS: http://localhost:5183,http://127.0.0.1:5183,http://localhost:5184,http://127.0.0.1:5184
+
+  frontend:
+    environment:
+      VITE_GRAPHQL_URL: http://localhost:28080/graphql

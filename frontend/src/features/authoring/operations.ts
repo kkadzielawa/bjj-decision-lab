@@ -53,6 +53,39 @@ export const VALIDATION = gql`
   }
 `
 
+export const WORKSPACE_GRAPH = gql`
+  query WorkspaceGraphNeighborhood(
+    $workspaceId: ID!, $expectedRevision: Int!, $rootStateId: ID!,
+    $mode: WorkspaceGraphMode!, $direction: WorkspaceGraphDirection!,
+    $expandedStateIds: [ID!], $maxDepth: Int!, $nodeLimit: Int!, $transitionLimit: Int!,
+    $filters: WorkspaceGraphFilters
+  ) {
+    workspaceGraphNeighborhood(
+      workspaceId: $workspaceId, expectedRevision: $expectedRevision, rootStateId: $rootStateId,
+      mode: $mode, direction: $direction, expandedStateIds: $expandedStateIds,
+      maxDepth: $maxDepth, nodeLimit: $nodeLimit, transitionLimit: $transitionLimit, filters: $filters
+    ) {
+      workspaceId workspaceRevision mode direction rootStateId baseContentVersion baseFingerprint baseIsCurrent
+      maxDepth nodeLimit transitionLimit truncated truncationReason
+      states {
+        instanceId id name description positionId positionName perspective category controlObjective
+        recognitionCues terminal editorialStatus lifecycleStatus available changeCategory
+        baselineRecord candidateRecord supportsExpansionIds
+        findings { code severity entityType entityId fieldPath message }
+      }
+      transitions {
+        instanceId id sourceStateId sourceStateName destinationStateId destinationStateName
+        reactionId reactionName techniqueId techniqueName techniqueCategory prerequisiteIds conceptIds mediaIds sourceIds
+        description recognitionCues executionNotes expectedOutcome failureConsiderations
+        scrambleIntensity energyDemand technicalDifficulty flexibilityDemand inversionRequired spinalLoading positionalCommitment
+        editorialStatus lifecycleStatus available historical changeCategory previousSourceStateId previousDestinationStateId
+        baselineRecord candidateRecord supportsExpansionIds
+        findings { code severity entityType entityId fieldPath message }
+      }
+    }
+  }
+`
+
 export const CHANGE_SET = gql`
   query AuthoringChangeSet($workspaceId: ID!) {
     authoringChangeSet(workspaceId: $workspaceId)

@@ -3,8 +3,8 @@ set -euo pipefail
 
 project="${BJJDL_ACCEPTANCE_COMPOSE_PROJECT:-${COMPOSE_PROJECT_NAME:-}}"
 case "$project" in
-  bjjdl-ci|bjjdl-accept|bjjdl-accept-*|bjjdl-stage2-acceptance) ;;
-  *) echo "Set BJJDL_ACCEPTANCE_COMPOSE_PROJECT to a disposable bjjdl-ci, bjjdl-accept, or bjjdl-stage2-acceptance project." >&2; exit 2 ;;
+  bjjdl-ci|bjjdl-accept|bjjdl-accept-*|bjjdl-stage2-acceptance|bjjdl-stage3-acceptance) ;;
+  *) echo "Set BJJDL_ACCEPTANCE_COMPOSE_PROJECT to an approved disposable acceptance Compose project." >&2; exit 2 ;;
 esac
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -46,10 +46,10 @@ fi
 docker cp "$fixture_file" "$api_container_id:/tmp/bjjdl-e2e-fixture.json"
 docker compose -p "$project" exec -T api python -m app.cli --file /tmp/bjjdl-e2e-fixture.json import
 
-if command -v npm >/dev/null 2>&1; then
-  (cd frontend && VITE_GRAPHQL_URL=http://localhost:8000/graphql npm run test:e2e:fixture)
-elif [[ -n "${BJJDL_BROWSER_RUNNER:-}" ]]; then
-  docker exec -e VITE_GRAPHQL_URL=http://api:8000/graphql "$BJJDL_BROWSER_RUNNER" npm run test:e2e:fixture
+if [[ -n "${BJJDL_BROWSER_RUNNER:-}" ]]; then
+  docker exec -e "VITE_GRAPHQL_URL=${BJJDL_FIXTURE_GRAPHQL_URL:-http://api:8000/graphql}" "$BJJDL_BROWSER_RUNNER" npm run test:e2e:fixture
+elif command -v npm >/dev/null 2>&1; then
+  (cd frontend && VITE_GRAPHQL_URL="${BJJDL_FIXTURE_GRAPHQL_URL:-http://localhost:8000/graphql}" npm run test:e2e:fixture)
 else
-  docker compose -p "$project" exec -T -e VITE_GRAPHQL_URL=http://api:8000/graphql frontend npm run test:e2e:fixture
+  docker compose -p "$project" exec -T -e "VITE_GRAPHQL_URL=${BJJDL_FIXTURE_GRAPHQL_URL:-http://api:8000/graphql}" frontend npm run test:e2e:fixture
 fi
