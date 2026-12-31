@@ -50,12 +50,22 @@ class AuthoringWorkspace:
     candidate_dataset: JSON | None
     applied_packages: JSON
 
+    @strawberry.field
+    async def base_is_current(self, info: strawberry.Info) -> bool:
+        return await _authoring_call(info, "is_baseline_current", str(self.id))
+
 
 @strawberry.type
 class AuthoringEntity:
     entity_type: AuthoringEntityKind
     id: strawberry.ID
     record: JSON
+
+
+@strawberry.type
+class AuthoringEntityPage:
+    items: list[AuthoringEntity]
+    total_count: int
 
 
 @strawberry.type
@@ -459,6 +469,11 @@ def transition_from(row: dict[str, Any]) -> Transition:
 @strawberry.type
 class Query:
     @strawberry.field
+    def authoring_enabled(self, info: strawberry.Info) -> bool:
+        request: Request = info.context["request"]
+        return bool(request.app.state.settings.authoring_enabled)
+
+    @strawberry.field
     async def authoring_workspaces(
         self, info: strawberry.Info, limit: int = 50, offset: int = 0
     ) -> list[AuthoringWorkspace]:
@@ -517,6 +532,43 @@ class Query:
             )
             for item in rows
         ]
+
+    @strawberry.field
+    async def authoring_entity_page(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        query: str = "",
+        entity_type: AuthoringEntityKind | None = None,
+        category: str | None = None,
+        editorial_status: str | None = None,
+        lifecycle_status: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> AuthoringEntityPage:
+        page = await _authoring_call(
+            info,
+            "search_entity_page",
+            str(workspace_id),
+            query,
+            EntityType(entity_type.value) if entity_type else None,
+            limit,
+            offset,
+            category,
+            editorial_status,
+            lifecycle_status,
+        )
+        return AuthoringEntityPage(
+            total_count=page["total_count"],
+            items=[
+                AuthoringEntity(
+                    entity_type=AuthoringEntityKind[item["entity_type"]],
+                    id=strawberry.ID(item["id"]),
+                    record=item["record"],
+                )
+                for item in page["items"]
+            ],
+        )
 
     @strawberry.field
     async def validate_authoring_workspace(

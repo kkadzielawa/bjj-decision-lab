@@ -303,6 +303,27 @@ def test_lifecycle_is_explicit_and_appears_in_changeset(tmp_path: Path) -> None:
     assert changes.reactivations[0].id == "deprecated-concept"
 
 
+def test_entity_page_filters_and_paginates_stably(tmp_path: Path) -> None:
+    service = _service(tmp_path)
+    workspace = service.create_workspace("Filtered search")
+    page = service.search_entity_page(
+        workspace.id,
+        "guard",
+        EntityType.STATE,
+        1,
+        0,
+        category="STABLE_POSITION",
+        editorial_status="DRAFT",
+        lifecycle_status="ACTIVE",
+    )
+    assert page["total_count"] == 1
+    assert [item["id"] for item in page["items"]] == ["bottom-guard"]
+    empty_page = service.search_entity_page(
+        workspace.id, "guard", EntityType.STATE, 1, 1, category="STABLE_POSITION"
+    )
+    assert empty_page == {"total_count": 1, "items": []}
+
+
 def test_cycles_and_parallel_transitions_remain_valid(tmp_path: Path) -> None:
     service = _service(tmp_path)
     workspace = service.create_workspace("Graph shapes")
@@ -414,6 +435,8 @@ def test_graphql_disabled_unauthorized_request_size_and_runtime_isolation(tmp_pa
             transport=httpx.ASGITransport(app=disabled, client=("127.0.0.1", 50001)),
             base_url="http://testserver",
         ) as client:
+            status = await client.post("/graphql", json={"query": "{ authoringEnabled }"})
+            assert status.json()["data"]["authoringEnabled"] is False
             response = await client.post(
                 "/graphql", json={"query": "{ authoringWorkspaces { id } }"}
             )
@@ -444,6 +467,34 @@ def test_graphql_disabled_unauthorized_request_size_and_runtime_isolation(tmp_pa
                 headers=auth,
             )
             assert "errors" not in created.json()
+            status = await client.post("/graphql", json={"query": "{ authoringEnabled }"})
+            assert status.json()["data"]["authoringEnabled"] is True
+            page = await client.post(
+                "/graphql",
+                headers=auth,
+                json={
+                    "query": """
+                    query($id: ID!) {
+                      authoringEntityPage(
+                        workspaceId: $id, entityType: STATE, category: "STABLE_POSITION",
+                        editorialStatus: "DRAFT", lifecycleStatus: "ACTIVE", limit: 1
+                      ) { totalCount items { id entityType } }
+                    }
+                    """,
+                    "variables": {"id": created.json()["data"]["createAuthoringWorkspace"]["id"]},
+                },
+            )
+            assert "errors" not in page.json()
+            assert page.json()["data"]["authoringEntityPage"]["totalCount"] == 1
+            stale = await client.post(
+                "/graphql",
+                headers=auth,
+                json={
+                    "query": "query($id: ID!) { authoringWorkspace(workspaceId: $id) { baseIsCurrent } }",
+                    "variables": {"id": created.json()["data"]["createAuthoringWorkspace"]["id"]},
+                },
+            )
+            assert stale.json()["data"]["authoringWorkspace"]["baseIsCurrent"] is True
             assert enabled.state.repository.calls == 0
 
     asyncio.run(exercise_api())

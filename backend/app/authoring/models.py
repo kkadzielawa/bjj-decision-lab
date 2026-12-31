@@ -154,6 +154,8 @@ class EntityChange(StrictModel):
     id: str
     name: str
     changed_fields: list[str] = Field(default_factory=list)
+    before: dict[str, object] | None = None
+    after: dict[str, object] | None = None
 
 
 class RelationshipChange(StrictModel):
@@ -162,6 +164,8 @@ class RelationshipChange(StrictModel):
     field: str
     added: list[str] = Field(default_factory=list)
     removed: list[str] = Field(default_factory=list)
+    added_labels: list[str] = Field(default_factory=list)
+    removed_labels: list[str] = Field(default_factory=list)
 
 
 class AffectedDependency(StrictModel):
@@ -169,6 +173,7 @@ class AffectedDependency(StrictModel):
     entity_id: str
     field: str
     target_id: str
+    entity_name: str | None = None
 
 
 class ChangeSet(StrictModel):

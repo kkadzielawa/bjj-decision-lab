@@ -14,9 +14,10 @@
     "test:unit": "vitest run --config vitest.unit.config.ts",
     "test:component": "vitest run --config vitest.component.config.ts",
     "test:e2e": "playwright test",
+    "test:e2e:authoring": "playwright test --config playwright.authoring.config.ts",
     "test:e2e:fixture": "playwright test --config playwright.fixture.config.ts",
     "typecheck": "tsc -b --pretty false",
-    "lint": "eslint src e2e e2e-fixture codegen.ts playwright.fixture.config.ts",
+    "lint": "eslint src e2e e2e-fixture e2e-authoring codegen.ts playwright.fixture.config.ts playwright.authoring.config.ts",
     "codegen": "graphql-codegen --config codegen.ts"
   },
   "dependencies": {

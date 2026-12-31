@@ -104,6 +104,14 @@ class AuthoringService:
     def get_workspace(self, workspace_id: str) -> WorkspaceDocument:
         return self.store.get(workspace_id)
 
+    def is_baseline_current(self, workspace_id: str) -> bool:
+        workspace = self.get_workspace(workspace_id)
+        canonical = normalized_dataset(self._canonical())
+        return (
+            canonical.content_version == workspace.base_content_version
+            and dataset_fingerprint(canonical) == workspace.base_fingerprint
+        )
+
     def list_workspaces(self, limit: int = 50, offset: int = 0) -> list[WorkspaceDocument]:
         if not 1 <= limit <= 100:
             raise AuthoringError("INVALID_PAGINATION", "limit must be between 1 and 100")
@@ -289,8 +297,38 @@ class AuthoringService:
         return _dump(record) if record else None
 
     def search_entities(
-        self, workspace_id: str, query: str, entity_type: EntityType | None, limit: int, offset: int
+        self,
+        workspace_id: str,
+        query: str,
+        entity_type: EntityType | None,
+        limit: int,
+        offset: int,
+        category: str | None = None,
+        editorial_status: str | None = None,
+        lifecycle_status: str | None = None,
     ) -> list[dict[str, Any]]:
+        return self.search_entity_page(
+            workspace_id,
+            query,
+            entity_type,
+            limit,
+            offset,
+            category,
+            editorial_status,
+            lifecycle_status,
+        )["items"]
+
+    def search_entity_page(
+        self,
+        workspace_id: str,
+        query: str,
+        entity_type: EntityType | None,
+        limit: int,
+        offset: int,
+        category: str | None = None,
+        editorial_status: str | None = None,
+        lifecycle_status: str | None = None,
+    ) -> dict[str, Any]:
         if not 1 <= limit <= 100 or offset < 0:
             raise AuthoringError(
                 "INVALID_PAGINATION", "limit must be 1..100 and offset non-negative"
@@ -310,12 +348,23 @@ class AuthoringService:
                         *payload.get("aliases", []),
                     ]
                 )
-                if not needle or needle in text.casefold():
+                if (
+                    (not needle or needle in text.casefold())
+                    and (category is None or str(payload.get("category", "")) == category)
+                    and (
+                        editorial_status is None
+                        or str(payload.get("editorial_status", "")) == editorial_status
+                    )
+                    and (
+                        lifecycle_status is None
+                        or str(payload.get("lifecycle_status", "")) == lifecycle_status
+                    )
+                ):
                     matches.append(
                         {"entity_type": kind.value, "id": str(record.id), "record": payload}
                     )
         matches.sort(key=lambda item: (item["entity_type"], item["id"]))
-        return matches[offset : offset + limit]
+        return {"total_count": len(matches), "items": matches[offset : offset + limit]}
 
     def preview_package(self, workspace_id: str, package: KnowledgePackage) -> PackagePreview:
         workspace = self.get_workspace(workspace_id)
@@ -545,7 +594,9 @@ class AuthoringService:
                 baseline = _dump(base_records[entity_id]) if entity_id in base_records else None
                 name = str(current.get("name", current.get("description", entity_id)))
                 if baseline is None:
-                    additions.append(EntityChange(entity_type=kind, id=entity_id, name=name))
+                    additions.append(
+                        EntityChange(entity_type=kind, id=entity_id, name=name, after=current)
+                    )
                     changed_ids.add(entity_id)
                     continue
                 changed_fields = sorted(
@@ -564,6 +615,8 @@ class AuthoringService:
                             id=entity_id,
                             name=name,
                             changed_fields=changed_fields,
+                            before=baseline,
+                            after=current,
                         )
                     )
                 elif (
@@ -576,6 +629,8 @@ class AuthoringService:
                             id=entity_id,
                             name=name,
                             changed_fields=changed_fields,
+                            before=baseline,
+                            after=current,
                         )
                     )
                 else:
@@ -585,6 +640,8 @@ class AuthoringService:
                             id=entity_id,
                             name=name,
                             changed_fields=changed_fields,
+                            before=baseline,
+                            after=current,
                         )
                     )
                 changed_ids.add(entity_id)
@@ -592,13 +649,19 @@ class AuthoringService:
                     before = _as_ids(baseline.get(field))
                     after = _as_ids(current.get(field))
                     if before != after:
+                        added = sorted(after - before)
+                        removed = sorted(before - after)
                         relationships.append(
                             RelationshipChange(
                                 entity_type=kind,
                                 entity_id=entity_id,
                                 field=field,
-                                added=sorted(after - before),
-                                removed=sorted(before - after),
+                                added=added,
+                                removed=removed,
+                                added_labels=[_display_name(candidate, item) for item in added],
+                                removed_labels=[
+                                    _display_name(workspace.base_dataset, item) for item in removed
+                                ],
                             )
                         )
         for kind in EntityType:
@@ -626,6 +689,7 @@ class AuthoringService:
                     entity_id=entity_id,
                     field=field,
                     target_id=target_id,
+                    entity_name=str(payload.get("name", record.id)),
                 )
                 for kind, entity_id, field, target_id in sorted(
                     set(affected), key=lambda x: (x[0].value, x[1], x[2], x[3])
@@ -649,6 +713,7 @@ class AuthoringService:
                                 entity_id=record.id,
                                 field=field,
                                 target_id=entity_id,
+                                entity_name=str(payload.get("name", record.id)),
                             )
                         )
         return DependencyInspection(
@@ -683,6 +748,14 @@ def _find_any(dataset: KnowledgeDataset, entity_id: str) -> tuple[EntityType, An
         if record is not None:
             return kind, record
     return None
+
+
+def _display_name(dataset: KnowledgeDataset, entity_id: str) -> str:
+    found = _find_any(dataset, entity_id)
+    if found is None:
+        return entity_id
+    record = found[1]
+    return str(getattr(record, "name", entity_id))
 
 
 def _as_ids(value: Any) -> set[str]:

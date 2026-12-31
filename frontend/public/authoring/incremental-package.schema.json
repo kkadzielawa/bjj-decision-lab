@@ -1,0 +1,1083 @@
+{
+  "$defs": {
+    "Concept": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "EditorialStatus": {
+      "enum": [
+        "DRAFT",
+        "REVIEWED",
+        "VERIFIED"
+      ],
+      "title": "EditorialStatus",
+      "type": "string"
+    },
+    "EntityGroups": {
+      "additionalProperties": false,
+      "properties": {
+        "concepts": {
+          "items": {
+            "$ref": "#/$defs/Concept"
+          },
+          "title": "Concepts",
+          "type": "array"
+        },
+        "media": {
+          "items": {
+            "$ref": "#/$defs/Media"
+          },
+          "title": "Media",
+          "type": "array"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "prerequisites": {
+          "items": {
+            "$ref": "#/$defs/Prerequisite"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "title": "Reactions",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/$defs/State"
+          },
+          "title": "States",
+          "type": "array"
+        },
+        "techniques": {
+          "items": {
+            "$ref": "#/$defs/Technique"
+          },
+          "title": "Techniques",
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/Transition"
+          },
+          "title": "Transitions",
+          "type": "array"
+        }
+      },
+      "title": "EntityGroups",
+      "type": "object"
+    },
+    "EntityType": {
+      "enum": [
+        "POSITION",
+        "STATE",
+        "REACTION",
+        "TECHNIQUE",
+        "TRANSITION",
+        "PREREQUISITE",
+        "CONCEPT",
+        "MEDIA",
+        "SOURCE"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "ExpectedBase": {
+      "additionalProperties": false,
+      "properties": {
+        "content_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Content Version",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_version",
+        "fingerprint"
+      ],
+      "title": "ExpectedBase",
+      "type": "object"
+    },
+    "LifecycleRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "reason"
+      ],
+      "title": "LifecycleRequest",
+      "type": "object"
+    },
+    "LifecycleStatus": {
+      "enum": [
+        "ACTIVE",
+        "DEPRECATED"
+      ],
+      "title": "LifecycleStatus",
+      "type": "string"
+    },
+    "Media": {
+      "additionalProperties": false,
+      "properties": {
+        "alt_text": {
+          "title": "Alt Text",
+          "type": "string"
+        },
+        "copyright_attribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Copyright Attribution"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Creator"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "path_or_url": {
+          "title": "Path Or Url",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "thumbnail_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumbnail Reference"
+        },
+        "verification_status": {
+          "default": "UNVERIFIED",
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "media_type",
+        "path_or_url",
+        "alt_text"
+      ],
+      "title": "Media",
+      "type": "object"
+    },
+    "PackageMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Author",
+          "type": "string"
+        },
+        "authoring_notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Authoring Notes",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "package_id": {
+          "maxLength": 120,
+          "minLength": 3,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Package Id",
+          "type": "string"
+        },
+        "provenance_notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Provenance Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "package_id",
+        "name",
+        "author"
+      ],
+      "title": "PackageMetadata",
+      "type": "object"
+    },
+    "Perspective": {
+      "enum": [
+        "TOP",
+        "BOTTOM",
+        "ATTACKER",
+        "DEFENDER",
+        "NEUTRAL"
+      ],
+      "title": "Perspective",
+      "type": "string"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "applicability": {
+          "default": [
+            "NO_GI",
+            "GI"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicability",
+          "type": "array"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "learning_priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Learning Priority"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "Prerequisite": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "title": "Prerequisite",
+      "type": "object"
+    },
+    "Reaction": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "tactile_cues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tactile Cues",
+          "type": "array"
+        },
+        "visual_cues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Visual Cues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "author_or_instructor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author Or Instructor"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Date"
+        },
+        "review_notes": {
+          "default": "",
+          "title": "Review Notes",
+          "type": "string"
+        },
+        "source_type": {
+          "title": "Source Type",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "source_type"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "State": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "common_mistakes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Common Mistakes",
+          "type": "array"
+        },
+        "control_objective": {
+          "default": "",
+          "title": "Control Objective",
+          "type": "string"
+        },
+        "control_points": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Control Points",
+          "type": "array"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "media_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Media Ids",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "perspective": {
+          "$ref": "#/$defs/Perspective"
+        },
+        "position_id": {
+          "title": "Position Id",
+          "type": "string"
+        },
+        "recognition_cues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Recognition Cues",
+          "type": "array"
+        },
+        "terminal": {
+          "default": false,
+          "title": "Terminal",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position_id",
+        "perspective",
+        "category"
+      ],
+      "title": "State",
+      "type": "object"
+    },
+    "Technique": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "applicability": {
+          "default": [
+            "NO_GI"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicability",
+          "type": "array"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "common_mistakes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Common Mistakes",
+          "type": "array"
+        },
+        "concept_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "difficulty": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Difficulty"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "execution_cues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Execution Cues",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "media_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Media Ids",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "source_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "title": "Technique",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "destination_state_id": {
+          "title": "Destination State Id",
+          "type": "string"
+        },
+        "editorial_status": {
+          "$ref": "#/$defs/EditorialStatus",
+          "default": "DRAFT"
+        },
+        "energy_demand": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energy Demand"
+        },
+        "execution_notes": {
+          "default": "",
+          "title": "Execution Notes",
+          "type": "string"
+        },
+        "expected_outcome": {
+          "default": "",
+          "title": "Expected Outcome",
+          "type": "string"
+        },
+        "failure_considerations": {
+          "default": "",
+          "title": "Failure Considerations",
+          "type": "string"
+        },
+        "flexibility_demand": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flexibility Demand"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "inversion_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inversion Required"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/LifecycleStatus",
+          "default": "ACTIVE"
+        },
+        "media_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Media Ids",
+          "type": "array"
+        },
+        "personal_priority": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Personal Priority"
+        },
+        "positional_commitment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positional Commitment"
+        },
+        "prerequisite_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Prerequisite Ids",
+          "type": "array"
+        },
+        "reaction_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reaction Id"
+        },
+        "recognition_cues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Recognition Cues",
+          "type": "array"
+        },
+        "rulesets": {
+          "default": [
+            "NO_GI"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Rulesets",
+          "type": "array"
+        },
+        "scramble_intensity": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scramble Intensity"
+        },
+        "source_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "source_state_id": {
+          "title": "Source State Id",
+          "type": "string"
+        },
+        "spinal_loading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spinal Loading"
+        },
+        "technical_difficulty": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Technical Difficulty"
+        },
+        "technique_id": {
+          "title": "Technique Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source_state_id",
+        "destination_state_id",
+        "technique_id"
+      ],
+      "title": "Transition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "additions": {
+      "$ref": "#/$defs/EntityGroups"
+    },
+    "deprecations": {
+      "items": {
+        "$ref": "#/$defs/LifecycleRequest"
+      },
+      "title": "Deprecations",
+      "type": "array"
+    },
+    "expected_base": {
+      "$ref": "#/$defs/ExpectedBase"
+    },
+    "metadata": {
+      "$ref": "#/$defs/PackageMetadata"
+    },
+    "package_version": {
+      "const": "1.0.0",
+      "title": "Package Version",
+      "type": "string"
+    },
+    "reactivations": {
+      "items": {
+        "$ref": "#/$defs/LifecycleRequest"
+      },
+      "title": "Reactivations",
+      "type": "array"
+    },
+    "updates": {
+      "$ref": "#/$defs/EntityGroups"
+    }
+  },
+  "required": [
+    "package_version",
+    "metadata",
+    "expected_base"
+  ],
+  "title": "KnowledgePackage",
+  "type": "object"
+}

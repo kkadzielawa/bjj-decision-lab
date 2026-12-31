@@ -3,8 +3,8 @@ set -euo pipefail
 
 project="${BJJDL_ACCEPTANCE_COMPOSE_PROJECT:-${COMPOSE_PROJECT_NAME:-}}"
 case "$project" in
-  bjjdl-ci|bjjdl-accept|bjjdl-accept-*) ;;
-  *) echo "Set BJJDL_ACCEPTANCE_COMPOSE_PROJECT to a disposable bjjdl-ci or bjjdl-accept project." >&2; exit 2 ;;
+  bjjdl-ci|bjjdl-accept|bjjdl-accept-*|bjjdl-stage2-acceptance) ;;
+  *) echo "Set BJJDL_ACCEPTANCE_COMPOSE_PROJECT to a disposable bjjdl-ci, bjjdl-accept, or bjjdl-stage2-acceptance project." >&2; exit 2 ;;
 esac
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
