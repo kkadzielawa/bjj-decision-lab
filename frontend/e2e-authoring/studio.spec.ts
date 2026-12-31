@@ -147,7 +147,10 @@ test('B, F and G: create transition, validate/export candidate, and keep runtime
   await expect(page.getByRole('button', { name: new RegExp(transitionId) })).toBeVisible()
 
   await page.getByRole('link', { name: 'Validation' }).click()
-  await expect(page.getByText('Candidate is structurally valid')).toBeVisible()
+  const validationOutcome = page.locator('.validation-banner, .error-banner')
+  await expect(validationOutcome).toBeVisible({ timeout: 30_000 })
+  const validationText = await validationOutcome.innerText()
+  expect(validationText, `Validation should return a valid candidate; got: ${validationText}`).toContain('Candidate is structurally valid')
   await expect(page.getByText('Validated revision 3')).toBeVisible()
   await page.getByRole('link', { name: 'Change Set' }).click()
   await expect(page.getByRole('heading', { name: 'Additions' })).toBeVisible()
