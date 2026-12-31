@@ -47,7 +47,7 @@ Projections report truncation and its limiting reason. Each returned transition 
 | Isolated knowledge import/deprecation browser fixture | **1 passed** |
 | Graph integrity check after fixture cleanup | **`ok: true`, 0 errors** |
 
-The backend run emitted one existing Starlette deprecation warning about `httpx` in `starlette.testclient`. Its final run passed all tests. The first run inherited the Docker author's `BJJDL_AUTHORING_ENABLED` value into a test that deliberately constructs a disabled app; clearing the test-process authoring variables produced the clean 50-test result.
+The backend run emitted one existing Starlette deprecation warning about `httpx` in `starlette.testclient`. After the CI environment issue was fixed, the full suite passed with authoring enabled and token variables still present, matching CI. Tests now use the explicit `BJJDL_AUTHORING_ENABLED` and `BJJDL_AUTHORING_TOKEN` aliases when constructing isolated settings, and the integration TestClient points its temporary workspace at pytest's writable `tmp_path` instead of `/var/lib/bjjdl`.
 
 The browser suite includes four Stage 3 scenarios: baseline/candidate comparison and graph-assisted creation; changed transition endpoints and lifecycle; cycles, self-loops, parallel transitions and shared descendants; and two-session revision conflicts. It also includes the five existing Studio regression cases. The isolated knowledge fixture imports temporary content into the Stage 3 runtime, verifies propagation and deprecation in the browser, then restores canonical data and removes fixture records.
 

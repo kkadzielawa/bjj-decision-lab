@@ -408,7 +408,7 @@ def test_graphql_disabled_unauthorized_request_size_and_runtime_isolation(tmp_pa
     canonical.write_text(_dataset().model_dump_json(indent=2), encoding="utf-8")
     disabled_settings = Settings(
         _env_file=None,
-        authoring_enabled=False,
+        BJJDL_AUTHORING_ENABLED=False,
         authoring_workspace_dir=str(tmp_path / "disabled"),
         knowledge_dir=str(tmp_path),
     )
@@ -417,8 +417,8 @@ def test_graphql_disabled_unauthorized_request_size_and_runtime_isolation(tmp_pa
 
     enabled_settings = Settings(
         _env_file=None,
-        authoring_enabled=True,
-        authoring_token="t" * 40,
+        BJJDL_AUTHORING_ENABLED=True,
+        BJJDL_AUTHORING_TOKEN="t" * 40,
         authoring_workspace_dir=str(tmp_path / "enabled"),
         authoring_trusted_networks="127.0.0.1/32",
         authoring_max_request_bytes=1024,
