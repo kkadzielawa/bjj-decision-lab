@@ -260,6 +260,7 @@ export type Query = {
   techniques: Array<Technique>;
   transition?: Maybe<Transition>;
   validateAuthoringWorkspace: AuthoringValidation;
+  workspaceGraphNeighborhood: WorkspaceGraphProjection;
 };
 
 
@@ -401,6 +402,20 @@ export type QueryValidateAuthoringWorkspaceArgs = {
   workspaceId: Scalars['ID']['input'];
 };
 
+
+export type QueryWorkspaceGraphNeighborhoodArgs = {
+  direction?: WorkspaceGraphDirection;
+  expandedStateIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  expectedRevision: Scalars['Int']['input'];
+  filters?: InputMaybe<WorkspaceGraphFilters>;
+  maxDepth?: Scalars['Int']['input'];
+  mode?: WorkspaceGraphMode;
+  nodeLimit?: Scalars['Int']['input'];
+  rootStateId: Scalars['ID']['input'];
+  transitionLimit?: Scalars['Int']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
 export type Reaction = {
   __typename?: 'Reaction';
   category: Scalars['String']['output'];
@@ -497,4 +512,113 @@ export type Transition = {
   source: State;
   technicalDifficulty?: Maybe<Scalars['Int']['output']>;
   technique: Technique;
+};
+
+export enum WorkspaceGraphDirection {
+  Both = 'BOTH',
+  Incoming = 'INCOMING',
+  Outgoing = 'OUTGOING'
+}
+
+export type WorkspaceGraphFilters = {
+  changeCategory?: InputMaybe<Scalars['String']['input']>;
+  editorialStatus?: InputMaybe<Scalars['String']['input']>;
+  inversionRequired?: InputMaybe<Scalars['String']['input']>;
+  lifecycleStatus?: InputMaybe<Scalars['String']['input']>;
+  perspective?: InputMaybe<Scalars['String']['input']>;
+  positionId?: InputMaybe<Scalars['ID']['input']>;
+  practitionerInitiated?: InputMaybe<Scalars['Boolean']['input']>;
+  scrambleIntensity?: InputMaybe<Scalars['Int']['input']>;
+  technicalDifficulty?: InputMaybe<Scalars['Int']['input']>;
+  techniqueCategory?: InputMaybe<Scalars['String']['input']>;
+};
+
+export enum WorkspaceGraphMode {
+  Baseline = 'BASELINE',
+  Candidate = 'CANDIDATE',
+  Comparison = 'COMPARISON'
+}
+
+export type WorkspaceGraphProjection = {
+  __typename?: 'WorkspaceGraphProjection';
+  baseContentVersion: Scalars['String']['output'];
+  baseFingerprint: Scalars['String']['output'];
+  baseIsCurrent: Scalars['Boolean']['output'];
+  direction: Scalars['String']['output'];
+  maxDepth: Scalars['Int']['output'];
+  mode: Scalars['String']['output'];
+  nodeLimit: Scalars['Int']['output'];
+  rootStateId: Scalars['ID']['output'];
+  states: Array<WorkspaceGraphState>;
+  transitionLimit: Scalars['Int']['output'];
+  transitions: Array<WorkspaceGraphTransition>;
+  truncated: Scalars['Boolean']['output'];
+  truncationReason?: Maybe<Scalars['String']['output']>;
+  workspaceId: Scalars['ID']['output'];
+  workspaceRevision: Scalars['Int']['output'];
+};
+
+export type WorkspaceGraphState = {
+  __typename?: 'WorkspaceGraphState';
+  available: Scalars['Boolean']['output'];
+  baselineRecord?: Maybe<Scalars['JSON']['output']>;
+  candidateRecord?: Maybe<Scalars['JSON']['output']>;
+  category: Scalars['String']['output'];
+  changeCategory: Scalars['String']['output'];
+  controlObjective: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
+  findings: Array<AuthoringFinding>;
+  id: Scalars['ID']['output'];
+  instanceId: Scalars['String']['output'];
+  lifecycleStatus: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  perspective: Scalars['String']['output'];
+  positionId: Scalars['ID']['output'];
+  positionName: Scalars['String']['output'];
+  recognitionCues: Array<Scalars['String']['output']>;
+  supportsExpansionIds: Array<Scalars['String']['output']>;
+  terminal: Scalars['Boolean']['output'];
+};
+
+export type WorkspaceGraphTransition = {
+  __typename?: 'WorkspaceGraphTransition';
+  available: Scalars['Boolean']['output'];
+  baselineRecord?: Maybe<Scalars['JSON']['output']>;
+  candidateRecord?: Maybe<Scalars['JSON']['output']>;
+  changeCategory: Scalars['String']['output'];
+  conceptIds: Array<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  destinationStateId: Scalars['ID']['output'];
+  destinationStateName: Scalars['String']['output'];
+  editorialStatus: Scalars['String']['output'];
+  energyDemand?: Maybe<Scalars['Int']['output']>;
+  executionNotes: Scalars['String']['output'];
+  expectedOutcome: Scalars['String']['output'];
+  failureConsiderations: Scalars['String']['output'];
+  findings: Array<AuthoringFinding>;
+  flexibilityDemand?: Maybe<Scalars['Int']['output']>;
+  historical: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  instanceId: Scalars['String']['output'];
+  inversionRequired?: Maybe<Scalars['Boolean']['output']>;
+  lifecycleStatus: Scalars['String']['output'];
+  mediaIds: Array<Scalars['String']['output']>;
+  positionalCommitment?: Maybe<Scalars['String']['output']>;
+  prerequisiteIds: Array<Scalars['String']['output']>;
+  previousDestinationStateId?: Maybe<Scalars['ID']['output']>;
+  previousSourceStateId?: Maybe<Scalars['ID']['output']>;
+  reactionId?: Maybe<Scalars['ID']['output']>;
+  reactionName?: Maybe<Scalars['String']['output']>;
+  recognitionCues: Array<Scalars['String']['output']>;
+  scrambleIntensity?: Maybe<Scalars['Int']['output']>;
+  sourceIds: Array<Scalars['String']['output']>;
+  sourceStateId: Scalars['ID']['output'];
+  sourceStateName: Scalars['String']['output'];
+  spinalLoading?: Maybe<Scalars['String']['output']>;
+  supportsExpansionIds: Array<Scalars['String']['output']>;
+  technicalDifficulty?: Maybe<Scalars['Int']['output']>;
+  techniqueCategory?: Maybe<Scalars['String']['output']>;
+  techniqueId: Scalars['ID']['output'];
+  techniqueName: Scalars['String']['output'];
 };

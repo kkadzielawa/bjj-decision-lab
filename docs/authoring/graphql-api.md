@@ -2,6 +2,14 @@
 
 Protected workspace and candidate operations require the local bearer-token and source-address checks in [security.md](security.md). `authoringEnabled` is a safe status query and does not return credentials or workspace data. The GraphQL schema defines an `AuthoringEntityKind` enum. `AuthoringEntityInput` carries that enum and a JSON record validated against the corresponding existing domain model.
 
+## Stage 3 draft graph
+
+`workspaceGraphNeighborhood` projects the stored workspace baseline, saved candidate, or their comparison. The typed operation requires `workspaceId`, `expectedRevision`, and `rootStateId`; it accepts `BASELINE`, `CANDIDATE`, or `COMPARISON`, `OUTGOING`, `INCOMING`, or `BOTH`, expanded state IDs, depth and record bounds, and optional traversal filters.
+
+The default request uses depth 2, 50 states, and 100 transitions. Maximums are depth 4, 150 states, and 300 transitions, with up to 10 expanded states and 5,000 adjacency rows examined. A stale revision returns `REVISION_CONFLICT`; out-of-range limits or filters return `INVALID_REQUEST`. The response includes the exact workspace revision, baseline version and fingerprint, truncation metadata, typed state and transition projections, explicit historical/unavailable markers, and structured validation findings.
+
+The query is protected by the same local authoring token and network policy as other authoring operations. It reads JSON workspace snapshots and never writes draft entities to Neo4j.
+
 ## Queries
 
 - `authoringEnabled` — report whether local authoring is enabled.

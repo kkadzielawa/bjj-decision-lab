@@ -87,6 +87,118 @@ class AuthoringValidation:
     findings: list[AuthoringFinding]
 
 
+@strawberry.enum
+class WorkspaceGraphMode(Enum):
+    BASELINE = "BASELINE"
+    CANDIDATE = "CANDIDATE"
+    COMPARISON = "COMPARISON"
+
+
+@strawberry.enum
+class WorkspaceGraphDirection(Enum):
+    OUTGOING = "OUTGOING"
+    INCOMING = "INCOMING"
+    BOTH = "BOTH"
+
+
+@strawberry.input
+class WorkspaceGraphFilters:
+    position_id: strawberry.ID | None = None
+    perspective: str | None = None
+    technique_category: str | None = None
+    editorial_status: str | None = None
+    lifecycle_status: str | None = None
+    change_category: str | None = None
+    practitioner_initiated: bool | None = None
+    scramble_intensity: int | None = None
+    inversion_required: str | None = None
+    technical_difficulty: int | None = None
+
+
+@strawberry.type
+class WorkspaceGraphState:
+    instance_id: str
+    id: strawberry.ID
+    name: str
+    description: str
+    position_id: strawberry.ID
+    position_name: str
+    perspective: str
+    category: str
+    control_objective: str
+    recognition_cues: list[str]
+    terminal: bool
+    editorial_status: str
+    lifecycle_status: str
+    available: bool
+    change_category: str
+    baseline_record: JSON | None
+    candidate_record: JSON | None
+    findings: list[AuthoringFinding]
+    supports_expansion_ids: list[str]
+
+
+@strawberry.type
+class WorkspaceGraphTransition:
+    instance_id: str
+    id: strawberry.ID
+    source_state_id: strawberry.ID
+    source_state_name: str
+    destination_state_id: strawberry.ID
+    destination_state_name: str
+    reaction_id: strawberry.ID | None
+    reaction_name: str | None
+    technique_id: strawberry.ID
+    technique_name: str
+    technique_category: str | None
+    prerequisite_ids: list[str]
+    concept_ids: list[str]
+    media_ids: list[str]
+    source_ids: list[str]
+    description: str
+    recognition_cues: list[str]
+    execution_notes: str
+    expected_outcome: str
+    failure_considerations: str
+    scramble_intensity: int | None
+    energy_demand: int | None
+    technical_difficulty: int | None
+    flexibility_demand: int | None
+    inversion_required: bool | None
+    spinal_loading: str | None
+    positional_commitment: str | None
+    editorial_status: str
+    lifecycle_status: str
+    available: bool
+    historical: bool
+    change_category: str
+    previous_source_state_id: strawberry.ID | None
+    previous_destination_state_id: strawberry.ID | None
+    baseline_record: JSON | None
+    candidate_record: JSON | None
+    findings: list[AuthoringFinding]
+    supports_expansion_ids: list[str]
+
+
+@strawberry.type
+class WorkspaceGraphProjection:
+    workspace_id: strawberry.ID
+    workspace_revision: int
+    mode: str
+    direction: str
+    root_state_id: strawberry.ID
+    base_content_version: str
+    base_fingerprint: str
+    base_is_current: bool
+    max_depth: int
+    node_limit: int
+    transition_limit: int
+    truncated: bool
+    truncation_reason: str | None
+    states: list[WorkspaceGraphState]
+    transitions: list[WorkspaceGraphTransition]
+
+
 @strawberry.type
 class AuthoringPackagePreview:
     valid: bool
@@ -575,6 +687,129 @@ class Query:
         self, info: strawberry.Info, workspace_id: strawberry.ID
     ) -> AuthoringValidation:
         return _validation(await _authoring_call(info, "validate_workspace", str(workspace_id)))
+
+    @strawberry.field
+    async def workspace_graph_neighborhood(
+        self,
+        info: strawberry.Info,
+        workspace_id: strawberry.ID,
+        expected_revision: int,
+        root_state_id: strawberry.ID,
+        mode: WorkspaceGraphMode = WorkspaceGraphMode.CANDIDATE,
+        direction: WorkspaceGraphDirection = WorkspaceGraphDirection.OUTGOING,
+        expanded_state_ids: list[strawberry.ID] | None = None,
+        max_depth: int = 2,
+        node_limit: int = 50,
+        transition_limit: int = 100,
+        filters: WorkspaceGraphFilters | None = None,
+    ) -> WorkspaceGraphProjection:
+        filter_values = {
+            "position_id": str(filters.position_id) if filters and filters.position_id else None,
+            "perspective": filters.perspective if filters else None,
+            "technique_category": filters.technique_category if filters else None,
+            "editorial_status": filters.editorial_status if filters else None,
+            "lifecycle_status": filters.lifecycle_status if filters else None,
+            "change_category": filters.change_category if filters else None,
+            "practitioner_initiated": filters.practitioner_initiated if filters else None,
+            "scramble_intensity": filters.scramble_intensity if filters else None,
+            "inversion_required": filters.inversion_required if filters else None,
+            "technical_difficulty": filters.technical_difficulty if filters else None,
+        }
+        value = await _authoring_call(
+            info,
+            "project_graph",
+            str(workspace_id),
+            expected_revision,
+            str(root_state_id),
+            mode.value,
+            direction.value,
+            [str(item) for item in (expanded_state_ids or [])],
+            max_depth,
+            node_limit,
+            transition_limit,
+            filter_values,
+        )
+
+        def graph_findings(items: list[dict[str, Any]]) -> list[AuthoringFinding]:
+            return [
+                AuthoringFinding(
+                    code=item["code"],
+                    severity=item["severity"],
+                    entity_type=item["entity_type"],
+                    entity_id=strawberry.ID(item["entity_id"]) if item.get("entity_id") else None,
+                    field_path=item["field_path"],
+                    message=item["message"],
+                )
+                for item in items
+            ]
+
+        states = [
+            WorkspaceGraphState(
+                instance_id=item["instance_id"],
+                id=strawberry.ID(item["id"]),
+                name=item["name"],
+                description=item["description"],
+                position_id=strawberry.ID(item["position_id"]),
+                position_name=item["position_name"],
+                perspective=item["perspective"],
+                category=item["category"],
+                control_objective=item["control_objective"],
+                recognition_cues=item["recognition_cues"],
+                terminal=item["terminal"],
+                editorial_status=item["editorial_status"],
+                lifecycle_status=item["lifecycle_status"],
+                available=item["available"],
+                change_category=item["change_category"],
+                baseline_record=item["baseline_record"],
+                candidate_record=item["candidate_record"],
+                findings=graph_findings(item["findings"]),
+                supports_expansion_ids=item["supports_expansion_ids"],
+            )
+            for item in value["states"]
+        ]
+        transitions = [
+            WorkspaceGraphTransition(
+                **{
+                    **item,
+                    "id": strawberry.ID(item["id"]),
+                    "source_state_id": strawberry.ID(item["source_state_id"]),
+                    "destination_state_id": strawberry.ID(item["destination_state_id"]),
+                    "reaction_id": strawberry.ID(item["reaction_id"])
+                    if item["reaction_id"]
+                    else None,
+                    "technique_id": strawberry.ID(item["technique_id"]),
+                    "previous_source_state_id": (
+                        strawberry.ID(item["previous_source_state_id"])
+                        if item["previous_source_state_id"]
+                        else None
+                    ),
+                    "previous_destination_state_id": (
+                        strawberry.ID(item["previous_destination_state_id"])
+                        if item["previous_destination_state_id"]
+                        else None
+                    ),
+                    "findings": graph_findings(item["findings"]),
+                }
+            )
+            for item in value["transitions"]
+        ]
+        return WorkspaceGraphProjection(
+            workspace_id=strawberry.ID(value["workspace_id"]),
+            workspace_revision=value["workspace_revision"],
+            mode=value["mode"],
+            direction=value["direction"],
+            root_state_id=strawberry.ID(value["root_state_id"]),
+            base_content_version=value["base_content_version"],
+            base_fingerprint=value["base_fingerprint"],
+            base_is_current=value["base_is_current"],
+            max_depth=value["max_depth"],
+            node_limit=value["node_limit"],
+            transition_limit=value["transition_limit"],
+            truncated=value["truncated"],
+            truncation_reason=value["truncation_reason"],
+            states=states,
+            transitions=transitions,
+        )
 
     @strawberry.field
     async def authoring_change_set(

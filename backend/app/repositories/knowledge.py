@@ -30,6 +30,7 @@ def _eligible_transition(
         {_active(transition)}
         AND {_available_state(source)}
         AND {_available_state(destination)}
+        AND NOT coalesce({source}.terminal,false)
         AND {_active(technique)}
         AND {technique}.id={transition}.technique_id
         AND (({transition}.reaction_id IS NULL AND {reaction} IS NULL)

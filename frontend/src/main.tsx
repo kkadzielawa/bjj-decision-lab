@@ -17,7 +17,16 @@ const errorLink = onError(({ graphQLErrors }) => {
     setAuthoringToken(null)
   }
 })
-const client = new ApolloClient({ link: from([authLink, errorLink, new HttpLink({ uri: import.meta.env.VITE_GRAPHQL_URL ?? 'http://localhost:8000/graphql' })]), cache: new InMemoryCache() })
+const client = new ApolloClient({
+  link: from([authLink, errorLink, new HttpLink({ uri: import.meta.env.VITE_GRAPHQL_URL ?? 'http://localhost:8000/graphql' })]),
+  cache: new InMemoryCache({
+    typePolicies: {
+      WorkspaceGraphProjection: { keyFields: false },
+      WorkspaceGraphState: { keyFields: false },
+      WorkspaceGraphTransition: { keyFields: false },
+    },
+  }),
+})
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><ApolloProvider client={client}><BrowserRouter><App /></BrowserRouter></ApolloProvider></React.StrictMode>,

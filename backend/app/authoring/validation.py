@@ -13,6 +13,7 @@ from app.authoring.models import (
     FindingSeverity,
     ValidationFinding,
 )
+from app.domain.graph_eligibility import eligible_transition_ids
 from app.domain.models import KnowledgeDataset
 
 
@@ -279,10 +280,11 @@ def validate_dataset(dataset: KnowledgeDataset) -> list[ValidationFinding]:
         if media.source_id:
             require_ref(EntityType.MEDIA, media.id, "source_id", EntityType.SOURCE, media.source_id)
 
+    traversable_transition_ids = eligible_transition_ids(dataset)
     outgoing = Counter(
         transition.source_state_id
         for transition in dataset.transitions
-        if transition.lifecycle_status == "ACTIVE"
+        if transition.id in traversable_transition_ids
     )
     for state in dataset.states:
         if (

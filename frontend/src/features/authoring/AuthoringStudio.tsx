@@ -1,7 +1,7 @@
 import { useApolloClient, useMutation, useQuery } from '@apollo/client'
 import type { ApolloError } from '@apollo/client'
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   type ApplyKnowledgePackageMutation,
   type ApplyKnowledgePackageMutationVariables,
@@ -28,7 +28,10 @@ import {
   type UpdateAuthoringEntityMutationVariables,
   type UpdateAuthoringWorkspaceMutation,
   type UpdateAuthoringWorkspaceMutationVariables,
+  type WorkspaceGraphNeighborhoodQuery,
+  type WorkspaceGraphNeighborhoodQueryVariables,
 } from '../../graphql/generated'
+import { WorkspaceGraphDirection, WorkspaceGraphMode } from '../../graphql/schema-types'
 import {
   APPLY_PACKAGE,
   AUTHORING_STATUS,
@@ -46,9 +49,11 @@ import {
   UPDATE_WORKSPACE,
   VALIDATION,
   WORKSPACE,
+  WORKSPACE_GRAPH,
   WORKSPACES,
 } from './operations'
 import { getAuthoringToken, setAuthoringToken, subscribeToAuthoringToken } from './session'
+import { DraftGraphExplorer } from './DraftGraphExplorer'
 import {
   categories,
   entityKinds,
@@ -75,6 +80,7 @@ export function sectionPath(kind: EntityKindName): string {
 
 const sections: { id: string; label: string; kind?: EntityKindName }[] = [
   { id: 'overview', label: 'Overview' },
+  { id: 'draft-graph', label: 'Draft Graph' },
   { id: 'positions', label: 'Positions', kind: 'POSITION' },
   { id: 'states', label: 'States', kind: 'STATE' },
   { id: 'reactions', label: 'Reactions', kind: 'REACTION' },
@@ -185,6 +191,7 @@ export function AuthoringStudio() {
   })
   const workspaceQuery = useQuery<AuthoringWorkspaceQuery, AuthoringWorkspaceQueryVariables>(WORKSPACE, {
     variables: { workspaceId }, skip: !enabled || !sessionReady || !workspaceId, fetchPolicy: 'cache-and-network',
+    pollInterval: selectedSection.id === 'draft-graph' ? 4000 : 0,
   })
   const workspace = workspaceQuery.data?.authoringWorkspace as WorkspaceSummary | undefined
 
@@ -275,6 +282,7 @@ export function AuthoringStudio() {
         <main className="authoring-content">
           {!workspaceId ? <WorkspaceHome rows={workspaceList.data?.authoringWorkspaces ?? []} busy={workspaceList.loading} onOpen={(id) => setWorkspaceId(id)} onCreated={(id) => { setWorkspaceId(id); void workspaceList.refetch() }} /> : workspaceQuery.loading && !workspace ? <div className="loading" role="status">Loading workspace…</div> : workspaceQuery.error ? <div className="error-banner" role="alert">Could not open this workspace: {errorMessage(workspaceQuery.error)}</div> : workspace ? <>
             {selectedSection.id === 'overview' && <Overview key={workspace.id} workspace={workspace} refresh={async () => { await Promise.all([workspaceQuery.refetch(), workspaceList.refetch()]) }} />}
+            {selectedSection.id === 'draft-graph' && <DraftGraphExplorer key={workspace.id} workspace={workspace} refresh={async () => { await Promise.all([workspaceQuery.refetch(), workspaceList.refetch()]) }} />}
             {selectedSection.kind && <EntitySection key={`${workspace.id}-${selectedSection.kind}`} workspace={workspace} kind={selectedSection.kind} refresh={async () => { await Promise.all([workspaceQuery.refetch(), workspaceList.refetch()]) }} />}
             {selectedSection.id === 'validation' && <ValidationPage workspace={workspace} />}
             {selectedSection.id === 'change-set' && <ChangeSetPage workspace={workspace} />}
@@ -427,6 +435,7 @@ function EntityCount({ workspaceId, kind }: { workspaceId: string; kind: EntityK
 }
 
 function EntitySection({ workspace, kind, refresh }: { workspace: WorkspaceSummary; kind: EntityKindName; refresh: () => Promise<unknown> }) {
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
@@ -434,7 +443,7 @@ function EntitySection({ workspace, kind, refresh }: { workspace: WorkspaceSumma
   const [lifecycleStatus, setLifecycleStatus] = useState('')
   const [offset, setOffset] = useState(0)
   const [selectedId, setSelectedId] = useState(() => searchParams.get('entity') ?? '')
-  const [creating, setCreating] = useState(false)
+  const [creating, setCreating] = useState(() => searchParams.get('create') === 'true')
   const list = useQuery<AuthoringEntityPageQuery, AuthoringEntityPageQueryVariables>(ENTITY_PAGE, {
     variables: { workspaceId: workspace.id, query: search, entityType: kindEnum(kind), category: category || null, editorialStatus: editorialStatus || null, lifecycleStatus: lifecycleStatus || null, limit: pageSize, offset },
     fetchPolicy: 'cache-and-network',
@@ -442,6 +451,20 @@ function EntitySection({ workspace, kind, refresh }: { workspace: WorkspaceSumma
   const label = readable(kind)
   const rows = list.data?.authoringEntityPage.items ?? []
   const total = list.data?.authoringEntityPage.totalCount ?? 0
+  const returnTo = searchParams.get('returnTo')
+  const initialValues: Record<string, unknown> = {}
+  if (kind === 'TRANSITION') {
+    const sourceStateId = searchParams.get('sourceStateId')
+    const destinationStateId = searchParams.get('destinationStateId')
+    if (sourceStateId) initialValues.source_state_id = sourceStateId
+    if (destinationStateId) initialValues.destination_state_id = destinationStateId
+  }
+  function returnAfterSave(entityId: string) {
+    if (!returnTo) return
+    const destination = new URL(returnTo, window.location.origin)
+    destination.searchParams.set('focus', entityId)
+    navigate(`${destination.pathname}${destination.search}`)
+  }
   return <>
     <PageHeading kicker={`${label.toUpperCase()} · CANDIDATE RECORDS`} title={kind === 'TRANSITION' ? 'Transitions' : `${label}s`} subtitle="Search and edit workspace records. Filters and pages are applied by the authoring API." action={<button className="button primary" onClick={() => { setSelectedId(''); setCreating(true) }}>New {label.toLowerCase()}</button>} />
     <section className="panel entity-browser">
@@ -465,7 +488,7 @@ function EntitySection({ workspace, kind, refresh }: { workspace: WorkspaceSumma
           <div className="pagination"><button className="button secondary" disabled={offset === 0 || list.loading} onClick={() => setOffset(Math.max(0, offset - pageSize))}>Previous</button><span>{total ? `${offset + 1}–${Math.min(total, offset + rows.length)} of ${total}` : '0 records'}</span><button className="button secondary" disabled={offset + pageSize >= total || list.loading} onClick={() => setOffset(offset + pageSize)}>Next</button></div>
         </div>
         <div className="entity-editor-slot">
-          {creating ? <EntityEditor key={`${kind}-new`} workspace={workspace} kind={kind} refresh={async () => { await refresh(); await list.refetch() }} onClose={() => setCreating(false)} /> : selectedId ? <EntityEditor key={`${kind}-${selectedId}`} workspace={workspace} kind={kind} entityId={selectedId} refresh={async () => { await refresh(); await list.refetch() }} onClose={() => { setSelectedId(''); setSearchParams({}, { replace: true }) }} /> : <div className="editor-empty"><span className="empty-icon">▤</span><h3>Select a record</h3><p>Choose a result to inspect its references and edit its candidate fields.</p></div>}
+          {creating ? <EntityEditor key={`${kind}-new`} workspace={workspace} kind={kind} initialValues={initialValues} refresh={async () => { await refresh(); await list.refetch() }} onClose={() => { setCreating(false); if (!returnTo) setSearchParams({}, { replace: true }) }} onSaved={returnAfterSave} /> : selectedId ? <EntityEditor key={`${kind}-${selectedId}`} workspace={workspace} kind={kind} entityId={selectedId} refresh={async () => { await refresh(); await list.refetch() }} onClose={() => { setSelectedId(''); setSearchParams({}, { replace: true }) }} onSaved={returnTo ? returnAfterSave : undefined} /> : <div className="editor-empty"><span className="empty-icon">▤</span><h3>Select a record</h3><p>Choose a result to inspect its references and edit its candidate fields.</p></div>}
         </div>
       </div>
     </section>
@@ -511,7 +534,7 @@ const fieldSpecs: Record<EntityKindName, FieldSpec[]> = {
   ],
 }
 
-function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspace: WorkspaceSummary; kind: EntityKindName; entityId?: string; refresh: () => Promise<unknown>; onClose: () => void }) {
+function EntityEditor({ workspace, kind, entityId, refresh, onClose, initialValues, onSaved }: { workspace: WorkspaceSummary; kind: EntityKindName; entityId?: string; refresh: () => Promise<unknown>; onClose: () => void; initialValues?: Record<string, unknown>; onSaved?: (entityId: string) => void }) {
   const existingQuery = useQuery<AuthoringEntityQuery, AuthoringEntityQueryVariables>(ENTITY, {
     variables: { workspaceId: workspace.id, entityType: kindEnum(kind), entityId: entityId ?? '' }, skip: !entityId, fetchPolicy: 'network-only',
   })
@@ -521,7 +544,7 @@ function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspa
   const [createEntity, createResult] = useMutation<CreateAuthoringEntityMutation, CreateAuthoringEntityMutationVariables>(CREATE_ENTITY)
   const [updateEntity, updateResult] = useMutation<UpdateAuthoringEntityMutation, UpdateAuthoringEntityMutationVariables>(UPDATE_ENTITY)
   const [setLifecycle, lifecycleResult] = useMutation<SetAuthoringEntityLifecycleMutation, SetAuthoringEntityLifecycleMutationVariables>(SET_ENTITY_LIFECYCLE)
-  const [draft, setDraft] = useState<Record<string, unknown>>(() => makeBlankRecord(kind))
+  const [draft, setDraft] = useState<Record<string, unknown>>(() => ({ ...makeBlankRecord(kind), ...(initialValues ?? {}) }))
   const [dirty, setDirty] = useState(false)
   const [message, setMessage] = useState('')
   const [messageIsError, setMessageIsError] = useState(false)
@@ -548,6 +571,21 @@ function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspa
   const reactionRelated = useQuery<AuthoringDependenciesQuery>(DEPENDENCIES, { variables: { workspaceId: workspace.id, entityType: kindEnum('REACTION'), entityId: reactionId }, skip: kind !== 'TRANSITION' || !reactionId })
   const techniqueRelated = useQuery<AuthoringDependenciesQuery>(DEPENDENCIES, { variables: { workspaceId: workspace.id, entityType: kindEnum('TECHNIQUE'), entityId: techniqueId }, skip: kind !== 'TRANSITION' || !techniqueId })
   const followUpRelated = useQuery<AuthoringDependenciesQuery>(DEPENDENCIES, { variables: { workspaceId: workspace.id, entityType: kindEnum('STATE'), entityId: destinationId }, skip: kind !== 'TRANSITION' || !destinationId })
+  const savedGraphPreview = useQuery<WorkspaceGraphNeighborhoodQuery, WorkspaceGraphNeighborhoodQueryVariables>(WORKSPACE_GRAPH, {
+    variables: {
+      workspaceId: workspace.id,
+      expectedRevision: workspace.revision,
+      rootStateId: sourceId,
+      mode: WorkspaceGraphMode.Candidate,
+      direction: WorkspaceGraphDirection.Both,
+      expandedStateIds: destinationId ? [sourceId, destinationId] : [sourceId],
+      maxDepth: 2,
+      nodeLimit: 30,
+      transitionLimit: 50,
+    },
+    skip: kind !== 'TRANSITION' || !sourceId,
+    fetchPolicy: 'network-only',
+  })
 
   function change(key: string, value: unknown) { setDraft((current) => ({ ...current, [key]: value })); setDirty(true); setMessage(''); setConflict(false) }
 
@@ -564,6 +602,7 @@ function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspa
       if (nextRevision) setSavedRevision(nextRevision)
       setDirty(false); setConflict(false); setMessage('Changes saved to the draft workspace.'); setMessageIsError(false); await refresh()
       if (!entityId) onClose()
+      onSaved?.(entityId ?? String(draft.id ?? ''))
     } catch (error) {
       if (errorCode(error) === 'REVISION_CONFLICT') { setConflict(true); await refresh() }
       setMessage(errorMessage(error)); setMessageIsError(true)
@@ -587,6 +626,7 @@ function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspa
       if (nextRevision) setSavedRevision(nextRevision)
       setDirty(false); setConflict(false); setMessage('Changes saved to the latest draft revision.'); setMessageIsError(false); await refresh()
       if (!entityId) onClose()
+      onSaved?.(entityId ?? String(draft.id ?? ''))
     } catch (error) { setConflict(errorCode(error) === 'REVISION_CONFLICT'); if (errorCode(error) === 'REVISION_CONFLICT') await refresh(); setMessage(errorMessage(error)); setMessageIsError(true) }
   }
   async function setEntityStatus(deprecate: boolean) {
@@ -620,6 +660,15 @@ function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspa
         sourceId={sourceId} techniqueId={techniqueId} destinationId={destinationId} reactionId={reactionId}
         prerequisites={Array.isArray(draft.prerequisite_ids) ? draft.prerequisite_ids.map(String) : []}
       />}
+      {kind === 'TRANSITION' && <SavedTransitionPreview
+        workspaceRevision={workspace.revision}
+        loading={savedGraphPreview.loading}
+        error={savedGraphPreview.error ? errorMessage(savedGraphPreview.error) : ''}
+        graph={savedGraphPreview.data?.workspaceGraphNeighborhood}
+        transitionId={entityId}
+        sourceId={sourceId}
+        destinationId={destinationId}
+      />}
       {kind === 'TRANSITION' && <RelatedTransitions currentId={entityId ?? ''} sourceId={sourceId} reactionId={reactionId} techniqueId={techniqueId} destinationId={destinationId} groups={[
         { label: 'Other outgoing transitions from this source', data: outgoingRelated.data?.inspectAuthoringDependencies, field: 'source_state_id', target: sourceId },
         { label: 'Other responses to this reaction', data: reactionRelated.data?.inspectAuthoringDependencies, field: 'reaction_id', target: reactionId },
@@ -634,7 +683,7 @@ function EntityEditor({ workspace, kind, entityId, refresh, onClose }: { workspa
       {entityId && <div className="dependency-box"><div className="dependency-title"><strong>Dependent records</strong><span>{dependencyQuery.loading ? 'Loading…' : dependencies.length}</span></div>{dependencyQuery.error && <p role="alert">{errorMessage(dependencyQuery.error)}</p>}{dependencies.slice(0, 12).map((item, index) => <div className="dependency-row" key={`${String(item.entityType)}-${String(item.entityId)}-${index}`}><span>{readable(String(item.entityType ?? 'ENTITY'))}</span><strong>{String(item.entity_name ?? item.entityId ?? '')}</strong><small>{String(item.entityId ?? '')} · {String(item.field ?? '')}</small></div>)}{dependencies.length > 12 && <p className="helper">Showing 12 of {dependencies.length} dependents.</p>}{dependencies.length === 0 && !dependencyQuery.loading && <p className="empty">No dependent records.</p>}</div>}
       <div className="editor-actions"><span>{dirty ? 'Unsaved edits' : entityId ? `Saved at workspace r${savedRevision}` : 'New record'}</span><button className="button secondary" type="button" onClick={() => { if (dirty && !window.confirm('Discard unsaved form changes?')) return; if (entityId && currentRecord) setDraft({ ...(currentRecord as unknown as Record<string, unknown>) }); else if (!entityId) setDraft(makeBlankRecord(kind)); setDirty(false); setMessage('') }}>Cancel changes</button><button className="button primary" type="submit" disabled={createResult.loading || updateResult.loading}>{entityId ? 'Save changes' : 'Create record'}</button></div>
     </form>
-    {entityId && <div className="lifecycle-actions"><span>Explicit lifecycle action</span><button className="button secondary" disabled={lifecycleResult.loading || dependencyQuery.loading} onClick={() => void setEntityStatus(currentStatus === 'DEPRECATED')}>{currentStatus === 'DEPRECATED' ? 'Reactivate entity' : 'Deprecate entity'}</button></div>}
+    {entityId && <div className="lifecycle-actions"><span>Explicit lifecycle action</span><button className="button secondary" disabled={lifecycleResult.loading || dependencyQuery.loading} onClick={() => void setEntityStatus(currentStatus !== 'DEPRECATED')}>{currentStatus === 'DEPRECATED' ? 'Reactivate entity' : 'Deprecate entity'}</button></div>}
   </section>
 }
 
@@ -692,11 +741,40 @@ function ReferencePicker({ workspaceId, label, kind, value, multiple, helper, on
 }
 
 function TransitionSummary({ source, technique, destination, reaction, sourceId, techniqueId, destinationId, reactionId, prerequisites }: { source: EntityRecord | null; technique: EntityRecord | null; destination: EntityRecord | null; reaction: EntityRecord | null; sourceId: string; techniqueId: string; destinationId: string; reactionId: string; prerequisites: string[] }) {
-  return <aside className="transition-summary" aria-label="Transition summary"><div className="eyebrow">CONDITIONAL MOVEMENT SUMMARY</div>
+  return <aside className="transition-summary" aria-label="Transition summary"><div className="eyebrow">FORM SUMMARY · CURRENT VALUES</div>
     <strong>{(source ? recordTitle(source, sourceId) : sourceId) || 'Choose source state'} <span>→</span> {reaction ? recordTitle(reaction, reactionId) : reactionId ? reactionId : 'Practitioner-initiated'} <span>→</span> {(technique ? recordTitle(technique, techniqueId) : techniqueId) || 'Choose technique'} <span>→</span> {(destination ? recordTitle(destination, destinationId) : destinationId) || 'Choose destination'}</strong>
     <p>The destination describes a conditional outcome under resistance, not a guaranteed result.</p>
     <small>Prerequisites: {prerequisites.length ? prerequisites.join(', ') : 'None selected'}</small>
+    <small>This local form summary is not saved and does not affect the workspace graph.</small>
   </aside>
+}
+
+function SavedTransitionPreview({ workspaceRevision, loading, error, graph, transitionId, sourceId, destinationId }: {
+  workspaceRevision: number
+  loading: boolean
+  error: string
+  graph?: WorkspaceGraphNeighborhoodQuery['workspaceGraphNeighborhood']
+  transitionId?: string
+  sourceId: string
+  destinationId: string
+}) {
+  const consistent = graph?.workspaceRevision === workspaceRevision
+  const saved = graph?.transitions.find((item) => item.id === transitionId && !item.historical)
+  const competitors = graph?.transitions.filter((item) => item.sourceStateId === sourceId && item.id !== transitionId) ?? []
+  const followups = graph?.transitions.filter((item) => item.sourceStateId === destinationId) ?? []
+  return <section className="saved-transition-preview" aria-label="Saved transition graph preview">
+    <div className="eyebrow">SAVED REVISION PREVIEW · r{graph?.workspaceRevision ?? workspaceRevision}</div>
+    <p>This context comes from the saved candidate graph. Unsaved form values stay local until you save.</p>
+    {loading && <p role="status">Loading saved graph context…</p>}
+    {error && <p role="alert">Could not load saved graph context: {error}</p>}
+    {!loading && !error && graph && !consistent && <p role="alert">Workspace changed. Refresh the saved graph preview before relying on this context.</p>}
+    {consistent && saved && <div className="saved-preview-route"><span>{saved.sourceStateName}</span><b>→</b><span>{saved.reactionName ?? 'Practitioner initiated'}</span><b>→</b><span>{saved.techniqueName}</span><b>→</b><span>{saved.destinationStateName}</span></div>}
+    {consistent && !saved && <p>{transitionId ? 'This transition is not available in the saved candidate graph.' : 'This is a new form. The saved graph does not include the unsaved transition.'}</p>}
+    {consistent && <div className="saved-preview-context">
+      <div><strong>Other saved actions from source</strong>{competitors.length ? <ul>{competitors.map((item) => <li key={item.instanceId}>{item.reactionName ?? 'Practitioner initiated'} → {item.techniqueName} → {item.destinationStateName}</li>)}</ul> : <p>No other saved outgoing transitions in this neighborhood.</p>}</div>
+      <div><strong>Saved follow-ups from destination</strong>{followups.length ? <ul>{followups.map((item) => <li key={item.instanceId}>{item.techniqueName} → {item.destinationStateName}</li>)}</ul> : <p>No follow-ups in this neighborhood.</p>}</div>
+    </div>}
+  </section>
 }
 
 function RelatedTransitions({ currentId, sourceId, reactionId, techniqueId, destinationId, groups }: {

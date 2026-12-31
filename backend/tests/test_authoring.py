@@ -495,6 +495,65 @@ def test_graphql_disabled_unauthorized_request_size_and_runtime_isolation(tmp_pa
                 },
             )
             assert stale.json()["data"]["authoringWorkspace"]["baseIsCurrent"] is True
+            graph_query = """
+            query($id: ID!, $revision: Int!, $root: ID!, $nodeLimit: Int!) {
+              workspaceGraphNeighborhood(
+                workspaceId: $id, expectedRevision: $revision, rootStateId: $root,
+                mode: CANDIDATE, direction: BOTH, maxDepth: 2, nodeLimit: $nodeLimit,
+                transitionLimit: 100
+              ) {
+                workspaceRevision mode direction rootStateId baseIsCurrent truncated
+                states { id name changeCategory available findings { code severity } }
+                transitions { id instanceId sourceStateId destinationStateId available historical changeCategory }
+              }
+            }
+            """
+            graph = await client.post(
+                "/graphql",
+                headers=auth,
+                json={
+                    "query": graph_query,
+                    "variables": {
+                        "id": created.json()["data"]["createAuthoringWorkspace"]["id"],
+                        "revision": 1,
+                        "root": "bottom-guard",
+                        "nodeLimit": 50,
+                    },
+                },
+            )
+            assert "errors" not in graph.json()
+            projection = graph.json()["data"]["workspaceGraphNeighborhood"]
+            assert projection["workspaceRevision"] == 1
+            assert projection["mode"] == "CANDIDATE"
+            assert projection["baseIsCurrent"] is True
+            assert projection["transitions"][0]["sourceStateId"] == "bottom-guard"
+            graph_without_auth = await client.post(
+                "/graphql",
+                json={
+                    "query": graph_query,
+                    "variables": {
+                        "id": created.json()["data"]["createAuthoringWorkspace"]["id"],
+                        "revision": 1,
+                        "root": "bottom-guard",
+                        "nodeLimit": 50,
+                    },
+                },
+            )
+            assert graph_without_auth.json()["errors"][0]["extensions"]["code"] == "UNAUTHENTICATED"
+            too_wide = await client.post(
+                "/graphql",
+                headers=auth,
+                json={
+                    "query": graph_query,
+                    "variables": {
+                        "id": created.json()["data"]["createAuthoringWorkspace"]["id"],
+                        "revision": 1,
+                        "root": "bottom-guard",
+                        "nodeLimit": 151,
+                    },
+                },
+            )
+            assert too_wide.json()["errors"][0]["extensions"]["code"] == "INVALID_REQUEST"
             assert enabled.state.repository.calls == 0
 
     asyncio.run(exercise_api())

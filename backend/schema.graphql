@@ -149,6 +149,7 @@ type Query {
   searchAuthoringEntities(workspaceId: ID!, query: String! = "", entityType: AuthoringEntityKind = null, limit: Int! = 50, offset: Int! = 0): [AuthoringEntity!]!
   authoringEntityPage(workspaceId: ID!, query: String! = "", entityType: AuthoringEntityKind = null, category: String = null, editorialStatus: String = null, lifecycleStatus: String = null, limit: Int! = 50, offset: Int! = 0): AuthoringEntityPage!
   validateAuthoringWorkspace(workspaceId: ID!): AuthoringValidation!
+  workspaceGraphNeighborhood(workspaceId: ID!, expectedRevision: Int!, rootStateId: ID!, mode: WorkspaceGraphMode! = CANDIDATE, direction: WorkspaceGraphDirection! = OUTGOING, expandedStateIds: [ID!] = null, maxDepth: Int! = 2, nodeLimit: Int! = 50, transitionLimit: Int! = 100, filters: WorkspaceGraphFilters = null): WorkspaceGraphProjection!
   authoringChangeSet(workspaceId: ID!): JSON!
   inspectAuthoringDependencies(workspaceId: ID!, entityType: AuthoringEntityKind!, entityId: ID!): JSON!
   exportAuthoringCandidate(workspaceId: ID!): String!
@@ -250,4 +251,110 @@ type Transition {
   editorialStatus: String!
   lifecycleStatus: String!
   contentStatus: String! @deprecated(reason: "Use editorialStatus.")
+}
+
+enum WorkspaceGraphDirection {
+  OUTGOING
+  INCOMING
+  BOTH
+}
+
+input WorkspaceGraphFilters {
+  positionId: ID = null
+  perspective: String = null
+  techniqueCategory: String = null
+  editorialStatus: String = null
+  lifecycleStatus: String = null
+  changeCategory: String = null
+  practitionerInitiated: Boolean = null
+  scrambleIntensity: Int = null
+  inversionRequired: String = null
+  technicalDifficulty: Int = null
+}
+
+enum WorkspaceGraphMode {
+  BASELINE
+  CANDIDATE
+  COMPARISON
+}
+
+type WorkspaceGraphProjection {
+  workspaceId: ID!
+  workspaceRevision: Int!
+  mode: String!
+  direction: String!
+  rootStateId: ID!
+  baseContentVersion: String!
+  baseFingerprint: String!
+  baseIsCurrent: Boolean!
+  maxDepth: Int!
+  nodeLimit: Int!
+  transitionLimit: Int!
+  truncated: Boolean!
+  truncationReason: String
+  states: [WorkspaceGraphState!]!
+  transitions: [WorkspaceGraphTransition!]!
+}
+
+type WorkspaceGraphState {
+  instanceId: String!
+  id: ID!
+  name: String!
+  description: String!
+  positionId: ID!
+  positionName: String!
+  perspective: String!
+  category: String!
+  controlObjective: String!
+  recognitionCues: [String!]!
+  terminal: Boolean!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  available: Boolean!
+  changeCategory: String!
+  baselineRecord: JSON
+  candidateRecord: JSON
+  findings: [AuthoringFinding!]!
+  supportsExpansionIds: [String!]!
+}
+
+type WorkspaceGraphTransition {
+  instanceId: String!
+  id: ID!
+  sourceStateId: ID!
+  sourceStateName: String!
+  destinationStateId: ID!
+  destinationStateName: String!
+  reactionId: ID
+  reactionName: String
+  techniqueId: ID!
+  techniqueName: String!
+  techniqueCategory: String
+  prerequisiteIds: [String!]!
+  conceptIds: [String!]!
+  mediaIds: [String!]!
+  sourceIds: [String!]!
+  description: String!
+  recognitionCues: [String!]!
+  executionNotes: String!
+  expectedOutcome: String!
+  failureConsiderations: String!
+  scrambleIntensity: Int
+  energyDemand: Int
+  technicalDifficulty: Int
+  flexibilityDemand: Int
+  inversionRequired: Boolean
+  spinalLoading: String
+  positionalCommitment: String
+  editorialStatus: String!
+  lifecycleStatus: String!
+  available: Boolean!
+  historical: Boolean!
+  changeCategory: String!
+  previousSourceStateId: ID
+  previousDestinationStateId: ID
+  baselineRecord: JSON
+  candidateRecord: JSON
+  findings: [AuthoringFinding!]!
+  supportsExpansionIds: [String!]!
 }

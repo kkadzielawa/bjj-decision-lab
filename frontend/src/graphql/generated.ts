@@ -54,6 +54,22 @@ export type AuthoringValidationQueryVariables = Exact<{
 
 export type AuthoringValidationQuery = { validateAuthoringWorkspace: { valid: boolean, revision: number, baseContentVersion: string, baseFingerprint: string, findings: Array<{ code: string, severity: string, entityType: string, entityId: string | null, fieldPath: string, message: string }> } };
 
+export type WorkspaceGraphNeighborhoodQueryVariables = Exact<{
+  workspaceId: string | number;
+  expectedRevision: number;
+  rootStateId: string | number;
+  mode: Types.WorkspaceGraphMode;
+  direction: Types.WorkspaceGraphDirection;
+  expandedStateIds?: Array<string | number> | string | number | null | undefined;
+  maxDepth: number;
+  nodeLimit: number;
+  transitionLimit: number;
+  filters?: Types.WorkspaceGraphFilters | null | undefined;
+}>;
+
+
+export type WorkspaceGraphNeighborhoodQuery = { workspaceGraphNeighborhood: { workspaceId: string, workspaceRevision: number, mode: string, direction: string, rootStateId: string, baseContentVersion: string, baseFingerprint: string, baseIsCurrent: boolean, maxDepth: number, nodeLimit: number, transitionLimit: number, truncated: boolean, truncationReason: string | null, states: Array<{ instanceId: string, id: string, name: string, description: string, positionId: string, positionName: string, perspective: string, category: string, controlObjective: string, recognitionCues: Array<string>, terminal: boolean, editorialStatus: string, lifecycleStatus: string, available: boolean, changeCategory: string, baselineRecord: unknown, candidateRecord: unknown, supportsExpansionIds: Array<string>, findings: Array<{ code: string, severity: string, entityType: string, entityId: string | null, fieldPath: string, message: string }> }>, transitions: Array<{ instanceId: string, id: string, sourceStateId: string, sourceStateName: string, destinationStateId: string, destinationStateName: string, reactionId: string | null, reactionName: string | null, techniqueId: string, techniqueName: string, techniqueCategory: string | null, prerequisiteIds: Array<string>, conceptIds: Array<string>, mediaIds: Array<string>, sourceIds: Array<string>, description: string, recognitionCues: Array<string>, executionNotes: string, expectedOutcome: string, failureConsiderations: string, scrambleIntensity: number | null, energyDemand: number | null, technicalDifficulty: number | null, flexibilityDemand: number | null, inversionRequired: boolean | null, spinalLoading: string | null, positionalCommitment: string | null, editorialStatus: string, lifecycleStatus: string, available: boolean, historical: boolean, changeCategory: string, previousSourceStateId: string | null, previousDestinationStateId: string | null, baselineRecord: unknown, candidateRecord: unknown, supportsExpansionIds: Array<string>, findings: Array<{ code: string, severity: string, entityType: string, entityId: string | null, fieldPath: string, message: string }> }> } };
+
 export type AuthoringChangeSetQueryVariables = Exact<{
   workspaceId: string | number;
 }>;

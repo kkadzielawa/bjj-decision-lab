@@ -7,7 +7,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 const apiUrl = process.env.BJJDL_E2E_API_URL ?? 'http://localhost:28000/graphql'
 const token = process.env.BJJDL_E2E_AUTHORING_TOKEN ?? ''
 const canonicalPath = resolve(process.cwd(), '../knowledge/curriculum.json')
-const screenshotDirectory = resolve(process.cwd(), '../docs/authoring/screenshots')
+const screenshotDirectory = process.env.BJJDL_E2E_SCREENSHOT_DIR ?? resolve(process.cwd(), '../docs/authoring/screenshots')
 let cleanupWorkspaceId = ''
 
 test.beforeEach(() => {
@@ -60,7 +60,9 @@ async function chooseReference(page: Page, label: string, name: string) {
   await page.getByRole('button', { name: `Search ${label}` }).click()
   const search = page.getByRole('textbox', { name: `Search ${label}` })
   await search.fill(name)
-  const option = page.getByRole('button', { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).last()
+  const menu = page.locator('.reference-menu')
+  await expect(menu).toBeVisible()
+  const option = menu.getByRole('button', { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).last()
   await expect(option).toBeVisible()
   await option.click()
 }
@@ -193,7 +195,7 @@ test('C and D: preview and apply valid packages, reject invalid packages without
 
 test('E: a second browser session creates a stale revision and the first keeps form input for explicit retry', async ({ page }) => {
   await connectStudio(page)
-  const id = await createWorkspace(page, `stage2-conflict-${Date.now()}`)
+  await createWorkspace(page, `stage2-conflict-${Date.now()}`)
   const secondPage = await page.context().newPage()
   await connectStudio(secondPage)
   await secondPage.getByRole('button', { name: 'Edit details' }).click()
