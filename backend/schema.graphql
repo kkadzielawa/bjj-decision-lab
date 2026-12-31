@@ -21,6 +21,11 @@ enum AuthoringEntityKind {
   SOURCE
 }
 
+type AuthoringEntityPage {
+  items: [AuthoringEntity!]!
+  totalCount: Int!
+}
+
 type AuthoringFinding {
   code: String!
   severity: String!
@@ -63,6 +68,7 @@ type AuthoringWorkspace {
   modifiedAt: String!
   candidateDataset: JSON
   appliedPackages: JSON!
+  baseIsCurrent: Boolean!
 }
 
 type GraphNeighborhood {
@@ -136,10 +142,12 @@ type Prerequisite {
 }
 
 type Query {
+  authoringEnabled: Boolean!
   authoringWorkspaces(limit: Int! = 50, offset: Int! = 0): [AuthoringWorkspace!]!
   authoringWorkspace(workspaceId: ID!): AuthoringWorkspace!
   authoringEntity(workspaceId: ID!, entityType: AuthoringEntityKind!, entityId: ID!): AuthoringEntity
   searchAuthoringEntities(workspaceId: ID!, query: String! = "", entityType: AuthoringEntityKind = null, limit: Int! = 50, offset: Int! = 0): [AuthoringEntity!]!
+  authoringEntityPage(workspaceId: ID!, query: String! = "", entityType: AuthoringEntityKind = null, category: String = null, editorialStatus: String = null, lifecycleStatus: String = null, limit: Int! = 50, offset: Int! = 0): AuthoringEntityPage!
   validateAuthoringWorkspace(workspaceId: ID!): AuthoringValidation!
   authoringChangeSet(workspaceId: ID!): JSON!
   inspectAuthoringDependencies(workspaceId: ID!, entityType: AuthoringEntityKind!, entityId: ID!): JSON!

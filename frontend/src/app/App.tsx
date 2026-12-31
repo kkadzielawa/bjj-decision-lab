@@ -16,8 +16,11 @@ const PositionLibrary = lazy(() =>
 const TechniqueLibrary = lazy(() =>
   import('../pages/LibraryPages').then((module) => ({ default: module.TechniqueLibrary })),
 )
+const AuthoringStudio = lazy(() =>
+  import('../features/authoring/AuthoringStudio').then((module) => ({ default: module.AuthoringStudio })),
+)
 
-const nav = [{ to: '/', label: 'Movement lab', icon: '↗' }, { to: '/graph', label: 'Graph explorer', icon: '◉' }, { to: '/positions', label: 'Positions', icon: '▦' }, { to: '/techniques', label: 'Techniques', icon: '⌁' }]
+const nav = [{ to: '/', label: 'Movement lab', icon: '↗' }, { to: '/graph', label: 'Graph explorer', icon: '◉' }, { to: '/positions', label: 'Positions', icon: '▦' }, { to: '/techniques', label: 'Techniques', icon: '⌁' }, { to: '/authoring/overview', label: 'Authoring Studio', icon: '✎' }]
 
 export default function App() {
   const [dark,setDark]=useState(false)
@@ -37,6 +40,7 @@ export default function App() {
           <Route path="/graph" element={<GraphExplorer />} />
           <Route path="/positions" element={<PositionLibrary />} />
           <Route path="/techniques" element={<TechniqueLibrary />} />
+          <Route path="/authoring/*" element={<AuthoringStudio />} />
           <Route path="*" element={<MovementExplorer />} />
         </Routes>
       </Suspense>

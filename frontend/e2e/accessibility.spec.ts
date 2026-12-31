@@ -65,6 +65,8 @@ test('keyboard navigation reaches labelled navigation and theme controls with vi
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Techniques' })).toBeFocused()
   await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Authoring Studio' })).toBeFocused()
+  await page.keyboard.press('Tab')
   const theme = page.getByRole('button', { name: 'Switch to dark theme' })
   await expect(theme).toBeFocused()
   await expect(theme).toHaveCSS('outline-style', 'solid')

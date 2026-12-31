@@ -1,0 +1,1590 @@
+{
+  "base_fingerprint": "sha256:fdf7c7eaa40db34e2e482637828cf738c95b680221fa5b12955079dbb573b72e",
+  "catalog_version": "1.0.0",
+  "content_version": "2026.12.22",
+  "entities": [
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "base",
+      "name": "Base",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "chest-back-connection",
+      "name": "Chest-to-back connection",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "elbow-isolation",
+      "name": "Elbow isolation",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "frames",
+      "name": "Frames",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "hip-control",
+      "name": "Hip control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "inside-control",
+      "name": "Inside control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "off-balancing",
+      "name": "Off-balancing",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "CONCEPT",
+      "id": "posture",
+      "name": "Posture",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "back-control",
+      "name": "Back control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "closed-guard",
+      "name": "Closed guard",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "front-headlock",
+      "name": "Front headlock",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "guard-recovery",
+      "name": "Guard recovery",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "half-guard",
+      "name": "Half guard",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "mount",
+      "name": "Mount",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "open-guard",
+      "name": "Open guard",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "side-control",
+      "name": "Side control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "standing-clinch",
+      "name": "Standing clinch",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "POSITION",
+      "id": "turtle",
+      "name": "Turtle",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "arm-isolation",
+      "name": "Arm isolation maintained",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "chest-back-connection-condition",
+      "name": "Chest-to-back connection",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "guard-recovery-space-condition",
+      "name": "Space for protected guard recovery",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "hip-angle-available",
+      "name": "Hip angle available",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "inside-frame-access-condition",
+      "name": "Inside-frame access",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "mount-transition-window-condition",
+      "name": "Controlled mount-transition window",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "neck-entry-window-condition",
+      "name": "Controlled neck-entry window",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "neck-threat-controlled-condition",
+      "name": "Neck threat controlled",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "stable-base",
+      "name": "Stable base established",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "PREREQUISITE",
+      "id": "submission-control-maintained-condition",
+      "name": "Submission control remains stable",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "arm-crosses-center",
+      "name": "Opponent arm crosses the centerline",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "arm-extends",
+      "name": "Opponent extends the isolated arm",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "back-connection-lost",
+      "name": "Chest-to-back connection is lost",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "begins-stacking",
+      "name": "Opponent begins stacking",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "choking-arm-reaches-neck",
+      "name": "Opponent brings the choking arm toward the neck",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "clears-hook",
+      "name": "Opponent clears a hook",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "drives-forward",
+      "name": "Opponent drives forward",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "frames-hip",
+      "name": "Opponent frames at the hip",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "hand-post",
+      "name": "Opponent posts an accessible hand",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "hook-control-cleared",
+      "name": "A controlling hook is cleared",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "knee-line-clears",
+      "name": "Opponent clears knee line",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "loses-arm-isolation",
+      "name": "Arm isolation is lost",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "mount-transition-attempt",
+      "name": "Opponent turns toward a mount transition",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "mount-transition-space-opens",
+      "name": "Space opens during the mount transition",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "neck-access-opens",
+      "name": "A controlled neck-entry window opens",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "neck-defense-established",
+      "name": "Opponent establishes neck defense",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "opponent-hand-fights-neck",
+      "name": "Opponent hand-fights at neck control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "opponent-post-fails",
+      "name": "Opponent fails to establish an effective post",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "regains-posture",
+      "name": "Opponent regains posture",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "squares-up",
+      "name": "Opponent squares up before back control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "stands-in-guard",
+      "name": "Opponent stands in guard",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "submission-stop-signal",
+      "name": "Opponent taps or referee stops the action",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "turns-away",
+      "name": "Opponent turns away and exposes the back",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "underhook-isolated",
+      "name": "Opponent isolates an underhook",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "REACTION",
+      "id": "weight-back",
+      "name": "Opponent shifts weight backward",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "armbar-control-bottom",
+      "name": "Armbar control from bottom",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "armbar-submission-outcome",
+      "name": "Armbar submission outcome",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-attacker",
+      "name": "Back control attacker",
+      "relationships": {
+        "position_id": "back-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-choke-control",
+      "name": "Rear naked choke control",
+      "relationships": {
+        "position_id": "back-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-defender",
+      "name": "Back control defender",
+      "relationships": {
+        "position_id": "back-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-defender-neck-defense",
+      "name": "Back control neck defense",
+      "relationships": {
+        "position_id": "back-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-mount-transition-defense",
+      "name": "Back control to mount transition defense",
+      "relationships": {
+        "position_id": "mount"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-recovery",
+      "name": "Back control escape recovery",
+      "relationships": {
+        "position_id": "guard-recovery"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-control-submission-outcome",
+      "name": "Rear naked choke submission outcome",
+      "relationships": {
+        "position_id": "back-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "back-exposure",
+      "name": "Back exposure from guard",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "closed-guard-bottom",
+      "name": "Closed guard bottom — neutral posture",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "closed-guard-posture-broken",
+      "name": "Closed guard bottom — posture broken",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "closed-guard-recovery",
+      "name": "Closed guard recovery",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "front-headlock-attacker",
+      "name": "Front headlock attacker",
+      "relationships": {
+        "position_id": "front-headlock"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "half-guard-bottom",
+      "name": "Half guard bottom",
+      "relationships": {
+        "position_id": "half-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "half-guard-top",
+      "name": "Top half guard",
+      "relationships": {
+        "position_id": "half-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "hip-bump-attempt",
+      "name": "Hip bump sweep attempt",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "hip-bump-sweep-result",
+      "name": "Hip bump sweep result — mount top",
+      "relationships": {
+        "position_id": "mount"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "kimura-control-bottom",
+      "name": "Kimura control from bottom",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "kimura-control-top",
+      "name": "Kimura control from top",
+      "relationships": {
+        "position_id": "side-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "mount-bottom",
+      "name": "Mount bottom",
+      "relationships": {
+        "position_id": "mount"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "mount-top",
+      "name": "Mount top",
+      "relationships": {
+        "position_id": "mount"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "neutral-reset",
+      "name": "Neutral reset",
+      "relationships": {
+        "position_id": "standing-clinch"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "open-guard-bottom",
+      "name": "Open guard bottom",
+      "relationships": {
+        "position_id": "open-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "side-control-bottom",
+      "name": "Side control bottom",
+      "relationships": {
+        "position_id": "side-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "side-control-top",
+      "name": "Side control top",
+      "relationships": {
+        "position_id": "side-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "standing-clinch-neutral",
+      "name": "Standing clinch — neutral",
+      "relationships": {
+        "position_id": "standing-clinch"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "triangle-control-bottom",
+      "name": "Triangle control from bottom",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "triangle-submission-outcome",
+      "name": "Triangle submission outcome",
+      "relationships": {
+        "position_id": "closed-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "STATE",
+      "id": "turtle-defender",
+      "name": "Turtle defender",
+      "relationships": {
+        "position_id": "turtle"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "advance-to-mount",
+      "name": "Advance to mount",
+      "relationships": {
+        "concept_ids": [
+          "chest-back-connection",
+          "hip-control"
+        ]
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "ankle-sweep",
+      "name": "Ankle sweep",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "arm-drag",
+      "name": "Arm drag",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "armbar",
+      "name": "Armbar",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "back-control-retention",
+      "name": "Retain back control",
+      "relationships": {
+        "concept_ids": [
+          "chest-back-connection",
+          "hip-control"
+        ]
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "back-take",
+      "name": "Back take",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "front-headlock-control",
+      "name": "Establish front headlock",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "half-guard-entry",
+      "name": "Recover half guard",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "hip-bump-sweep",
+      "name": "Hip bump sweep",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "kimura",
+      "name": "Kimura",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "knee-cut-pass",
+      "name": "Knee cut pass",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "mount-escape",
+      "name": "Elbow-knee mount escape",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "mount-transition-defense",
+      "name": "Defend the mount transition",
+      "relationships": {
+        "concept_ids": [
+          "inside-control",
+          "frames",
+          "hip-control"
+        ]
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "open-guard-transition",
+      "name": "Open guard transition",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "posture-recovery",
+      "name": "Recover posture control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "protect-neck-and-control-arm",
+      "name": "Protect neck and control choking arm",
+      "relationships": {
+        "concept_ids": [
+          "inside-control",
+          "frames"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "RNC"
+      ],
+      "entity_type": "TECHNIQUE",
+      "id": "rear-naked-choke",
+      "name": "Rear naked choke",
+      "relationships": {
+        "concept_ids": [
+          "chest-back-connection",
+          "hip-control"
+        ]
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "recover-guard",
+      "name": "Recover guard",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "reset-after-back-control-loss",
+      "name": "Reset after back-control loss",
+      "relationships": {
+        "concept_ids": [
+          "base",
+          "posture"
+        ]
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "side-control-advance",
+      "name": "Advance to side control",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "side-control-escape",
+      "name": "Side control escape",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "submission-finish-triangle",
+      "name": "Finish triangle",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "triangle",
+      "name": "Triangle",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TECHNIQUE",
+      "id": "turtle-recovery",
+      "name": "Turtle recovery",
+      "relationships": {}
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "armbar-finish",
+      "name": "Finish only when the submission configuration is controlled.",
+      "relationships": {
+        "concept_ids": [
+          "elbow-isolation",
+          "hip-control"
+        ],
+        "destination_state_id": "armbar-submission-outcome",
+        "prerequisite_ids": [
+          "arm-isolation",
+          "hip-angle-available"
+        ],
+        "reaction_id": "arm-extends",
+        "source_state_id": "armbar-control-bottom",
+        "technique_id": "armbar"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-advance-mount",
+      "name": "Advance toward mount only when the hook change and upper-body position leave a controlled transition window.",
+      "relationships": {
+        "destination_state_id": "mount-top",
+        "prerequisite_ids": [
+          "mount-transition-window-condition"
+        ],
+        "reaction_id": "hook-control-cleared",
+        "source_state_id": "back-control-attacker",
+        "technique_id": "advance-to-mount"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-defender-mount-defense",
+      "name": "When the opponent turns toward mount, protect the neck and use available inside frames while reassessing the position.",
+      "relationships": {
+        "destination_state_id": "back-control-mount-transition-defense",
+        "prerequisite_ids": [
+          "neck-threat-controlled-condition",
+          "inside-frame-access-condition"
+        ],
+        "reaction_id": "mount-transition-attempt",
+        "source_state_id": "back-control-defender",
+        "technique_id": "mount-transition-defense"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-defender-recover-guard",
+      "name": "Consider a protected guard recovery only after the choking threat is controlled and sufficient space is present.",
+      "relationships": {
+        "destination_state_id": "back-control-recovery",
+        "prerequisite_ids": [
+          "neck-threat-controlled-condition",
+          "guard-recovery-space-condition"
+        ],
+        "reaction_id": "hook-control-cleared",
+        "source_state_id": "back-control-defender-neck-defense",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-escape",
+      "name": "After addressing the choking arm, turn toward a protected recovery only when the position creates enough space.",
+      "relationships": {
+        "destination_state_id": "back-control-recovery",
+        "prerequisite_ids": [
+          "neck-threat-controlled-condition",
+          "guard-recovery-space-condition"
+        ],
+        "reaction_id": "turns-away",
+        "source_state_id": "back-control-defender",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-mount-defense-recover",
+      "name": "Recover to open guard only when the neck is protected and the opponent’s movement creates enough space.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "prerequisite_ids": [
+          "neck-threat-controlled-condition",
+          "guard-recovery-space-condition"
+        ],
+        "reaction_id": "mount-transition-space-opens",
+        "source_state_id": "back-control-mount-transition-defense",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-mount-defense-retain",
+      "name": "Continue to manage the developing mount transition while inside frames remain available.",
+      "relationships": {
+        "destination_state_id": "back-control-mount-transition-defense",
+        "prerequisite_ids": [
+          "inside-frame-access-condition"
+        ],
+        "reaction_id": "mount-transition-attempt",
+        "source_state_id": "back-control-mount-transition-defense",
+        "technique_id": "mount-transition-defense"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-protect-neck",
+      "name": "Protect the neck and control the immediate choking arm before attempting to clear a hook or turn.",
+      "relationships": {
+        "destination_state_id": "back-control-defender-neck-defense",
+        "reaction_id": "choking-arm-reaches-neck",
+        "source_state_id": "back-control-defender",
+        "technique_id": "protect-neck-and-control-arm"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-reset",
+      "name": "If back control is lost, choose a neutral reset only when the resulting position permits both partners to disengage safely.",
+      "relationships": {
+        "destination_state_id": "neutral-reset",
+        "reaction_id": "back-connection-lost",
+        "source_state_id": "back-control-attacker",
+        "technique_id": "reset-after-back-control-loss"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-retain",
+      "name": "Retain the chest-to-back connection while the opponent hand-fights. Reassess hook control and do not treat neck access as a finish.",
+      "relationships": {
+        "destination_state_id": "back-control-attacker",
+        "prerequisite_ids": [
+          "chest-back-connection-condition"
+        ],
+        "reaction_id": "opponent-hand-fights-neck",
+        "source_state_id": "back-control-attacker",
+        "technique_id": "back-control-retention"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-rnc-finish",
+      "name": "Record a terminal submission outcome only after an explicit tap or referee stoppage.",
+      "relationships": {
+        "destination_state_id": "back-control-submission-outcome",
+        "prerequisite_ids": [
+          "submission-control-maintained-condition"
+        ],
+        "reaction_id": "submission-stop-signal",
+        "source_state_id": "back-control-choke-control",
+        "technique_id": "rear-naked-choke"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-rnc-reassess",
+      "name": "When the defender establishes neck defense, return to positional control and reassess rather than forcing the submission.",
+      "relationships": {
+        "destination_state_id": "back-control-attacker",
+        "prerequisite_ids": [
+          "chest-back-connection-condition"
+        ],
+        "reaction_id": "neck-defense-established",
+        "source_state_id": "back-control-choke-control",
+        "technique_id": "back-control-retention"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-control-rnc-setup",
+      "name": "Move to a nonterminal submission-control state only when neck access and back connection are both present.",
+      "relationships": {
+        "destination_state_id": "back-control-choke-control",
+        "prerequisite_ids": [
+          "chest-back-connection-condition",
+          "neck-entry-window-condition"
+        ],
+        "reaction_id": "neck-access-opens",
+        "source_state_id": "back-control-attacker",
+        "technique_id": "rear-naked-choke"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-defend-recover",
+      "name": "Address the choking arm first; turn into recovery only if the controlling hook is cleared and space is available.",
+      "relationships": {
+        "destination_state_id": "back-control-recovery",
+        "prerequisite_ids": [
+          "neck-threat-controlled-condition",
+          "guard-recovery-space-condition"
+        ],
+        "reaction_id": "clears-hook",
+        "source_state_id": "back-control-defender",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-exposure-recover",
+      "name": "Recover guard if the opponent squares before control is secured.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "reaction_id": "squares-up",
+        "source_state_id": "back-exposure",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-recover-guard",
+      "name": "Turn into open guard only after the neck threat is controlled and the hook/hip position leaves recovery space.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "prerequisite_ids": [
+          "neck-threat-controlled-condition",
+          "guard-recovery-space-condition"
+        ],
+        "reaction_id": "clears-hook",
+        "source_state_id": "back-control-recovery",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "back-take-control",
+      "name": "Establish chest-to-back connection and hip control before settling.",
+      "relationships": {
+        "concept_ids": [
+          "chest-back-connection",
+          "hip-control"
+        ],
+        "destination_state_id": "back-control-attacker",
+        "prerequisite_ids": [
+          "chest-back-connection-condition"
+        ],
+        "reaction_id": "squares-up",
+        "source_state_id": "back-exposure",
+        "technique_id": "back-take"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "cg-armdrag",
+      "name": "Use the cross-center arm position to create a back exposure.",
+      "relationships": {
+        "destination_state_id": "back-exposure",
+        "reaction_id": "arm-crosses-center",
+        "source_state_id": "closed-guard-posture-broken",
+        "technique_id": "arm-drag"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "cg-stand-ankle",
+      "name": "Ankle sweep is conditional on balance, grips and timing.",
+      "relationships": {
+        "concept_ids": [
+          "base",
+          "off-balancing"
+        ],
+        "destination_state_id": "open-guard-bottom",
+        "reaction_id": "stands-in-guard",
+        "source_state_id": "closed-guard-bottom",
+        "technique_id": "ankle-sweep"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "cg-stand-open",
+      "name": "Open the closed guard and establish frames and distance.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "reaction_id": "stands-in-guard",
+        "source_state_id": "closed-guard-bottom",
+        "technique_id": "open-guard-transition"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "cg-triangle",
+      "name": "Establish the leg configuration only when arm position and angle permit.",
+      "relationships": {
+        "concept_ids": [
+          "elbow-isolation",
+          "hip-control"
+        ],
+        "destination_state_id": "triangle-control-bottom",
+        "prerequisite_ids": [
+          "arm-isolation",
+          "hip-angle-available"
+        ],
+        "reaction_id": "arm-crosses-center",
+        "source_state_id": "closed-guard-posture-broken",
+        "technique_id": "triangle"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "cg-weight-hipbump",
+      "name": "Use the backward weight shift to create a controlled hip-bump threat.",
+      "relationships": {
+        "concept_ids": [
+          "base",
+          "off-balancing"
+        ],
+        "destination_state_id": "hip-bump-attempt",
+        "prerequisite_ids": [
+          "hip-angle-available"
+        ],
+        "reaction_id": "weight-back",
+        "source_state_id": "closed-guard-bottom",
+        "technique_id": "hip-bump-sweep"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "cg-weight-posture",
+      "name": "Break posture and establish an angle before choosing an attack.",
+      "relationships": {
+        "destination_state_id": "closed-guard-posture-broken",
+        "reaction_id": "weight-back",
+        "source_state_id": "closed-guard-bottom",
+        "technique_id": "posture-recovery"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "closed-posture-triangle",
+      "name": "Create a controlled angle and isolate the arm before closing the triangle.",
+      "relationships": {
+        "concept_ids": [
+          "elbow-isolation",
+          "hip-control"
+        ],
+        "destination_state_id": "triangle-control-bottom",
+        "prerequisite_ids": [
+          "arm-isolation",
+          "hip-angle-available"
+        ],
+        "reaction_id": "regains-posture",
+        "source_state_id": "closed-guard-bottom",
+        "technique_id": "triangle"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "fronthead-neutral",
+      "name": "Release and reset if the control configuration is no longer available.",
+      "relationships": {
+        "destination_state_id": "neutral-reset",
+        "reaction_id": "squares-up",
+        "source_state_id": "front-headlock-attacker",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "guard-neutral-posture",
+      "name": "Rebuild the closed guard and posture control.",
+      "relationships": {
+        "destination_state_id": "closed-guard-bottom",
+        "reaction_id": "regains-posture",
+        "source_state_id": "closed-guard-recovery",
+        "technique_id": "posture-recovery"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "guard-recovery-open",
+      "name": "Transition to open guard if closed guard cannot be restored.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "reaction_id": "loses-arm-isolation",
+        "source_state_id": "closed-guard-recovery",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "half-bottom-recover",
+      "name": "Recover open guard when the underhook battle is lost.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "reaction_id": "underhook-isolated",
+        "source_state_id": "half-guard-bottom",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "half-top-pass",
+      "name": "Clear the knee line and consolidate the pass.",
+      "relationships": {
+        "destination_state_id": "side-control-top",
+        "reaction_id": "knee-line-clears",
+        "source_state_id": "half-guard-top",
+        "technique_id": "knee-cut-pass"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "hip-back-exposure",
+      "name": "Follow the turn while maintaining a safe connection.",
+      "relationships": {
+        "concept_ids": [
+          "chest-back-connection",
+          "hip-control"
+        ],
+        "destination_state_id": "back-exposure",
+        "prerequisite_ids": [
+          "chest-back-connection-condition"
+        ],
+        "reaction_id": "turns-away",
+        "source_state_id": "hip-bump-attempt",
+        "technique_id": "back-take"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "hip-forward-half",
+      "name": "Recover a leg connection if closed guard is lost.",
+      "relationships": {
+        "destination_state_id": "half-guard-bottom",
+        "reaction_id": "drives-forward",
+        "source_state_id": "hip-bump-attempt",
+        "technique_id": "half-guard-entry"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "hip-forward-recover",
+      "name": "Use frames and hip position to recover guard control.",
+      "relationships": {
+        "destination_state_id": "closed-guard-bottom",
+        "reaction_id": "drives-forward",
+        "source_state_id": "hip-bump-attempt",
+        "technique_id": "posture-recovery"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "hip-no-post-mount",
+      "name": "Complete the sweep when the defensive post is unavailable.",
+      "relationships": {
+        "concept_ids": [
+          "base",
+          "off-balancing"
+        ],
+        "destination_state_id": "mount-top",
+        "prerequisite_ids": [
+          "hip-angle-available"
+        ],
+        "reaction_id": "opponent-post-fails",
+        "source_state_id": "hip-bump-attempt",
+        "technique_id": "hip-bump-sweep"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "hip-post-kimura",
+      "name": "Connect to the posted arm and secure isolation before rotating.",
+      "relationships": {
+        "concept_ids": [
+          "elbow-isolation",
+          "hip-control"
+        ],
+        "destination_state_id": "kimura-control-bottom",
+        "prerequisite_ids": [
+          "arm-isolation",
+          "hip-angle-available"
+        ],
+        "reaction_id": "hand-post",
+        "source_state_id": "hip-bump-attempt",
+        "technique_id": "kimura"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "kimura-back",
+      "name": "Follow the turn while maintaining connection and control.",
+      "relationships": {
+        "concept_ids": [
+          "chest-back-connection",
+          "hip-control"
+        ],
+        "destination_state_id": "back-exposure",
+        "prerequisite_ids": [
+          "chest-back-connection-condition"
+        ],
+        "reaction_id": "turns-away",
+        "source_state_id": "kimura-control-bottom",
+        "technique_id": "back-take"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "kimura-hipbump",
+      "name": "Re-enter the sweep threat when posture and angle permit.",
+      "relationships": {
+        "concept_ids": [
+          "base",
+          "off-balancing"
+        ],
+        "destination_state_id": "hip-bump-attempt",
+        "prerequisite_ids": [
+          "hip-angle-available"
+        ],
+        "reaction_id": "weight-back",
+        "source_state_id": "kimura-control-bottom",
+        "technique_id": "hip-bump-sweep"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "kimura-loss",
+      "name": "Rebuild guard structure after losing isolation.",
+      "relationships": {
+        "destination_state_id": "closed-guard-recovery",
+        "reaction_id": "loses-arm-isolation",
+        "source_state_id": "kimura-control-bottom",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "mount-bottom-escape",
+      "name": "Create frames and a hip escape to recover a leg connection.",
+      "relationships": {
+        "destination_state_id": "half-guard-bottom",
+        "reaction_id": "underhook-isolated",
+        "source_state_id": "mount-bottom",
+        "technique_id": "mount-escape"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "mount-bottom-recover",
+      "name": "Use frames and elbow-knee connection to recover guard.",
+      "relationships": {
+        "destination_state_id": "closed-guard-recovery",
+        "reaction_id": "frames-hip",
+        "source_state_id": "mount-bottom",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "mount-top-advance",
+      "name": "Maintain top pressure and advance when the response allows.",
+      "relationships": {
+        "destination_state_id": "side-control-top",
+        "reaction_id": "frames-hip",
+        "source_state_id": "mount-top",
+        "technique_id": "side-control-advance"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "mount-top-side",
+      "name": "If mount control is disrupted, consolidate a stable side position.",
+      "relationships": {
+        "destination_state_id": "side-control-top",
+        "reaction_id": "clears-hook",
+        "source_state_id": "mount-top",
+        "technique_id": "side-control-advance"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "side-bottom-escape",
+      "name": "Frame, create space and recover inside position.",
+      "relationships": {
+        "destination_state_id": "half-guard-bottom",
+        "reaction_id": "frames-hip",
+        "source_state_id": "side-control-bottom",
+        "technique_id": "side-control-escape"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "side-mount-reset",
+      "name": "If space and frames are created, disengage to a neutral reset.",
+      "relationships": {
+        "destination_state_id": "neutral-reset",
+        "reaction_id": "knee-line-clears",
+        "source_state_id": "side-control-bottom",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "side-top-advance",
+      "name": "Advance only while maintaining control of the near side.",
+      "relationships": {
+        "destination_state_id": "mount-top",
+        "reaction_id": "frames-hip",
+        "source_state_id": "side-control-top",
+        "technique_id": "side-control-advance"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "stand-clinch-turtle",
+      "name": "Track the turn and establish a stable defensive reset if control is lost.",
+      "relationships": {
+        "destination_state_id": "turtle-defender",
+        "reaction_id": "turns-away",
+        "source_state_id": "standing-clinch-neutral",
+        "technique_id": "front-headlock-control"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "standing-open-recover",
+      "name": "Establish a seated or supine guard connection as distance opens.",
+      "relationships": {
+        "destination_state_id": "open-guard-bottom",
+        "reaction_id": "stands-in-guard",
+        "source_state_id": "standing-clinch-neutral",
+        "technique_id": "open-guard-transition"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "triangle-armbar",
+      "name": "Transition only if elbow control and angle remain.",
+      "relationships": {
+        "concept_ids": [
+          "elbow-isolation",
+          "hip-control"
+        ],
+        "destination_state_id": "armbar-control-bottom",
+        "prerequisite_ids": [
+          "arm-isolation",
+          "hip-angle-available"
+        ],
+        "reaction_id": "arm-extends",
+        "source_state_id": "triangle-control-bottom",
+        "technique_id": "armbar"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "triangle-finish",
+      "name": "A terminal outcome depends on controlled completion and ruleset.",
+      "relationships": {
+        "destination_state_id": "triangle-submission-outcome",
+        "reaction_id": "neck-defense-established",
+        "source_state_id": "triangle-control-bottom",
+        "technique_id": "submission-finish-triangle"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "triangle-posture",
+      "name": "Recover guard if posture breaks the attack configuration.",
+      "relationships": {
+        "destination_state_id": "closed-guard-recovery",
+        "reaction_id": "regains-posture",
+        "source_state_id": "triangle-control-bottom",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "triangle-stack",
+      "name": "Release a compromised attack and recover guard structure.",
+      "relationships": {
+        "destination_state_id": "closed-guard-recovery",
+        "reaction_id": "begins-stacking",
+        "source_state_id": "triangle-control-bottom",
+        "technique_id": "recover-guard"
+      }
+    },
+    {
+      "aliases": [],
+      "entity_type": "TRANSITION",
+      "id": "turtle-fronthead",
+      "name": "This is a conditional transition into top control when the opponent exposes it.",
+      "relationships": {
+        "destination_state_id": "front-headlock-attacker",
+        "reaction_id": "turns-away",
+        "source_state_id": "turtle-defender",
+        "technique_id": "front-headlock-control"
+      }
+    }
+  ]
+}
