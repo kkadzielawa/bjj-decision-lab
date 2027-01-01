@@ -2,6 +2,108 @@
   "base_fingerprint": "sha256:fdf7c7eaa40db34e2e482637828cf738c95b680221fa5b12955079dbb573b72e",
   "catalog_version": "1.0.0",
   "content_version": "2026.12.22",
+  "coverage_profiles": [
+    {
+      "applicable_rulesets": [
+        "NO_GI"
+      ],
+      "families": [
+        {
+          "id": "closed-guard",
+          "position_ids": [
+            "closed-guard"
+          ]
+        },
+        {
+          "id": "knee-shield",
+          "position_ids": []
+        },
+        {
+          "id": "half-guard",
+          "position_ids": [
+            "half-guard"
+          ]
+        },
+        {
+          "id": "butterfly",
+          "position_ids": []
+        },
+        {
+          "id": "half-butterfly",
+          "position_ids": []
+        },
+        {
+          "id": "open-guard",
+          "position_ids": [
+            "open-guard"
+          ]
+        },
+        {
+          "id": "headquarters",
+          "position_ids": []
+        },
+        {
+          "id": "knee-cut-passing",
+          "position_ids": []
+        },
+        {
+          "id": "body-lock-passing",
+          "position_ids": []
+        },
+        {
+          "id": "side-control",
+          "position_ids": [
+            "side-control"
+          ]
+        },
+        {
+          "id": "north-south",
+          "position_ids": []
+        },
+        {
+          "id": "mount",
+          "position_ids": [
+            "mount"
+          ]
+        },
+        {
+          "id": "technical-mount",
+          "position_ids": []
+        },
+        {
+          "id": "back-control",
+          "position_ids": [
+            "back-control"
+          ]
+        },
+        {
+          "id": "turtle",
+          "position_ids": [
+            "turtle"
+          ]
+        },
+        {
+          "id": "front-headlock",
+          "position_ids": [
+            "front-headlock"
+          ]
+        },
+        {
+          "id": "standing-clinch",
+          "position_ids": [
+            "standing-clinch"
+          ]
+        },
+        {
+          "id": "leg-entanglement-defense",
+          "position_ids": []
+        }
+      ],
+      "profile_id": "controlled-no-gi",
+      "schema_version": "1.0.0",
+      "version": "1.0.0"
+    }
+  ],
   "entities": [
     {
       "aliases": [],

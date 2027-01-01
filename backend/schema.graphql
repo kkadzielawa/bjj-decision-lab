@@ -71,6 +71,332 @@ type AuthoringWorkspace {
   baseIsCurrent: Boolean!
 }
 
+type CoverageComparison {
+  profileId: String!
+  profileVersion: String!
+  workspaceId: ID!
+  workspaceRevision: Int!
+  baseContentVersion: String!
+  baseFingerprint: String!
+  candidateFingerprint: String!
+  baseIsCurrent: Boolean!
+  eligibleTransitionDelta: Int!
+  stateCountDelta: Int!
+  positionFamilyPresentDelta: Int!
+  weakComponentDelta: Int!
+  strongComponentDelta: Int!
+  recoveryUnreachableDelta: Int!
+  baselineSummary: CoverageSummary!
+  candidateSummary: CoverageSummary!
+  positionDeltas: [CoveragePositionDelta!]!
+  resolvedFindings: [CoverageFinding!]!
+  introducedFindings: [CoverageFinding!]!
+  remainingFindings: [CoverageFinding!]!
+}
+
+type CoverageComponentSample {
+  componentId: String!
+  stateCount: Int!
+  transitionCount: Int!
+  positionFamilyIds: [String!]!
+  sampleStateIds: [String!]!
+}
+
+type CoverageConnectivity {
+  analysisComplete: Boolean!
+  weakComponentCount: Int!
+  strongComponentCount: Int!
+  isolatedStateCount: Int!
+  statesWithoutIncomingCount: Int!
+  nonterminalDeadEndCount: Int!
+  weakComponentSamples: [CoverageComponentSample!]!
+  strongComponentSamples: [CoverageStrongComponentSample!]!
+  isolatedStateIds: [String!]!
+  isolatedStateIdsTruncated: Boolean!
+  statesWithoutIncomingIds: [String!]!
+  statesWithoutIncomingIdsTruncated: Boolean!
+  nonterminalDeadEndIds: [String!]!
+  nonterminalDeadEndIdsTruncated: Boolean!
+  entryStateIds: [String!]!
+  missingEntryStateIds: [String!]!
+  goalStateIds: [String!]!
+  missingGoalStateIds: [String!]!
+  reachableFromEntryIds: [String!]!
+  unreachableFromEntryIds: [String!]!
+  canReachGoalIds: [String!]!
+  unableToReachGoalIds: [String!]!
+  hubs: [CoverageStateDegree!]!
+  degrees: [CoverageStateDegree!]!
+}
+
+type CoverageDashboard {
+  summary: CoverageSummary!
+  positions: [CoveragePosition!]!
+  connectivity: CoverageConnectivity!
+  findings: CoverageFindingPage!
+  profile: CurriculumCoverageProfile!
+}
+
+enum CoverageDatasetMode {
+  CANONICAL
+  WORKSPACE_BASELINE
+  WORKSPACE_CANDIDATE
+}
+
+type CoverageDimensionMetric {
+  dimension: String!
+  label: String!
+  status: String!
+  applicable: Boolean!
+  actual: Int!
+  minimum: Int!
+  unit: String!
+  evidence: [String!]!
+}
+
+enum CoverageExportFormat {
+  JSON
+  MARKDOWN
+}
+
+type CoverageFinding {
+  id: String!
+  signature: String!
+  code: String!
+  category: String!
+  priority: String!
+  entityType: String!
+  entityId: ID
+  affectedEntityIds: [String!]!
+  affectedEntityCount: Int!
+  positionFamilyId: String
+  perspective: String
+  explanation: String!
+  evidence: [String!]!
+  expectation: String
+  suggestedAction: String!
+  editorialStatus: String
+  datasetFingerprint: String!
+  workspaceRevision: Int
+}
+
+enum CoverageFindingCategory {
+  INTEGRITY
+  STRUCTURE
+  COVERAGE
+  REACTION
+  RECOVERY
+  CONNECTIVITY
+  REUSE
+  EDITORIAL
+}
+
+type CoverageFindingPage {
+  items: [CoverageFinding!]!
+  totalCount: Int!
+  limit: Int!
+  offset: Int!
+}
+
+enum CoverageFindingPriority {
+  INTEGRITY_ERROR
+  HIGH
+  MEDIUM
+  LOW
+  INFORMATIONAL
+}
+
+type CoveragePosition {
+  familyId: String!
+  name: String!
+  priority: Int!
+  preference: String!
+  description: String!
+  present: Boolean!
+  positionIds: [String!]!
+  activePositionIds: [String!]!
+  activeStateCount: Int!
+  eligibleTransitionCount: Int!
+  uniqueTechniqueCount: Int!
+  uniqueReactionCount: Int!
+  editorialReadinessPercent: Int!
+  perspectives: [CoveragePositionPerspective!]!
+}
+
+type CoveragePositionDelta {
+  familyId: String!
+  name: String!
+  baselinePresent: Boolean!
+  candidatePresent: Boolean!
+  baselineStateCount: Int!
+  candidateStateCount: Int!
+  stateCountDelta: Int!
+  baselineTransitionCount: Int!
+  candidateTransitionCount: Int!
+  transitionCountDelta: Int!
+  baselineEditorialReadinessPercent: Int!
+  candidateEditorialReadinessPercent: Int!
+}
+
+type CoveragePositionPerspective {
+  perspective: String!
+  stateCount: Int!
+  eligibleIncomingCount: Int!
+  eligibleOutgoingCount: Int!
+  uniqueReactionCount: Int!
+  uniqueTechniqueCount: Int!
+  practitionerInitiatedCount: Int!
+  editorialReadinessPercent: Int!
+  coverageStatus: String!
+  metrics: [CoverageDimensionMetric!]!
+  expectedReactionIds: [String!]!
+  missingExpectedReactionIds: [String!]!
+  stateIds: [String!]!
+  positionId: ID
+}
+
+type CoverageProfileExpectation {
+  perspective: String!
+  metrics: JSON!
+  expectedReactionIds: [String!]!
+}
+
+type CoverageProfileFamily {
+  id: String!
+  name: String!
+  positionIds: [String!]!
+  priority: Int!
+  preference: String!
+  description: String!
+  expectations: [CoverageProfileExpectation!]!
+}
+
+type CoverageReactionResponse {
+  stateId: ID!
+  reactionId: ID!
+  reactionName: String!
+  responseCount: Int!
+  transitionIds: [String!]!
+  responseKind: String!
+  expected: Boolean!
+}
+
+type CoverageState {
+  id: ID!
+  name: String!
+  positionId: ID!
+  positionName: String!
+  positionFamilyId: String
+  perspective: String!
+  category: String!
+  terminal: Boolean!
+  editorialStatus: String!
+  lifecycleStatus: String!
+  eligibleIncomingCount: Int!
+  eligibleOutgoingCount: Int!
+  uniqueIncomingSourceCount: Int!
+  uniqueOutgoingDestinationCount: Int!
+  uniqueTechniqueCount: Int!
+  uniqueReactionCount: Int!
+  practitionerInitiatedCount: Int!
+  offensiveOptionCount: Int!
+  defensiveOptionCount: Int!
+  retentionOptionCount: Int!
+  recoveryOptionCount: Int!
+  advancementOptionCount: Int!
+  submissionOptionCount: Int!
+  chainingDestinationCount: Int!
+  unclassifiedTransitionCount: Int!
+  editorialReadinessPercent: Int!
+  missingDocumentationFields: [String!]!
+  mediaReferenceCount: Int!
+  sourceReferenceCount: Int!
+  recoveryRouteStatus: String!
+  recoveryRouteSteps: Int
+  reactionGroups: [CoverageReactionResponse!]!
+}
+
+type CoverageStateDegree {
+  stateId: ID!
+  stateName: String!
+  positionId: ID!
+  positionFamilyId: String
+  perspective: String!
+  incomingTransitionDegree: Int!
+  outgoingTransitionDegree: Int!
+  uniqueIncomingNeighborCount: Int!
+  uniqueOutgoingNeighborCount: Int!
+  uniqueNeighborCount: Int!
+  reachablePositionFamilyCount: Int
+}
+
+type CoverageStatePage {
+  items: [CoverageState!]!
+  totalCount: Int!
+  limit: Int!
+  offset: Int!
+}
+
+type CoverageStrongComponentSample {
+  componentId: String!
+  stateCount: Int!
+  sampleStateIds: [String!]!
+}
+
+type CoverageSummary {
+  analysisSchemaVersion: String!
+  profileId: String!
+  profileName: String!
+  profileVersion: String!
+  datasetMode: String!
+  contentVersion: String!
+  datasetFingerprint: String!
+  workspaceId: ID
+  workspaceRevision: Int
+  baselineFingerprint: String
+  baseIsCurrent: Boolean
+  analysisComplete: Boolean!
+  truncationReasons: [String!]!
+  limits: JSON!
+  positionCount: Int!
+  stateCount: Int!
+  eligibleStateCount: Int!
+  eligibleTransitionCount: Int!
+  positionFamilyCount: Int!
+  positionFamilyPresentCount: Int!
+  positionFamilyMissingCount: Int!
+  findingCount: Int!
+  integrityErrorCount: Int!
+  highPriorityFindingCount: Int!
+  mediumPriorityFindingCount: Int!
+  lowPriorityFindingCount: Int!
+  informationalFindingCount: Int!
+  draftEntityCount: Int!
+  recoverySourceCount: Int!
+  recoveryUnreachableCount: Int
+  weakComponentCount: Int!
+  strongComponentCount: Int!
+  isolatedStateCount: Int!
+  statesWithoutIncomingCount: Int!
+  nonterminalDeadEndCount: Int!
+  statesUnreachableFromEntriesCount: Int!
+}
+
+type CurriculumCoverageProfile {
+  profileId: String!
+  name: String!
+  description: String!
+  schemaVersion: String!
+  version: String!
+  applicableRulesets: [String!]!
+  preferredPositionFamilyIds: [String!]!
+  excludedPositionFamilyIds: [String!]!
+  preferredStateCategories: [String!]!
+  preferredTechniqueCategories: [String!]!
+  movementPreferences: JSON!
+  families: [CoverageProfileFamily!]!
+}
+
 type GraphNeighborhood {
   states: [State!]!
   transitions: [NeighborhoodTransition!]!
@@ -143,6 +469,16 @@ type Prerequisite {
 
 type Query {
   authoringEnabled: Boolean!
+  curriculumCoverageProfiles: [CurriculumCoverageProfile!]!
+  curriculumCoverageSummary(datasetMode: CoverageDatasetMode! = CANONICAL, profileId: String! = "controlled-no-gi", workspaceId: ID = null, expectedRevision: Int = null): CoverageSummary!
+  curriculumPositionCoverage(datasetMode: CoverageDatasetMode! = CANONICAL, profileId: String! = "controlled-no-gi", workspaceId: ID = null, expectedRevision: Int = null): [CoveragePosition!]!
+  curriculumCoverageDashboard(datasetMode: CoverageDatasetMode! = CANONICAL, profileId: String! = "controlled-no-gi", workspaceId: ID = null, expectedRevision: Int = null, query: String! = "", priority: CoverageFindingPriority = null, category: CoverageFindingCategory = null, positionFamilyId: String = null, perspective: String = null, entityType: String = null, editorialStatus: String = null, limit: Int! = 50, offset: Int! = 0): CoverageDashboard!
+  workspaceCoverageFindings(workspaceId: ID!, expectedRevision: Int!, datasetMode: CoverageDatasetMode! = WORKSPACE_CANDIDATE, profileId: String! = "controlled-no-gi", query: String! = "", priority: CoverageFindingPriority = null, category: CoverageFindingCategory = null, positionFamilyId: String = null, perspective: String = null, entityType: String = null, editorialStatus: String = null, limit: Int! = 50, offset: Int! = 0): CoverageFindingPage!
+  workspaceStateCoverage(workspaceId: ID!, expectedRevision: Int!, datasetMode: CoverageDatasetMode! = WORKSPACE_CANDIDATE, profileId: String! = "controlled-no-gi", query: String! = "", positionFamilyId: String = null, perspective: String = null, editorialStatus: String = null, limit: Int! = 50, offset: Int! = 0): CoverageStatePage!
+  workspaceCoverageState(stateId: ID!, datasetMode: CoverageDatasetMode! = CANONICAL, profileId: String! = "controlled-no-gi", workspaceId: ID = null, expectedRevision: Int = null): CoverageState
+  workspaceConnectivityAnalysis(workspaceId: ID!, expectedRevision: Int!, datasetMode: CoverageDatasetMode! = WORKSPACE_CANDIDATE, profileId: String! = "controlled-no-gi"): CoverageConnectivity!
+  workspaceCoverageComparison(workspaceId: ID!, expectedRevision: Int!, profileId: String! = "controlled-no-gi"): CoverageComparison!
+  curriculumCoverageExport(exportFormat: CoverageExportFormat!, datasetMode: CoverageDatasetMode! = CANONICAL, profileId: String! = "controlled-no-gi", workspaceId: ID = null, expectedRevision: Int = null): String!
   authoringWorkspaces(limit: Int! = 50, offset: Int! = 0): [AuthoringWorkspace!]!
   authoringWorkspace(workspaceId: ID!): AuthoringWorkspace!
   authoringEntity(workspaceId: ID!, entityType: AuthoringEntityKind!, entityId: ID!): AuthoringEntity

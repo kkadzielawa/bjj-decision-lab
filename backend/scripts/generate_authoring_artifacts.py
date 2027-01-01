@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.authoring.models import ENTITY_GROUPS, EntityType, KnowledgePackage  # noqa: E402
+from app.authoring.coverage_profile import load_coverage_profile  # noqa: E402
 from app.authoring.validation import (  # noqa: E402
     dataset_fingerprint,
     normalized_dataset,
@@ -34,11 +35,26 @@ def main() -> None:
     examples.mkdir(parents=True, exist_ok=True)
     _write_json(schemas / "canonical-knowledge.schema.json", dataset.model_json_schema())
     _write_json(schemas / "incremental-package.schema.json", KnowledgePackage.model_json_schema())
+    coverage_profile = load_coverage_profile("controlled-no-gi")
+    _write_json(
+        schemas / "curriculum-coverage-profile.schema.json",
+        coverage_profile.__class__.model_json_schema(),
+    )
 
     catalog = {
         "catalog_version": "1.0.0",
         "content_version": dataset.content_version,
         "base_fingerprint": dataset_fingerprint(dataset),
+        "coverage_profiles": [{
+            "profile_id": coverage_profile.profile_id,
+            "version": coverage_profile.version,
+            "schema_version": coverage_profile.schema_version,
+            "applicable_rulesets": list(coverage_profile.applicable_rulesets),
+            "families": [
+                {"id": family.id, "position_ids": list(family.position_ids)}
+                for family in coverage_profile.families
+            ],
+        }],
         "entities": [],
     }
     relationship_fields = {

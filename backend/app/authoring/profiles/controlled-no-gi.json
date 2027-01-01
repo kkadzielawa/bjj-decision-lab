@@ -1,0 +1,136 @@
+{
+  "profile_id": "controlled-no-gi",
+  "name": "Controlled No-Gi Positional Grappling",
+  "description": "A positional development profile emphasizing reliable transitions, defense, recovery and documented decision points. It describes curriculum preferences, not medical judgments or universal grappling rules.",
+  "schema_version": "1.0.0",
+  "version": "1.0.0",
+  "applicable_rulesets": ["NO_GI"],
+  "preferred_position_family_ids": [
+    "closed-guard", "knee-shield", "half-guard", "butterfly", "half-butterfly",
+    "open-guard", "headquarters", "knee-cut-passing", "body-lock-passing",
+    "side-control", "north-south", "mount", "technical-mount", "back-control",
+    "turtle", "front-headlock", "standing-clinch", "leg-entanglement-defense"
+  ],
+  "excluded_position_family_ids": ["inversion-heavy-scrambles"],
+  "preferred_state_categories": [
+    "STABLE_POSITION", "DEFENSIVE_EMERGENCY", "ATTACK_IN_PROGRESS",
+    "SUBMISSION_CONTROL", "RECOVERY_STATE"
+  ],
+  "preferred_technique_categories": [
+    "SWEEP", "ESCAPE", "RECOVERY", "RESET", "RETENTION", "POSITIONAL_ADVANCE",
+    "GUARD_PASS", "BACK_TAKE", "SUBMISSION"
+  ],
+  "technique_roles": {
+    "offensive": ["SWEEP", "SUBMISSION", "TAKEDOWN", "GUARD_PASS", "BACK_TAKE", "POSITIONAL_ADVANCE"],
+    "defensive": ["ESCAPE", "RECOVERY", "RESET", "RETENTION"],
+    "retention": ["RETENTION", "CONTROL"],
+    "recovery": ["ESCAPE", "RECOVERY", "RESET"],
+    "advancement": ["SWEEP", "TAKEDOWN", "GUARD_PASS", "BACK_TAKE", "POSITIONAL_ADVANCE"],
+    "submission": ["SUBMISSION"]
+  },
+  "families": [
+    {
+      "id": "closed-guard", "name": "Closed guard", "position_ids": ["closed-guard"], "priority": 1,
+      "description": "Bottom closed-guard options and transitions.",
+      "expectations": [{"perspective": "BOTTOM", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "reaction": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}, "expected_reaction_ids": []}]
+    },
+    {
+      "id": "knee-shield", "name": "Knee shield", "position_ids": [], "priority": 1,
+      "description": "A named half-guard configuration that is not yet represented by a position identifier.",
+      "expectations": [{"perspective": "BOTTOM", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "half-guard", "name": "Half guard, bottom and top", "position_ids": ["half-guard"], "priority": 1,
+      "description": "Bottom recovery and offense plus top passing and retention contexts.",
+      "expectations": [
+        {"perspective": "BOTTOM", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}},
+        {"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}
+      ]
+    },
+    {
+      "id": "butterfly", "name": "Butterfly guard", "position_ids": [], "priority": 2,
+      "expectations": [{"perspective": "BOTTOM", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "half-butterfly", "name": "Half butterfly", "position_ids": [], "priority": 2,
+      "expectations": [{"perspective": "BOTTOM", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "open-guard", "name": "Open guard retention", "position_ids": ["open-guard"], "priority": 1,
+      "expectations": [{"perspective": "BOTTOM", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "reaction": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "headquarters", "name": "Headquarters passing", "position_ids": [], "priority": 2,
+      "expectations": [{"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "knee-cut-passing", "name": "Knee cut passing", "position_ids": [], "priority": 2,
+      "expectations": [{"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "body-lock-passing", "name": "Body lock passing", "position_ids": [], "priority": 2,
+      "expectations": [{"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "side-control", "name": "Side control", "position_ids": ["side-control"], "priority": 1,
+      "expectations": [
+        {"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}},
+        {"perspective": "BOTTOM", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}
+      ]
+    },
+    {
+      "id": "north-south", "name": "North-south", "position_ids": [], "priority": 3,
+      "expectations": [{"perspective": "TOP", "metrics": {"retention": {"applicable": true, "minimum": 1}, "offensive": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}, "expected_reaction_ids": []}, {"perspective": "BOTTOM", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "mount", "name": "Mount", "position_ids": ["mount"], "priority": 1,
+      "expectations": [
+        {"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}},
+        {"perspective": "BOTTOM", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}
+      ]
+    },
+    {
+      "id": "technical-mount", "name": "Technical mount", "position_ids": [], "priority": 2,
+      "expectations": [{"perspective": "TOP", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}, {"perspective": "BOTTOM", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "back-control", "name": "Back control", "position_ids": ["back-control"], "priority": 1,
+      "expectations": [
+        {"perspective": "ATTACKER", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "reaction": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}},
+        {"perspective": "DEFENDER", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}
+      ]
+    },
+    {
+      "id": "turtle", "name": "Turtle", "position_ids": ["turtle"], "priority": 2,
+      "expectations": [{"perspective": "DEFENDER", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "retention": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}, "expected_reaction_ids": []}]
+    },
+    {
+      "id": "front-headlock", "name": "Front headlock", "position_ids": ["front-headlock"], "priority": 2,
+      "expectations": [{"perspective": "ATTACKER", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}, {"perspective": "DEFENDER", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "standing-clinch", "name": "Standing clinch", "position_ids": ["standing-clinch"], "priority": 2,
+      "expectations": [{"perspective": "NEUTRAL", "metrics": {"offensive": {"applicable": true, "minimum": 1}, "defensive": {"applicable": true, "minimum": 1}, "chaining": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "reaction": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    },
+    {
+      "id": "leg-entanglement-defense", "name": "Basic leg entanglement defense", "position_ids": [], "priority": 1,
+      "expectations": [{"perspective": "DEFENDER", "metrics": {"defensive": {"applicable": true, "minimum": 1}, "recovery": {"applicable": true, "minimum": 1}, "documentation": {"applicable": true, "minimum": 50}}}]
+    }
+  ],
+  "entry_state_ids": ["closed-guard-bottom", "open-guard-bottom", "standing-clinch-neutral"],
+  "goal_state_ids": ["side-control-top", "mount-top", "back-control-attacker", "standing-clinch-neutral"],
+  "recovery_destination_state_ids": ["closed-guard-bottom", "open-guard-bottom", "half-guard-bottom", "side-control-top", "mount-top", "standing-clinch-neutral", "neutral-reset"],
+  "recovery_destination_categories": ["RECOVERY_STATE"],
+  "recovery_source_categories": ["ATTACK_IN_PROGRESS", "SUBMISSION_CONTROL", "DEFENSIVE_EMERGENCY"],
+  "recovery_search_depth": 4,
+  "editorial_required_fields": {
+    "STATE": ["control_objective", "recognition_cues"],
+    "TECHNIQUE": ["description", "execution_cues", "common_mistakes"],
+    "TRANSITION": ["recognition_cues", "execution_notes", "expected_outcome", "failure_considerations"]
+  },
+  "movement_preferences": {
+    "inversion_required": "YES is deprioritized for this profile; UNKNOWN remains unknown and is never inferred as YES.",
+    "scramble_intensity": "High scramble intensity is deprioritized as a profile preference, not a safety or medical judgment.",
+    "unknown_ratings": "Keep unknown movement ratings distinct from false, zero, and assessed values."
+  }
+}
