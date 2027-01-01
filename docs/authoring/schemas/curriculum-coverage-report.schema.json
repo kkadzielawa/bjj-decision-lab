@@ -1,0 +1,793 @@
+{
+  "$defs": {
+    "connectivity": {
+      "additionalProperties": true,
+      "properties": {
+        "analysis_complete": {
+          "type": "boolean"
+        },
+        "can_reach_goal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "degrees": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "entry_state_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "goal_state_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hubs": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "isolated_state_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "isolated_state_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nonterminal_dead_end_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nonterminal_dead_end_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reachable_from_entry_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "states_without_incoming_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "states_without_incoming_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "strong_component_count": {
+          "type": "integer"
+        },
+        "strong_component_samples": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "unable_to_reach_goal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unreachable_from_entry_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "weak_component_count": {
+          "type": "integer"
+        },
+        "weak_component_samples": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "analysis_complete",
+        "can_reach_goal_ids",
+        "degrees",
+        "entry_state_ids",
+        "goal_state_ids",
+        "hubs",
+        "isolated_state_count",
+        "isolated_state_ids",
+        "nonterminal_dead_end_count",
+        "nonterminal_dead_end_ids",
+        "reachable_from_entry_ids",
+        "states_without_incoming_count",
+        "states_without_incoming_ids",
+        "strong_component_count",
+        "strong_component_samples",
+        "unable_to_reach_goal_ids",
+        "unreachable_from_entry_ids",
+        "weak_component_count",
+        "weak_component_samples"
+      ],
+      "type": "object"
+    },
+    "finding": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_entity_count": {
+          "type": "integer"
+        },
+        "affected_entity_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "dataset_fingerprint": {
+          "type": "string"
+        },
+        "editorial_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "expectation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "perspective": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position_family_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "INTEGRITY_ERROR",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFORMATIONAL"
+          ]
+        },
+        "signature": {
+          "type": "string"
+        },
+        "suggested_action": {
+          "type": "string"
+        },
+        "workspace_revision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "signature",
+        "code",
+        "category",
+        "priority",
+        "entity_type",
+        "entity_id",
+        "affected_entity_ids",
+        "affected_entity_count",
+        "explanation",
+        "evidence",
+        "suggested_action",
+        "dataset_fingerprint",
+        "workspace_revision"
+      ],
+      "type": "object"
+    },
+    "metric": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "applicable": {
+          "type": "boolean"
+        },
+        "dimension": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        },
+        "minimum": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "TARGET_MET",
+            "LIMITED",
+            "MISSING",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "label",
+        "status",
+        "applicable",
+        "actual",
+        "minimum",
+        "unit",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "perspective": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage_status": {
+          "type": "string"
+        },
+        "editorial_readiness_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eligible_incoming_count": {
+          "type": "integer"
+        },
+        "eligible_outgoing_count": {
+          "type": "integer"
+        },
+        "expected_reaction_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/metric"
+          },
+          "type": "array"
+        },
+        "missing_expected_reaction_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "perspective": {
+          "type": "string"
+        },
+        "position_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "practitioner_initiated_count": {
+          "type": "integer"
+        },
+        "state_count": {
+          "type": "integer"
+        },
+        "state_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unique_reaction_count": {
+          "type": "integer"
+        },
+        "unique_technique_count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "perspective",
+        "state_count",
+        "eligible_incoming_count",
+        "eligible_outgoing_count",
+        "unique_reaction_count",
+        "unique_technique_count",
+        "practitioner_initiated_count",
+        "editorial_readiness_percent",
+        "coverage_status",
+        "metrics",
+        "expected_reaction_ids",
+        "missing_expected_reaction_ids",
+        "state_ids",
+        "position_id"
+      ],
+      "type": "object"
+    },
+    "position": {
+      "additionalProperties": true,
+      "properties": {
+        "active_position_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "active_state_count": {
+          "type": "integer"
+        },
+        "editorial_readiness_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eligible_transition_count": {
+          "type": "integer"
+        },
+        "family_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "perspectives": {
+          "items": {
+            "$ref": "#/$defs/perspective"
+          },
+          "type": "array"
+        },
+        "position_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preference": {
+          "enum": [
+            "PREFERRED",
+            "DEPRIORITIZED"
+          ]
+        },
+        "present": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "family_id",
+        "name",
+        "priority",
+        "preference",
+        "present",
+        "position_ids",
+        "active_position_ids",
+        "active_state_count",
+        "eligible_transition_count",
+        "editorial_readiness_percent",
+        "perspectives"
+      ],
+      "type": "object"
+    },
+    "reactionGroup": {
+      "properties": {
+        "expected": {
+          "type": "boolean"
+        },
+        "reaction_id": {
+          "type": "string"
+        },
+        "reaction_name": {
+          "type": "string"
+        },
+        "response_count": {
+          "type": "integer"
+        },
+        "response_kind": {
+          "type": "string"
+        },
+        "state_id": {
+          "type": "string"
+        },
+        "transition_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "state_id",
+        "reaction_id",
+        "reaction_name",
+        "response_count",
+        "transition_ids",
+        "response_kind",
+        "expected"
+      ],
+      "type": "object"
+    },
+    "state": {
+      "additionalProperties": true,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "editorial_readiness_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eligible_incoming_count": {
+          "type": "integer"
+        },
+        "eligible_outgoing_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "perspective": {
+          "type": "string"
+        },
+        "position_family_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position_id": {
+          "type": "string"
+        },
+        "position_name": {
+          "type": "string"
+        },
+        "reaction_groups": {
+          "items": {
+            "$ref": "#/$defs/reactionGroup"
+          },
+          "type": "array"
+        },
+        "recovery_route_status": {
+          "type": "string"
+        },
+        "recovery_route_steps": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position_id",
+        "position_name",
+        "perspective",
+        "category",
+        "eligible_incoming_count",
+        "eligible_outgoing_count",
+        "editorial_readiness_percent",
+        "recovery_route_status",
+        "reaction_groups"
+      ],
+      "type": "object"
+    },
+    "summary": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_complete": {
+          "type": "boolean"
+        },
+        "analysis_schema_version": {
+          "type": "string"
+        },
+        "base_is_current": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "baseline_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_version": {
+          "type": "string"
+        },
+        "dataset_fingerprint": {
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "dataset_mode": {
+          "enum": [
+            "CANONICAL",
+            "WORKSPACE_BASELINE",
+            "WORKSPACE_CANDIDATE"
+          ]
+        },
+        "draft_entity_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eligible_state_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eligible_transition_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "high_priority_finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "informational_finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "integrity_error_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "isolated_state_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limits": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "low_priority_finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "medium_priority_finding_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nonterminal_dead_end_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position_family_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position_family_missing_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position_family_present_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "profile_id": {
+          "type": "string"
+        },
+        "profile_name": {
+          "type": "string"
+        },
+        "profile_version": {
+          "type": "string"
+        },
+        "recovery_source_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "recovery_unreachable_count": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "state_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "states_unreachable_from_entries_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "states_without_incoming_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "strong_component_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "truncation_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "weak_component_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workspace_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workspace_revision": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "analysis_schema_version",
+        "profile_id",
+        "profile_name",
+        "profile_version",
+        "dataset_mode",
+        "content_version",
+        "dataset_fingerprint",
+        "workspace_id",
+        "workspace_revision",
+        "baseline_fingerprint",
+        "base_is_current",
+        "analysis_complete",
+        "truncation_reasons",
+        "limits",
+        "position_count",
+        "state_count",
+        "eligible_state_count",
+        "eligible_transition_count",
+        "position_family_count",
+        "position_family_present_count",
+        "position_family_missing_count",
+        "finding_count",
+        "integrity_error_count",
+        "high_priority_finding_count",
+        "medium_priority_finding_count",
+        "low_priority_finding_count",
+        "informational_finding_count",
+        "draft_entity_count",
+        "recovery_source_count",
+        "recovery_unreachable_count",
+        "weak_component_count",
+        "strong_component_count",
+        "isolated_state_count",
+        "states_without_incoming_count",
+        "nonterminal_dead_end_count",
+        "states_unreachable_from_entries_count"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://bjj-decision-lab.local/schemas/curriculum-coverage-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deterministic full-dataset coverage analysis for one canonical or revisioned workspace snapshot.",
+  "properties": {
+    "connectivity": {
+      "$ref": "#/$defs/connectivity"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "type": "array"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/position"
+      },
+      "type": "array"
+    },
+    "profile": {
+      "$ref": "curriculum-coverage-profile.schema.json"
+    },
+    "reactions": {
+      "items": {
+        "$ref": "#/$defs/reactionGroup"
+      },
+      "type": "array"
+    },
+    "states": {
+      "items": {
+        "$ref": "#/$defs/state"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    }
+  },
+  "required": [
+    "summary",
+    "positions",
+    "states",
+    "reactions",
+    "connectivity",
+    "findings",
+    "profile"
+  ],
+  "title": "Curriculum Coverage Report",
+  "type": "object"
+}

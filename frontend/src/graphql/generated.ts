@@ -9,6 +9,45 @@ export type AuthoringStatusQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type AuthoringStatusQuery = { authoringEnabled: boolean };
 
+export type CurriculumCoverageDashboardQueryVariables = Exact<{
+  datasetMode: Types.CoverageDatasetMode;
+  profileId: string;
+  workspaceId?: string | number | null | undefined;
+  expectedRevision?: number | null | undefined;
+  query: string;
+  priority?: Types.CoverageFindingPriority | null | undefined;
+  category?: Types.CoverageFindingCategory | null | undefined;
+  positionFamilyId?: string | null | undefined;
+  perspective?: string | null | undefined;
+  entityType?: string | null | undefined;
+  editorialStatus?: string | null | undefined;
+  limit: number;
+  offset: number;
+}>;
+
+
+export type CurriculumCoverageDashboardQuery = { curriculumCoverageDashboard: { summary: { analysisSchemaVersion: string, profileId: string, profileName: string, profileVersion: string, datasetMode: string, contentVersion: string, datasetFingerprint: string, workspaceId: string | null, workspaceRevision: number | null, baselineFingerprint: string | null, baseIsCurrent: boolean | null, analysisComplete: boolean, truncationReasons: Array<string>, limits: unknown, positionCount: number, stateCount: number, eligibleStateCount: number, eligibleTransitionCount: number, positionFamilyCount: number, positionFamilyPresentCount: number, positionFamilyMissingCount: number, findingCount: number, integrityErrorCount: number, highPriorityFindingCount: number, mediumPriorityFindingCount: number, lowPriorityFindingCount: number, informationalFindingCount: number, draftEntityCount: number, recoverySourceCount: number, recoveryUnreachableCount: number | null, weakComponentCount: number, strongComponentCount: number, isolatedStateCount: number, statesWithoutIncomingCount: number, nonterminalDeadEndCount: number, statesUnreachableFromEntriesCount: number }, positions: Array<{ familyId: string, name: string, priority: number, preference: string, description: string, present: boolean, positionIds: Array<string>, activePositionIds: Array<string>, activeStateCount: number, eligibleTransitionCount: number, uniqueTechniqueCount: number, uniqueReactionCount: number, editorialReadinessPercent: number, perspectives: Array<{ perspective: string, stateCount: number, eligibleIncomingCount: number, eligibleOutgoingCount: number, uniqueReactionCount: number, uniqueTechniqueCount: number, practitionerInitiatedCount: number, editorialReadinessPercent: number, coverageStatus: string, expectedReactionIds: Array<string>, missingExpectedReactionIds: Array<string>, stateIds: Array<string>, positionId: string | null, metrics: Array<{ dimension: string, label: string, status: string, applicable: boolean, actual: number, minimum: number, unit: string, evidence: Array<string> }> }> }>, connectivity: { analysisComplete: boolean, weakComponentCount: number, strongComponentCount: number, isolatedStateCount: number, statesWithoutIncomingCount: number, nonterminalDeadEndCount: number, isolatedStateIds: Array<string>, isolatedStateIdsTruncated: boolean, statesWithoutIncomingIds: Array<string>, statesWithoutIncomingIdsTruncated: boolean, nonterminalDeadEndIds: Array<string>, nonterminalDeadEndIdsTruncated: boolean, entryStateIds: Array<string>, missingEntryStateIds: Array<string>, goalStateIds: Array<string>, missingGoalStateIds: Array<string>, reachableFromEntryIds: Array<string>, unreachableFromEntryIds: Array<string>, canReachGoalIds: Array<string>, unableToReachGoalIds: Array<string>, weakComponentSamples: Array<{ componentId: string, stateCount: number, transitionCount: number, positionFamilyIds: Array<string>, sampleStateIds: Array<string> }>, strongComponentSamples: Array<{ componentId: string, stateCount: number, sampleStateIds: Array<string> }>, hubs: Array<{ stateId: string, stateName: string, positionId: string, positionFamilyId: string | null, perspective: string, incomingTransitionDegree: number, outgoingTransitionDegree: number, uniqueIncomingNeighborCount: number, uniqueOutgoingNeighborCount: number, uniqueNeighborCount: number, reachablePositionFamilyCount: number | null }> }, findings: { totalCount: number, limit: number, offset: number, items: Array<{ id: string, signature: string, code: string, category: string, priority: string, entityType: string, entityId: string | null, affectedEntityIds: Array<string>, affectedEntityCount: number, positionFamilyId: string | null, perspective: string | null, explanation: string, evidence: Array<string>, expectation: string | null, suggestedAction: string, editorialStatus: string | null, datasetFingerprint: string, workspaceRevision: number | null }> }, profile: { profileId: string, name: string, description: string, version: string } } };
+
+export type WorkspaceCoverageComparisonQueryVariables = Exact<{
+  workspaceId: string | number;
+  expectedRevision: number;
+  profileId: string;
+}>;
+
+
+export type WorkspaceCoverageComparisonQuery = { workspaceCoverageComparison: { profileId: string, profileVersion: string, workspaceId: string, workspaceRevision: number, baseContentVersion: string, baseFingerprint: string, candidateFingerprint: string, baseIsCurrent: boolean, eligibleTransitionDelta: number, stateCountDelta: number, positionFamilyPresentDelta: number, weakComponentDelta: number, strongComponentDelta: number, recoveryUnreachableDelta: number, baselineSummary: { findingCount: number, highPriorityFindingCount: number, mediumPriorityFindingCount: number, lowPriorityFindingCount: number }, candidateSummary: { findingCount: number, highPriorityFindingCount: number, mediumPriorityFindingCount: number, lowPriorityFindingCount: number }, positionDeltas: Array<{ familyId: string, name: string, baselinePresent: boolean, candidatePresent: boolean, baselineStateCount: number, candidateStateCount: number, stateCountDelta: number, baselineTransitionCount: number, candidateTransitionCount: number, transitionCountDelta: number, baselineEditorialReadinessPercent: number, candidateEditorialReadinessPercent: number }>, resolvedFindings: Array<{ id: string, code: string, priority: string, entityType: string, entityId: string | null, explanation: string }>, introducedFindings: Array<{ id: string, code: string, priority: string, entityType: string, entityId: string | null, explanation: string }>, remainingFindings: Array<{ id: string, code: string, priority: string, entityType: string, entityId: string | null, explanation: string }> } };
+
+export type CurriculumCoverageExportQueryVariables = Exact<{
+  exportFormat: Types.CoverageExportFormat;
+  datasetMode: Types.CoverageDatasetMode;
+  profileId: string;
+  workspaceId?: string | number | null | undefined;
+  expectedRevision?: number | null | undefined;
+}>;
+
+
+export type CurriculumCoverageExportQuery = { curriculumCoverageExport: string };
+
 export type AuthoringWorkspacesQueryVariables = Exact<{
   limit: number;
   offset: number;

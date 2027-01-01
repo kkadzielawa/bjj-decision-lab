@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "MetricExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "applicable": {
+          "title": "Applicable",
+          "type": "boolean"
+        },
+        "minimum": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Minimum",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "applicable"
+      ],
+      "title": "MetricExpectation",
+      "type": "object"
+    },
+    "PerspectiveExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_reaction_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Reaction Ids",
+          "type": "array"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricExpectation"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "perspective": {
+          "enum": [
+            "TOP",
+            "BOTTOM",
+            "ATTACKER",
+            "DEFENDER",
+            "NEUTRAL"
+          ],
+          "title": "Perspective",
+          "type": "string"
+        }
+      },
+      "required": [
+        "perspective",
+        "metrics"
+      ],
+      "title": "PerspectiveExpectation",
+      "type": "object"
+    },
+    "PositionFamilyProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "expectations": {
+          "items": {
+            "$ref": "#/$defs/PerspectiveExpectation"
+          },
+          "title": "Expectations",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "position_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Position Ids",
+          "type": "array"
+        },
+        "preference": {
+          "default": "PREFERRED",
+          "enum": [
+            "PREFERRED",
+            "DEPRIORITIZED"
+          ],
+          "title": "Preference",
+          "type": "string"
+        },
+        "priority": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "priority",
+        "expectations"
+      ],
+      "title": "PositionFamilyProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "applicable_rulesets": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Applicable Rulesets",
+      "type": "array"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "editorial_required_fields": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Editorial Required Fields",
+      "type": "object"
+    },
+    "entry_state_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Entry State Ids",
+      "type": "array"
+    },
+    "excluded_position_family_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Position Family Ids",
+      "type": "array"
+    },
+    "families": {
+      "items": {
+        "$ref": "#/$defs/PositionFamilyProfile"
+      },
+      "title": "Families",
+      "type": "array"
+    },
+    "goal_state_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Goal State Ids",
+      "type": "array"
+    },
+    "movement_preferences": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Movement Preferences",
+      "type": "object"
+    },
+    "name": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "preferred_position_family_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred Position Family Ids",
+      "type": "array"
+    },
+    "preferred_state_categories": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred State Categories",
+      "type": "array"
+    },
+    "preferred_technique_categories": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred Technique Categories",
+      "type": "array"
+    },
+    "profile_id": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "recovery_destination_categories": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Recovery Destination Categories",
+      "type": "array"
+    },
+    "recovery_destination_state_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Recovery Destination State Ids",
+      "type": "array"
+    },
+    "recovery_search_depth": {
+      "default": 4,
+      "maximum": 8,
+      "minimum": 1,
+      "title": "Recovery Search Depth",
+      "type": "integer"
+    },
+    "recovery_source_categories": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Recovery Source Categories",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "technique_roles": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Technique Roles",
+      "type": "object"
+    },
+    "version": {
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile_id",
+    "name",
+    "description",
+    "schema_version",
+    "version",
+    "applicable_rulesets",
+    "preferred_position_family_ids",
+    "technique_roles",
+    "families",
+    "editorial_required_fields",
+    "movement_preferences"
+  ],
+  "title": "CurriculumCoverageProfile",
+  "type": "object"
+}

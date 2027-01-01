@@ -54,6 +54,7 @@ import {
 } from './operations'
 import { getAuthoringToken, setAuthoringToken, subscribeToAuthoringToken } from './session'
 import { DraftGraphExplorer } from './DraftGraphExplorer'
+import { CoverageDashboard } from './CoverageDashboard'
 import {
   categories,
   entityKinds,
@@ -81,6 +82,7 @@ export function sectionPath(kind: EntityKindName): string {
 const sections: { id: string; label: string; kind?: EntityKindName }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'draft-graph', label: 'Draft Graph' },
+  { id: 'coverage', label: 'Coverage' },
   { id: 'positions', label: 'Positions', kind: 'POSITION' },
   { id: 'states', label: 'States', kind: 'STATE' },
   { id: 'reactions', label: 'Reactions', kind: 'REACTION' },
@@ -283,6 +285,7 @@ export function AuthoringStudio() {
           {!workspaceId ? <WorkspaceHome rows={workspaceList.data?.authoringWorkspaces ?? []} busy={workspaceList.loading} onOpen={(id) => setWorkspaceId(id)} onCreated={(id) => { setWorkspaceId(id); void workspaceList.refetch() }} /> : workspaceQuery.loading && !workspace ? <div className="loading" role="status">Loading workspace…</div> : workspaceQuery.error ? <div className="error-banner" role="alert">Could not open this workspace: {errorMessage(workspaceQuery.error)}</div> : workspace ? <>
             {selectedSection.id === 'overview' && <Overview key={workspace.id} workspace={workspace} refresh={async () => { await Promise.all([workspaceQuery.refetch(), workspaceList.refetch()]) }} />}
             {selectedSection.id === 'draft-graph' && <DraftGraphExplorer key={workspace.id} workspace={workspace} refresh={async () => { await Promise.all([workspaceQuery.refetch(), workspaceList.refetch()]) }} />}
+            {selectedSection.id === 'coverage' && <CoverageDashboard key={workspace.id} workspace={workspace} />}
             {selectedSection.kind && <EntitySection key={`${workspace.id}-${selectedSection.kind}`} workspace={workspace} kind={selectedSection.kind} refresh={async () => { await Promise.all([workspaceQuery.refetch(), workspaceList.refetch()]) }} />}
             {selectedSection.id === 'validation' && <ValidationPage workspace={workspace} />}
             {selectedSection.id === 'change-set' && <ChangeSetPage workspace={workspace} />}

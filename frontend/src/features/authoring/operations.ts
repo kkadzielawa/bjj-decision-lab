@@ -6,6 +6,95 @@ export const AUTHORING_STATUS = gql`
   }
 `
 
+export const COVERAGE_DASHBOARD = gql`
+  query CurriculumCoverageDashboard(
+    $datasetMode: CoverageDatasetMode!, $profileId: String!, $workspaceId: ID,
+    $expectedRevision: Int, $query: String!, $priority: CoverageFindingPriority,
+    $category: CoverageFindingCategory, $positionFamilyId: String,
+    $perspective: String, $entityType: String, $editorialStatus: String,
+    $limit: Int!, $offset: Int!
+  ) {
+    curriculumCoverageDashboard(
+      datasetMode: $datasetMode, profileId: $profileId, workspaceId: $workspaceId,
+      expectedRevision: $expectedRevision, query: $query, priority: $priority,
+      category: $category, positionFamilyId: $positionFamilyId,
+      perspective: $perspective, entityType: $entityType,
+      editorialStatus: $editorialStatus, limit: $limit, offset: $offset
+    ) {
+      summary {
+        analysisSchemaVersion profileId profileName profileVersion datasetMode contentVersion
+        datasetFingerprint workspaceId workspaceRevision baselineFingerprint baseIsCurrent
+        analysisComplete truncationReasons limits positionCount stateCount eligibleStateCount
+        eligibleTransitionCount positionFamilyCount positionFamilyPresentCount positionFamilyMissingCount
+        findingCount integrityErrorCount highPriorityFindingCount mediumPriorityFindingCount
+        lowPriorityFindingCount informationalFindingCount draftEntityCount recoverySourceCount
+        recoveryUnreachableCount weakComponentCount strongComponentCount isolatedStateCount
+        statesWithoutIncomingCount nonterminalDeadEndCount statesUnreachableFromEntriesCount
+      }
+      positions {
+        familyId name priority preference description present positionIds activePositionIds
+        activeStateCount eligibleTransitionCount uniqueTechniqueCount uniqueReactionCount
+        editorialReadinessPercent perspectives {
+          perspective stateCount eligibleIncomingCount eligibleOutgoingCount uniqueReactionCount
+          uniqueTechniqueCount practitionerInitiatedCount editorialReadinessPercent coverageStatus
+          expectedReactionIds missingExpectedReactionIds stateIds positionId
+          metrics { dimension label status applicable actual minimum unit evidence }
+        }
+      }
+      connectivity {
+        analysisComplete weakComponentCount strongComponentCount isolatedStateCount statesWithoutIncomingCount nonterminalDeadEndCount
+        weakComponentSamples { componentId stateCount transitionCount positionFamilyIds sampleStateIds }
+        strongComponentSamples { componentId stateCount sampleStateIds }
+        isolatedStateIds isolatedStateIdsTruncated statesWithoutIncomingIds statesWithoutIncomingIdsTruncated
+        nonterminalDeadEndIds nonterminalDeadEndIdsTruncated entryStateIds missingEntryStateIds
+        goalStateIds missingGoalStateIds reachableFromEntryIds unreachableFromEntryIds
+        canReachGoalIds unableToReachGoalIds
+        hubs { stateId stateName positionId positionFamilyId perspective incomingTransitionDegree outgoingTransitionDegree uniqueIncomingNeighborCount uniqueOutgoingNeighborCount uniqueNeighborCount reachablePositionFamilyCount }
+      }
+      findings {
+        totalCount limit offset items {
+          id signature code category priority entityType entityId affectedEntityIds affectedEntityCount
+          positionFamilyId perspective explanation evidence expectation suggestedAction editorialStatus
+          datasetFingerprint workspaceRevision
+        }
+      }
+      profile { profileId name description version }
+    }
+  }
+`
+
+export const COVERAGE_COMPARISON = gql`
+  query WorkspaceCoverageComparison($workspaceId: ID!, $expectedRevision: Int!, $profileId: String!) {
+    workspaceCoverageComparison(workspaceId: $workspaceId, expectedRevision: $expectedRevision, profileId: $profileId) {
+      profileId profileVersion workspaceId workspaceRevision baseContentVersion baseFingerprint candidateFingerprint
+      baseIsCurrent eligibleTransitionDelta stateCountDelta positionFamilyPresentDelta weakComponentDelta
+      strongComponentDelta recoveryUnreachableDelta
+      baselineSummary { findingCount highPriorityFindingCount mediumPriorityFindingCount lowPriorityFindingCount }
+      candidateSummary { findingCount highPriorityFindingCount mediumPriorityFindingCount lowPriorityFindingCount }
+      positionDeltas {
+        familyId name baselinePresent candidatePresent baselineStateCount candidateStateCount stateCountDelta
+        baselineTransitionCount candidateTransitionCount transitionCountDelta
+        baselineEditorialReadinessPercent candidateEditorialReadinessPercent
+      }
+      resolvedFindings { id code priority entityType entityId explanation }
+      introducedFindings { id code priority entityType entityId explanation }
+      remainingFindings { id code priority entityType entityId explanation }
+    }
+  }
+`
+
+export const COVERAGE_EXPORT = gql`
+  query CurriculumCoverageExport(
+    $exportFormat: CoverageExportFormat!, $datasetMode: CoverageDatasetMode!,
+    $profileId: String!, $workspaceId: ID, $expectedRevision: Int
+  ) {
+    curriculumCoverageExport(
+      exportFormat: $exportFormat, datasetMode: $datasetMode, profileId: $profileId,
+      workspaceId: $workspaceId, expectedRevision: $expectedRevision
+    )
+  }
+`
+
 export const WORKSPACES = gql`
   query AuthoringWorkspaces($limit: Int!, $offset: Int!) {
     authoringWorkspaces(limit: $limit, offset: $offset) {

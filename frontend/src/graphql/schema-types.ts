@@ -91,6 +91,351 @@ export type AuthoringWorkspace = {
   revision: Scalars['Int']['output'];
 };
 
+export type CoverageComparison = {
+  __typename?: 'CoverageComparison';
+  baseContentVersion: Scalars['String']['output'];
+  baseFingerprint: Scalars['String']['output'];
+  baseIsCurrent: Scalars['Boolean']['output'];
+  baselineSummary: CoverageSummary;
+  candidateFingerprint: Scalars['String']['output'];
+  candidateSummary: CoverageSummary;
+  eligibleTransitionDelta: Scalars['Int']['output'];
+  introducedFindings: Array<CoverageFinding>;
+  positionDeltas: Array<CoveragePositionDelta>;
+  positionFamilyPresentDelta: Scalars['Int']['output'];
+  profileId: Scalars['String']['output'];
+  profileVersion: Scalars['String']['output'];
+  recoveryUnreachableDelta: Scalars['Int']['output'];
+  remainingFindings: Array<CoverageFinding>;
+  resolvedFindings: Array<CoverageFinding>;
+  stateCountDelta: Scalars['Int']['output'];
+  strongComponentDelta: Scalars['Int']['output'];
+  weakComponentDelta: Scalars['Int']['output'];
+  workspaceId: Scalars['ID']['output'];
+  workspaceRevision: Scalars['Int']['output'];
+};
+
+export type CoverageComponentSample = {
+  __typename?: 'CoverageComponentSample';
+  componentId: Scalars['String']['output'];
+  positionFamilyIds: Array<Scalars['String']['output']>;
+  sampleStateIds: Array<Scalars['String']['output']>;
+  stateCount: Scalars['Int']['output'];
+  transitionCount: Scalars['Int']['output'];
+};
+
+export type CoverageConnectivity = {
+  __typename?: 'CoverageConnectivity';
+  analysisComplete: Scalars['Boolean']['output'];
+  canReachGoalIds: Array<Scalars['String']['output']>;
+  degrees: Array<CoverageStateDegree>;
+  entryStateIds: Array<Scalars['String']['output']>;
+  goalStateIds: Array<Scalars['String']['output']>;
+  hubs: Array<CoverageStateDegree>;
+  isolatedStateCount: Scalars['Int']['output'];
+  isolatedStateIds: Array<Scalars['String']['output']>;
+  isolatedStateIdsTruncated: Scalars['Boolean']['output'];
+  missingEntryStateIds: Array<Scalars['String']['output']>;
+  missingGoalStateIds: Array<Scalars['String']['output']>;
+  nonterminalDeadEndCount: Scalars['Int']['output'];
+  nonterminalDeadEndIds: Array<Scalars['String']['output']>;
+  nonterminalDeadEndIdsTruncated: Scalars['Boolean']['output'];
+  reachableFromEntryIds: Array<Scalars['String']['output']>;
+  statesWithoutIncomingCount: Scalars['Int']['output'];
+  statesWithoutIncomingIds: Array<Scalars['String']['output']>;
+  statesWithoutIncomingIdsTruncated: Scalars['Boolean']['output'];
+  strongComponentCount: Scalars['Int']['output'];
+  strongComponentSamples: Array<CoverageStrongComponentSample>;
+  unableToReachGoalIds: Array<Scalars['String']['output']>;
+  unreachableFromEntryIds: Array<Scalars['String']['output']>;
+  weakComponentCount: Scalars['Int']['output'];
+  weakComponentSamples: Array<CoverageComponentSample>;
+};
+
+export type CoverageDashboard = {
+  __typename?: 'CoverageDashboard';
+  connectivity: CoverageConnectivity;
+  findings: CoverageFindingPage;
+  positions: Array<CoveragePosition>;
+  profile: CurriculumCoverageProfile;
+  summary: CoverageSummary;
+};
+
+export enum CoverageDatasetMode {
+  Canonical = 'CANONICAL',
+  WorkspaceBaseline = 'WORKSPACE_BASELINE',
+  WorkspaceCandidate = 'WORKSPACE_CANDIDATE'
+}
+
+export type CoverageDimensionMetric = {
+  __typename?: 'CoverageDimensionMetric';
+  actual: Scalars['Int']['output'];
+  applicable: Scalars['Boolean']['output'];
+  dimension: Scalars['String']['output'];
+  evidence: Array<Scalars['String']['output']>;
+  label: Scalars['String']['output'];
+  minimum: Scalars['Int']['output'];
+  status: Scalars['String']['output'];
+  unit: Scalars['String']['output'];
+};
+
+export enum CoverageExportFormat {
+  Json = 'JSON',
+  Markdown = 'MARKDOWN'
+}
+
+export type CoverageFinding = {
+  __typename?: 'CoverageFinding';
+  affectedEntityCount: Scalars['Int']['output'];
+  affectedEntityIds: Array<Scalars['String']['output']>;
+  category: Scalars['String']['output'];
+  code: Scalars['String']['output'];
+  datasetFingerprint: Scalars['String']['output'];
+  editorialStatus?: Maybe<Scalars['String']['output']>;
+  entityId?: Maybe<Scalars['ID']['output']>;
+  entityType: Scalars['String']['output'];
+  evidence: Array<Scalars['String']['output']>;
+  expectation?: Maybe<Scalars['String']['output']>;
+  explanation: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  perspective?: Maybe<Scalars['String']['output']>;
+  positionFamilyId?: Maybe<Scalars['String']['output']>;
+  priority: Scalars['String']['output'];
+  signature: Scalars['String']['output'];
+  suggestedAction: Scalars['String']['output'];
+  workspaceRevision?: Maybe<Scalars['Int']['output']>;
+};
+
+export enum CoverageFindingCategory {
+  Connectivity = 'CONNECTIVITY',
+  Coverage = 'COVERAGE',
+  Editorial = 'EDITORIAL',
+  Integrity = 'INTEGRITY',
+  Reaction = 'REACTION',
+  Recovery = 'RECOVERY',
+  Reuse = 'REUSE',
+  Structure = 'STRUCTURE'
+}
+
+export type CoverageFindingPage = {
+  __typename?: 'CoverageFindingPage';
+  items: Array<CoverageFinding>;
+  limit: Scalars['Int']['output'];
+  offset: Scalars['Int']['output'];
+  totalCount: Scalars['Int']['output'];
+};
+
+export enum CoverageFindingPriority {
+  High = 'HIGH',
+  Informational = 'INFORMATIONAL',
+  IntegrityError = 'INTEGRITY_ERROR',
+  Low = 'LOW',
+  Medium = 'MEDIUM'
+}
+
+export type CoveragePosition = {
+  __typename?: 'CoveragePosition';
+  activePositionIds: Array<Scalars['String']['output']>;
+  activeStateCount: Scalars['Int']['output'];
+  description: Scalars['String']['output'];
+  editorialReadinessPercent: Scalars['Int']['output'];
+  eligibleTransitionCount: Scalars['Int']['output'];
+  familyId: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  perspectives: Array<CoveragePositionPerspective>;
+  positionIds: Array<Scalars['String']['output']>;
+  preference: Scalars['String']['output'];
+  present: Scalars['Boolean']['output'];
+  priority: Scalars['Int']['output'];
+  uniqueReactionCount: Scalars['Int']['output'];
+  uniqueTechniqueCount: Scalars['Int']['output'];
+};
+
+export type CoveragePositionDelta = {
+  __typename?: 'CoveragePositionDelta';
+  baselineEditorialReadinessPercent: Scalars['Int']['output'];
+  baselinePresent: Scalars['Boolean']['output'];
+  baselineStateCount: Scalars['Int']['output'];
+  baselineTransitionCount: Scalars['Int']['output'];
+  candidateEditorialReadinessPercent: Scalars['Int']['output'];
+  candidatePresent: Scalars['Boolean']['output'];
+  candidateStateCount: Scalars['Int']['output'];
+  candidateTransitionCount: Scalars['Int']['output'];
+  familyId: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  stateCountDelta: Scalars['Int']['output'];
+  transitionCountDelta: Scalars['Int']['output'];
+};
+
+export type CoveragePositionPerspective = {
+  __typename?: 'CoveragePositionPerspective';
+  coverageStatus: Scalars['String']['output'];
+  editorialReadinessPercent: Scalars['Int']['output'];
+  eligibleIncomingCount: Scalars['Int']['output'];
+  eligibleOutgoingCount: Scalars['Int']['output'];
+  expectedReactionIds: Array<Scalars['String']['output']>;
+  metrics: Array<CoverageDimensionMetric>;
+  missingExpectedReactionIds: Array<Scalars['String']['output']>;
+  perspective: Scalars['String']['output'];
+  positionId?: Maybe<Scalars['ID']['output']>;
+  practitionerInitiatedCount: Scalars['Int']['output'];
+  stateCount: Scalars['Int']['output'];
+  stateIds: Array<Scalars['String']['output']>;
+  uniqueReactionCount: Scalars['Int']['output'];
+  uniqueTechniqueCount: Scalars['Int']['output'];
+};
+
+export type CoverageProfileExpectation = {
+  __typename?: 'CoverageProfileExpectation';
+  expectedReactionIds: Array<Scalars['String']['output']>;
+  metrics: Scalars['JSON']['output'];
+  perspective: Scalars['String']['output'];
+};
+
+export type CoverageProfileFamily = {
+  __typename?: 'CoverageProfileFamily';
+  description: Scalars['String']['output'];
+  expectations: Array<CoverageProfileExpectation>;
+  id: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  positionIds: Array<Scalars['String']['output']>;
+  preference: Scalars['String']['output'];
+  priority: Scalars['Int']['output'];
+};
+
+export type CoverageReactionResponse = {
+  __typename?: 'CoverageReactionResponse';
+  expected: Scalars['Boolean']['output'];
+  reactionId: Scalars['ID']['output'];
+  reactionName: Scalars['String']['output'];
+  responseCount: Scalars['Int']['output'];
+  responseKind: Scalars['String']['output'];
+  stateId: Scalars['ID']['output'];
+  transitionIds: Array<Scalars['String']['output']>;
+};
+
+export type CoverageState = {
+  __typename?: 'CoverageState';
+  advancementOptionCount: Scalars['Int']['output'];
+  category: Scalars['String']['output'];
+  chainingDestinationCount: Scalars['Int']['output'];
+  defensiveOptionCount: Scalars['Int']['output'];
+  editorialReadinessPercent: Scalars['Int']['output'];
+  editorialStatus: Scalars['String']['output'];
+  eligibleIncomingCount: Scalars['Int']['output'];
+  eligibleOutgoingCount: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  lifecycleStatus: Scalars['String']['output'];
+  mediaReferenceCount: Scalars['Int']['output'];
+  missingDocumentationFields: Array<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  offensiveOptionCount: Scalars['Int']['output'];
+  perspective: Scalars['String']['output'];
+  positionFamilyId?: Maybe<Scalars['String']['output']>;
+  positionId: Scalars['ID']['output'];
+  positionName: Scalars['String']['output'];
+  practitionerInitiatedCount: Scalars['Int']['output'];
+  reactionGroups: Array<CoverageReactionResponse>;
+  recoveryOptionCount: Scalars['Int']['output'];
+  recoveryRouteStatus: Scalars['String']['output'];
+  recoveryRouteSteps?: Maybe<Scalars['Int']['output']>;
+  retentionOptionCount: Scalars['Int']['output'];
+  sourceReferenceCount: Scalars['Int']['output'];
+  submissionOptionCount: Scalars['Int']['output'];
+  terminal: Scalars['Boolean']['output'];
+  unclassifiedTransitionCount: Scalars['Int']['output'];
+  uniqueIncomingSourceCount: Scalars['Int']['output'];
+  uniqueOutgoingDestinationCount: Scalars['Int']['output'];
+  uniqueReactionCount: Scalars['Int']['output'];
+  uniqueTechniqueCount: Scalars['Int']['output'];
+};
+
+export type CoverageStateDegree = {
+  __typename?: 'CoverageStateDegree';
+  incomingTransitionDegree: Scalars['Int']['output'];
+  outgoingTransitionDegree: Scalars['Int']['output'];
+  perspective: Scalars['String']['output'];
+  positionFamilyId?: Maybe<Scalars['String']['output']>;
+  positionId: Scalars['ID']['output'];
+  reachablePositionFamilyCount?: Maybe<Scalars['Int']['output']>;
+  stateId: Scalars['ID']['output'];
+  stateName: Scalars['String']['output'];
+  uniqueIncomingNeighborCount: Scalars['Int']['output'];
+  uniqueNeighborCount: Scalars['Int']['output'];
+  uniqueOutgoingNeighborCount: Scalars['Int']['output'];
+};
+
+export type CoverageStatePage = {
+  __typename?: 'CoverageStatePage';
+  items: Array<CoverageState>;
+  limit: Scalars['Int']['output'];
+  offset: Scalars['Int']['output'];
+  totalCount: Scalars['Int']['output'];
+};
+
+export type CoverageStrongComponentSample = {
+  __typename?: 'CoverageStrongComponentSample';
+  componentId: Scalars['String']['output'];
+  sampleStateIds: Array<Scalars['String']['output']>;
+  stateCount: Scalars['Int']['output'];
+};
+
+export type CoverageSummary = {
+  __typename?: 'CoverageSummary';
+  analysisComplete: Scalars['Boolean']['output'];
+  analysisSchemaVersion: Scalars['String']['output'];
+  baseIsCurrent?: Maybe<Scalars['Boolean']['output']>;
+  baselineFingerprint?: Maybe<Scalars['String']['output']>;
+  contentVersion: Scalars['String']['output'];
+  datasetFingerprint: Scalars['String']['output'];
+  datasetMode: Scalars['String']['output'];
+  draftEntityCount: Scalars['Int']['output'];
+  eligibleStateCount: Scalars['Int']['output'];
+  eligibleTransitionCount: Scalars['Int']['output'];
+  findingCount: Scalars['Int']['output'];
+  highPriorityFindingCount: Scalars['Int']['output'];
+  informationalFindingCount: Scalars['Int']['output'];
+  integrityErrorCount: Scalars['Int']['output'];
+  isolatedStateCount: Scalars['Int']['output'];
+  limits: Scalars['JSON']['output'];
+  lowPriorityFindingCount: Scalars['Int']['output'];
+  mediumPriorityFindingCount: Scalars['Int']['output'];
+  nonterminalDeadEndCount: Scalars['Int']['output'];
+  positionCount: Scalars['Int']['output'];
+  positionFamilyCount: Scalars['Int']['output'];
+  positionFamilyMissingCount: Scalars['Int']['output'];
+  positionFamilyPresentCount: Scalars['Int']['output'];
+  profileId: Scalars['String']['output'];
+  profileName: Scalars['String']['output'];
+  profileVersion: Scalars['String']['output'];
+  recoverySourceCount: Scalars['Int']['output'];
+  recoveryUnreachableCount?: Maybe<Scalars['Int']['output']>;
+  stateCount: Scalars['Int']['output'];
+  statesUnreachableFromEntriesCount: Scalars['Int']['output'];
+  statesWithoutIncomingCount: Scalars['Int']['output'];
+  strongComponentCount: Scalars['Int']['output'];
+  truncationReasons: Array<Scalars['String']['output']>;
+  weakComponentCount: Scalars['Int']['output'];
+  workspaceId?: Maybe<Scalars['ID']['output']>;
+  workspaceRevision?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CurriculumCoverageProfile = {
+  __typename?: 'CurriculumCoverageProfile';
+  applicableRulesets: Array<Scalars['String']['output']>;
+  description: Scalars['String']['output'];
+  excludedPositionFamilyIds: Array<Scalars['String']['output']>;
+  families: Array<CoverageProfileFamily>;
+  movementPreferences: Scalars['JSON']['output'];
+  name: Scalars['String']['output'];
+  preferredPositionFamilyIds: Array<Scalars['String']['output']>;
+  preferredStateCategories: Array<Scalars['String']['output']>;
+  preferredTechniqueCategories: Array<Scalars['String']['output']>;
+  profileId: Scalars['String']['output'];
+  schemaVersion: Scalars['String']['output'];
+  version: Scalars['String']['output'];
+};
+
 export type GraphNeighborhood = {
   __typename?: 'GraphNeighborhood';
   states: Array<State>;
@@ -240,6 +585,11 @@ export type Query = {
   authoringEntityPage: AuthoringEntityPage;
   authoringWorkspace: AuthoringWorkspace;
   authoringWorkspaces: Array<AuthoringWorkspace>;
+  curriculumCoverageDashboard: CoverageDashboard;
+  curriculumCoverageExport: Scalars['String']['output'];
+  curriculumCoverageProfiles: Array<CurriculumCoverageProfile>;
+  curriculumCoverageSummary: CoverageSummary;
+  curriculumPositionCoverage: Array<CoveragePosition>;
   exportAuthoringCandidate: Scalars['String']['output'];
   findPaths: PathResult;
   graphNeighborhood: GraphNeighborhood;
@@ -260,7 +610,12 @@ export type Query = {
   techniques: Array<Technique>;
   transition?: Maybe<Transition>;
   validateAuthoringWorkspace: AuthoringValidation;
+  workspaceConnectivityAnalysis: CoverageConnectivity;
+  workspaceCoverageComparison: CoverageComparison;
+  workspaceCoverageFindings: CoverageFindingPage;
+  workspaceCoverageState?: Maybe<CoverageState>;
   workspaceGraphNeighborhood: WorkspaceGraphProjection;
+  workspaceStateCoverage: CoverageStatePage;
 };
 
 
@@ -296,6 +651,48 @@ export type QueryAuthoringWorkspaceArgs = {
 export type QueryAuthoringWorkspacesArgs = {
   limit?: Scalars['Int']['input'];
   offset?: Scalars['Int']['input'];
+};
+
+
+export type QueryCurriculumCoverageDashboardArgs = {
+  category?: InputMaybe<CoverageFindingCategory>;
+  datasetMode?: CoverageDatasetMode;
+  editorialStatus?: InputMaybe<Scalars['String']['input']>;
+  entityType?: InputMaybe<Scalars['String']['input']>;
+  expectedRevision?: InputMaybe<Scalars['Int']['input']>;
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
+  perspective?: InputMaybe<Scalars['String']['input']>;
+  positionFamilyId?: InputMaybe<Scalars['String']['input']>;
+  priority?: InputMaybe<CoverageFindingPriority>;
+  profileId?: Scalars['String']['input'];
+  query?: Scalars['String']['input'];
+  workspaceId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryCurriculumCoverageExportArgs = {
+  datasetMode?: CoverageDatasetMode;
+  expectedRevision?: InputMaybe<Scalars['Int']['input']>;
+  exportFormat: CoverageExportFormat;
+  profileId?: Scalars['String']['input'];
+  workspaceId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryCurriculumCoverageSummaryArgs = {
+  datasetMode?: CoverageDatasetMode;
+  expectedRevision?: InputMaybe<Scalars['Int']['input']>;
+  profileId?: Scalars['String']['input'];
+  workspaceId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryCurriculumPositionCoverageArgs = {
+  datasetMode?: CoverageDatasetMode;
+  expectedRevision?: InputMaybe<Scalars['Int']['input']>;
+  profileId?: Scalars['String']['input'];
+  workspaceId?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -403,6 +800,47 @@ export type QueryValidateAuthoringWorkspaceArgs = {
 };
 
 
+export type QueryWorkspaceConnectivityAnalysisArgs = {
+  datasetMode?: CoverageDatasetMode;
+  expectedRevision: Scalars['Int']['input'];
+  profileId?: Scalars['String']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkspaceCoverageComparisonArgs = {
+  expectedRevision: Scalars['Int']['input'];
+  profileId?: Scalars['String']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkspaceCoverageFindingsArgs = {
+  category?: InputMaybe<CoverageFindingCategory>;
+  datasetMode?: CoverageDatasetMode;
+  editorialStatus?: InputMaybe<Scalars['String']['input']>;
+  entityType?: InputMaybe<Scalars['String']['input']>;
+  expectedRevision: Scalars['Int']['input'];
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
+  perspective?: InputMaybe<Scalars['String']['input']>;
+  positionFamilyId?: InputMaybe<Scalars['String']['input']>;
+  priority?: InputMaybe<CoverageFindingPriority>;
+  profileId?: Scalars['String']['input'];
+  query?: Scalars['String']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkspaceCoverageStateArgs = {
+  datasetMode?: CoverageDatasetMode;
+  expectedRevision?: InputMaybe<Scalars['Int']['input']>;
+  profileId?: Scalars['String']['input'];
+  stateId: Scalars['ID']['input'];
+  workspaceId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryWorkspaceGraphNeighborhoodArgs = {
   direction?: WorkspaceGraphDirection;
   expandedStateIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -413,6 +851,20 @@ export type QueryWorkspaceGraphNeighborhoodArgs = {
   nodeLimit?: Scalars['Int']['input'];
   rootStateId: Scalars['ID']['input'];
   transitionLimit?: Scalars['Int']['input'];
+  workspaceId: Scalars['ID']['input'];
+};
+
+
+export type QueryWorkspaceStateCoverageArgs = {
+  datasetMode?: CoverageDatasetMode;
+  editorialStatus?: InputMaybe<Scalars['String']['input']>;
+  expectedRevision: Scalars['Int']['input'];
+  limit?: Scalars['Int']['input'];
+  offset?: Scalars['Int']['input'];
+  perspective?: InputMaybe<Scalars['String']['input']>;
+  positionFamilyId?: InputMaybe<Scalars['String']['input']>;
+  profileId?: Scalars['String']['input'];
+  query?: Scalars['String']['input'];
   workspaceId: Scalars['ID']['input'];
 };
 

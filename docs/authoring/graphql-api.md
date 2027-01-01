@@ -10,6 +10,22 @@ The default request uses depth 2, 50 states, and 100 transitions. Maximums are d
 
 The query is protected by the same local authoring token and network policy as other authoring operations. It reads JSON workspace snapshots and never writes draft entities to Neo4j.
 
+## Stage 4 curriculum coverage
+
+Coverage accepts `CANONICAL`, `WORKSPACE_BASELINE`, or `WORKSPACE_CANDIDATE` snapshots and a versioned `profileId`. Workspace modes require `workspaceId` and `expectedRevision`; the service checks the current workspace revision before analyzing. Analysis uses the full dataset snapshot, not the bounded Draft Graph projection. `CoverageFindingPriority`, `CoverageFindingCategory`, and `CoverageExportFormat` are typed enums.
+
+- `curriculumCoverageProfiles` — list validated profile metadata and exact family mappings.
+- `curriculumCoverageSummary(datasetMode, profileId, workspaceId, expectedRevision)` — report counts and analysis bounds.
+- `curriculumPositionCoverage(...)` — position-family and perspective metrics.
+- `curriculumCoverageDashboard(...)` — combined summary, family matrix, connectivity and hubs, and filtered/paged findings.
+- `workspaceStateCoverage(...)` and `workspaceCoverageFindings(...)` — filtered/paged detailed results.
+- `workspaceCoverageState(stateId, ...)` — detailed contextual state and reaction response groups.
+- `workspaceConnectivityAnalysis(...)` — components, reachability, dead ends, and degree rows.
+- `workspaceCoverageComparison(workspaceId, expectedRevision, profileId)` — deterministic baseline-to-candidate deltas and finding signatures.
+- `curriculumCoverageExport(exportFormat, datasetMode, profileId, workspaceId, expectedRevision)` — deterministic `JSON` or `MARKDOWN` string.
+
+Dashboard pagination is capped at 100 rows. Full analysis is bounded to 5,000 states, 30,000 eligible transitions, and 100,000 recovery edge visits; the report marks a result partial and provides truncation reasons when a bound is reached. These queries are protected by the existing authoring token and trusted-network policy and only read canonical/workspace JSON snapshots and profile JSON.
+
 ## Queries
 
 - `authoringEnabled` — report whether local authoring is enabled.

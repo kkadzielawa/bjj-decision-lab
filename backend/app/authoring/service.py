@@ -9,6 +9,15 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ValidationError
 
+from app.authoring.coverage import (
+    CurriculumCoverageAnalyzer,
+    compare_coverage_reports,
+    deterministic_export,
+    filter_findings,
+    paginate_findings,
+    paginate_states,
+)
+from app.authoring.coverage_profile import load_coverage_profile, list_coverage_profiles
 from app.authoring.graph import GraphFilters, WorkspaceGraphProjectionService
 from app.authoring.models import (
     AffectedDependency,
@@ -68,6 +77,246 @@ class AuthoringService:
         self.canonical_path = Path(canonical_path).resolve()
         self.store = store
         self.graph_projection = WorkspaceGraphProjectionService()
+        self.coverage_analyzer = CurriculumCoverageAnalyzer()
+
+    def coverage_profiles(self) -> list[dict[str, Any]]:
+        return [self.coverage_analyzer.profile_metadata(profile) for profile in list_coverage_profiles()]
+
+    def coverage_report(
+        self,
+        *,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+    ) -> dict[str, Any]:
+        load_coverage_profile(profile_id)
+        if dataset_mode == "CANONICAL":
+            if workspace_id is not None or expected_revision is not None:
+                raise ValueError("Canonical coverage does not accept workspaceId or expectedRevision")
+            dataset = normalized_dataset(self._canonical())
+            return self.coverage_analyzer.analyze(
+                dataset,
+                profile_id=profile_id,
+                dataset_mode="CANONICAL",
+                base_is_current=True,
+            )
+        if dataset_mode not in {"WORKSPACE_BASELINE", "WORKSPACE_CANDIDATE"}:
+            raise ValueError("datasetMode is invalid")
+        if not workspace_id or expected_revision is None:
+            raise ValueError("Workspace coverage requires workspaceId and expectedRevision")
+        workspace = self.get_workspace(workspace_id)
+        if workspace.revision != expected_revision:
+            raise RevisionConflict(expected_revision, workspace.revision)
+        canonical = normalized_dataset(self._canonical())
+        base_is_current = (
+            canonical.content_version == workspace.base_content_version
+            and dataset_fingerprint(canonical) == workspace.base_fingerprint
+        )
+        dataset = workspace.base_dataset if dataset_mode == "WORKSPACE_BASELINE" else workspace.candidate_dataset
+        return self.coverage_analyzer.analyze(
+            dataset,
+            profile_id=profile_id,
+            dataset_mode=dataset_mode,
+            workspace_id=workspace.id,
+            workspace_revision=workspace.revision,
+            baseline_fingerprint=workspace.base_fingerprint,
+            base_is_current=base_is_current,
+        )
+
+    def coverage_dashboard(
+        self,
+        *,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+        query: str = "",
+        priority: str | None = None,
+        category: str | None = None,
+        position_family_id: str | None = None,
+        perspective: str | None = None,
+        entity_type: str | None = None,
+        editorial_status: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        report = self.coverage_report(
+            dataset_mode=dataset_mode,
+            profile_id=profile_id,
+            workspace_id=workspace_id,
+            expected_revision=expected_revision,
+        )
+        selected = filter_findings(
+            report["findings"],
+            query=query,
+            priority=priority,
+            category=category,
+            position_family_id=position_family_id,
+            perspective=perspective,
+            entity_type=entity_type,
+            editorial_status=editorial_status,
+        )
+        return {
+            "summary": report["summary"],
+            "positions": report["positions"],
+            "connectivity": report["connectivity"],
+            "findings": paginate_findings(selected, limit=limit, offset=offset),
+            "profile": report["profile"],
+        }
+
+    def coverage_states(
+        self,
+        *,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+        query: str = "",
+        position_family_id: str | None = None,
+        perspective: str | None = None,
+        editorial_status: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        report = self.coverage_report(
+            dataset_mode=dataset_mode,
+            profile_id=profile_id,
+            workspace_id=workspace_id,
+            expected_revision=expected_revision,
+        )
+        if perspective is not None and perspective not in {"TOP", "BOTTOM", "ATTACKER", "DEFENDER", "NEUTRAL"}:
+            raise ValueError("perspective filter is invalid")
+        if editorial_status is not None and editorial_status not in {"DRAFT", "REVIEWED", "VERIFIED"}:
+            raise ValueError("editorialStatus filter is invalid")
+        needle = query.strip().casefold()
+        rows = [
+            row
+            for row in report["states"]
+            if (not position_family_id or row["position_family_id"] == position_family_id)
+            and (not perspective or row["perspective"] == perspective)
+            and (not editorial_status or row["editorial_status"] == editorial_status)
+            and (
+                not needle
+                or needle in f"{row['id']} {row['name']} {row['position_name']} {row['category']}".casefold()
+            )
+        ]
+        return paginate_states(rows, limit=limit, offset=offset)
+
+    def coverage_findings(
+        self,
+        *,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+        query: str = "",
+        priority: str | None = None,
+        category: str | None = None,
+        position_family_id: str | None = None,
+        perspective: str | None = None,
+        entity_type: str | None = None,
+        editorial_status: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        report = self.coverage_report(
+            dataset_mode=dataset_mode,
+            profile_id=profile_id,
+            workspace_id=workspace_id,
+            expected_revision=expected_revision,
+        )
+        rows = filter_findings(
+            report["findings"],
+            query=query,
+            priority=priority,
+            category=category,
+            position_family_id=position_family_id,
+            perspective=perspective,
+            entity_type=entity_type,
+            editorial_status=editorial_status,
+        )
+        return paginate_findings(rows, limit=limit, offset=offset)
+
+    def coverage_state_detail(
+        self,
+        *,
+        state_id: str,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+    ) -> dict[str, Any] | None:
+        report = self.coverage_report(
+            dataset_mode=dataset_mode,
+            profile_id=profile_id,
+            workspace_id=workspace_id,
+            expected_revision=expected_revision,
+        )
+        return next((row for row in report["states"] if row["id"] == state_id), None)
+
+    def coverage_connectivity(
+        self,
+        *,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+    ) -> dict[str, Any]:
+        return self.coverage_report(
+            dataset_mode=dataset_mode,
+            profile_id=profile_id,
+            workspace_id=workspace_id,
+            expected_revision=expected_revision,
+        )["connectivity"]
+
+    def coverage_comparison(
+        self, workspace_id: str, expected_revision: int, profile_id: str = "controlled-no-gi"
+    ) -> dict[str, Any]:
+        workspace = self.get_workspace(workspace_id)
+        if workspace.revision != expected_revision:
+            raise RevisionConflict(expected_revision, workspace.revision)
+        canonical = normalized_dataset(self._canonical())
+        base_is_current = (
+            canonical.content_version == workspace.base_content_version
+            and dataset_fingerprint(canonical) == workspace.base_fingerprint
+        )
+        baseline = self.coverage_analyzer.analyze(
+            workspace.base_dataset,
+            profile_id=profile_id,
+            dataset_mode="WORKSPACE_BASELINE",
+            workspace_id=workspace.id,
+            workspace_revision=workspace.revision,
+            baseline_fingerprint=workspace.base_fingerprint,
+            base_is_current=base_is_current,
+        )
+        candidate = self.coverage_analyzer.analyze(
+            workspace.candidate_dataset,
+            profile_id=profile_id,
+            dataset_mode="WORKSPACE_CANDIDATE",
+            workspace_id=workspace.id,
+            workspace_revision=workspace.revision,
+            baseline_fingerprint=workspace.base_fingerprint,
+            base_is_current=base_is_current,
+        )
+        return compare_coverage_reports(baseline, candidate)
+
+    def export_coverage(
+        self,
+        *,
+        export_format: str,
+        dataset_mode: str = "CANONICAL",
+        profile_id: str = "controlled-no-gi",
+        workspace_id: str | None = None,
+        expected_revision: int | None = None,
+    ) -> str:
+        report = self.coverage_report(
+            dataset_mode=dataset_mode,
+            profile_id=profile_id,
+            workspace_id=workspace_id,
+            expected_revision=expected_revision,
+        )
+        return deterministic_export(report, export_format)
 
     def _canonical(self) -> KnowledgeDataset:
         try:
