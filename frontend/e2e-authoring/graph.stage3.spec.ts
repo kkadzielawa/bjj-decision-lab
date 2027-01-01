@@ -61,11 +61,8 @@ async function graphql(
 async function connectStudio(page: Page) {
   await page.goto('/authoring/overview')
   await expect(page.getByRole('heading', { name: 'Authoring Studio' })).toBeVisible()
-  const tokenField = page.getByLabel('Authoring token')
-  if (await tokenField.isVisible().catch(() => false)) {
-    await tokenField.fill(token)
-    await page.getByRole('button', { name: 'Connect' }).click()
-  }
+  await page.getByLabel('Authoring token').fill(token)
+  await page.getByRole('button', { name: 'Connect' }).click()
   await expect(page.getByLabel('Active draft workspace')).toBeVisible()
 }
 
