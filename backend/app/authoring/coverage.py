@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict, deque
+from collections.abc import Sequence
 from dataclasses import dataclass
 import hashlib
 import json
@@ -16,7 +17,7 @@ from app.authoring.coverage_profile import (
 )
 from app.authoring.validation import dataset_fingerprint, validate_dataset
 from app.domain.graph_eligibility import eligible_transition_ids
-from app.domain.models import KnowledgeDataset
+from app.domain.models import Entity, KnowledgeDataset, Transition
 
 
 COVERAGE_SCHEMA_VERSION = "1.0.0"
@@ -394,7 +395,7 @@ class CurriculumCoverageAnalyzer:
                     by_reaction[edge.reaction_id].append(edge)
                 else:
                     practitioner_initiated += 1
-            groups = []
+            groups: list[dict[str, Any]] = []
             for reaction_id in sorted(by_reaction):
                 reaction = reactions.get(reaction_id)
                 row = {
@@ -519,7 +520,11 @@ class CurriculumCoverageAnalyzer:
                 "recovery_route_status": recovery_status,
                 "recovery_route_steps": recovery_steps,
                 "reaction_groups": sorted(
-                    groups, key=lambda row: (row["reaction_name"].casefold(), row["reaction_id"])
+                    groups,
+                    key=lambda row: (
+                        str(row["reaction_name"]).casefold(),
+                        str(row["reaction_id"]),
+                    ),
                 ),
             }
             rows.append(record)
@@ -748,6 +753,7 @@ class CurriculumCoverageAnalyzer:
         degrees = []
         for state_id in sorted(state_ids):
             state = states[state_id]
+            position_family = family_by_position.get(state.position_id)
             out_neighbors = sorted(set(directed[state_id]))
             in_neighbors = sorted(set(reverse[state_id]))
             degrees.append(
@@ -755,9 +761,7 @@ class CurriculumCoverageAnalyzer:
                     "state_id": state_id,
                     "state_name": state.name,
                     "position_id": state.position_id,
-                    "position_family_id": family_by_position.get(state.position_id).id
-                    if state.position_id in family_by_position
-                    else None,
+                    "position_family_id": position_family.id if position_family else None,
                     "perspective": state.perspective.value
                     if hasattr(state.perspective, "value")
                     else str(state.perspective),
@@ -1162,12 +1166,12 @@ class CurriculumCoverageAnalyzer:
     def _editorial_findings(
         self, dataset: KnowledgeDataset, profile: CurriculumCoverageProfile, add: Any
     ) -> None:
-        groups = {
-            "STATE": dataset.states,
-            "TECHNIQUE": dataset.techniques,
-            "TRANSITION": dataset.transitions,
-        }
-        for entity_type, records in groups.items():
+        groups: list[tuple[str, Sequence[Entity | Transition]]] = [
+            ("STATE", dataset.states),
+            ("TECHNIQUE", dataset.techniques),
+            ("TRANSITION", dataset.transitions),
+        ]
+        for entity_type, records in groups:
             fields = profile.editorial_required_fields.get(entity_type, ())
             for record in records:
                 if not self._active(record):
@@ -1340,21 +1344,26 @@ class CurriculumCoverageAnalyzer:
                 affected_entity_ids=transition_ids,
             )
         entity_groups: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
-        for kind, records in (
+        entity_collections: list[tuple[str, Sequence[Entity]]] = [
             ("POSITION", dataset.positions),
             ("STATE", dataset.states),
             ("REACTION", dataset.reactions),
             ("TECHNIQUE", dataset.techniques),
             ("PREREQUISITE", dataset.prerequisites),
             ("CONCEPT", dataset.concepts),
-        ):
-            for record in records:
-                if not self._active(record):
+        ]
+        for kind, entity_records in entity_collections:
+            for entity_record in entity_records:
+                if not self._active(entity_record):
                     continue
-                for label in {record.name, *getattr(record, "aliases", [])}:
+                labels = {entity_record.name}
+                aliases = getattr(entity_record, "aliases", [])
+                if isinstance(aliases, list):
+                    labels.update(alias for alias in aliases if isinstance(alias, str))
+                for label in labels:
                     normalized = self._normalized_name(label)
                     if normalized:
-                        entity_groups[normalized].append((kind, record.id, label))
+                        entity_groups[normalized].append((kind, entity_record.id, label))
         for normalized, rows in sorted(entity_groups.items()):
             unique = sorted(set((kind, entity_id) for kind, entity_id, _ in rows))
             if len(unique) < 2:
@@ -1673,10 +1682,13 @@ def compare_coverage_reports(baseline: dict[str, Any], candidate: dict[str, Any]
     for family_id in sorted(set(baseline_positions) | set(candidate_positions)):
         before = baseline_positions.get(family_id)
         after = candidate_positions.get(family_id)
+        reference = after if after is not None else before
+        if reference is None:
+            continue
         position_deltas.append(
             {
                 "family_id": family_id,
-                "name": (after or before)["name"],
+                "name": reference["name"],
                 "baseline_present": bool(before and before["present"]),
                 "candidate_present": bool(after and after["present"]),
                 "baseline_state_count": before["active_state_count"] if before else 0,
