@@ -693,8 +693,12 @@ def _coverage_connectivity(value: dict[str, Any]) -> CoverageConnectivity:
         isolated_state_count=value["isolated_state_count"],
         states_without_incoming_count=value["states_without_incoming_count"],
         nonterminal_dead_end_count=value["nonterminal_dead_end_count"],
-        weak_component_samples=[CoverageComponentSample(**item) for item in value["weak_component_samples"]],
-        strong_component_samples=[CoverageStrongComponentSample(**item) for item in value["strong_component_samples"]],
+        weak_component_samples=[
+            CoverageComponentSample(**item) for item in value["weak_component_samples"]
+        ],
+        strong_component_samples=[
+            CoverageStrongComponentSample(**item) for item in value["strong_component_samples"]
+        ],
         isolated_state_ids=value["isolated_state_ids"],
         isolated_state_ids_truncated=value["isolated_state_ids_truncated"],
         states_without_incoming_ids=value["states_without_incoming_ids"],
@@ -771,9 +775,7 @@ def _preview(value: Any) -> AuthoringPackagePreview:
     )
 
 
-async def _authoring_call(
-    info: strawberry.Info, callback: str, *args: Any, **kwargs: Any
-) -> Any:
+async def _authoring_call(info: strawberry.Info, callback: str, *args: Any, **kwargs: Any) -> Any:
     request: Request = info.context["request"]
     app = request.app
     try:

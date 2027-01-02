@@ -80,7 +80,9 @@ class AuthoringService:
         self.coverage_analyzer = CurriculumCoverageAnalyzer()
 
     def coverage_profiles(self) -> list[dict[str, Any]]:
-        return [self.coverage_analyzer.profile_metadata(profile) for profile in list_coverage_profiles()]
+        return [
+            self.coverage_analyzer.profile_metadata(profile) for profile in list_coverage_profiles()
+        ]
 
     def coverage_report(
         self,
@@ -93,7 +95,9 @@ class AuthoringService:
         load_coverage_profile(profile_id)
         if dataset_mode == "CANONICAL":
             if workspace_id is not None or expected_revision is not None:
-                raise ValueError("Canonical coverage does not accept workspaceId or expectedRevision")
+                raise ValueError(
+                    "Canonical coverage does not accept workspaceId or expectedRevision"
+                )
             dataset = normalized_dataset(self._canonical())
             return self.coverage_analyzer.analyze(
                 dataset,
@@ -113,7 +117,11 @@ class AuthoringService:
             canonical.content_version == workspace.base_content_version
             and dataset_fingerprint(canonical) == workspace.base_fingerprint
         )
-        dataset = workspace.base_dataset if dataset_mode == "WORKSPACE_BASELINE" else workspace.candidate_dataset
+        dataset = (
+            workspace.base_dataset
+            if dataset_mode == "WORKSPACE_BASELINE"
+            else workspace.candidate_dataset
+        )
         return self.coverage_analyzer.analyze(
             dataset,
             profile_id=profile_id,
@@ -185,9 +193,19 @@ class AuthoringService:
             workspace_id=workspace_id,
             expected_revision=expected_revision,
         )
-        if perspective is not None and perspective not in {"TOP", "BOTTOM", "ATTACKER", "DEFENDER", "NEUTRAL"}:
+        if perspective is not None and perspective not in {
+            "TOP",
+            "BOTTOM",
+            "ATTACKER",
+            "DEFENDER",
+            "NEUTRAL",
+        }:
             raise ValueError("perspective filter is invalid")
-        if editorial_status is not None and editorial_status not in {"DRAFT", "REVIEWED", "VERIFIED"}:
+        if editorial_status is not None and editorial_status not in {
+            "DRAFT",
+            "REVIEWED",
+            "VERIFIED",
+        }:
             raise ValueError("editorialStatus filter is invalid")
         needle = query.strip().casefold()
         rows = [
@@ -198,7 +216,8 @@ class AuthoringService:
             and (not editorial_status or row["editorial_status"] == editorial_status)
             and (
                 not needle
-                or needle in f"{row['id']} {row['name']} {row['position_name']} {row['category']}".casefold()
+                or needle
+                in f"{row['id']} {row['name']} {row['position_name']} {row['category']}".casefold()
             )
         ]
         return paginate_states(rows, limit=limit, offset=offset)
